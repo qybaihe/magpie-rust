@@ -1,2 +1,7 @@
 target/
 .DS_Store
+*.jks
+*.p12
+*.keystore
+mobile/android/dist/
+mobile/android/*.apk
