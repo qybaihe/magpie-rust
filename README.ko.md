@@ -1,75 +1,54 @@
 <div align="center">
 
-<img src="assets/icon.png" width="108" alt="Kestrel" />
+<img src="assets/icon.png" width="88" alt="Kestrel" />
 
 # Kestrel
 
-[Android · debug APK / PWA](https://github.com/wunianze666-netizen/kestrel/actions/workflows/mobile.yml?query=branch%3Av0.5.1)
+**Claude Code, Codex, OpenCode용 로컬 Rust 게이트웨이 — 작업별 예산 제한, 중복 요청 차단, 복원 가능한 원클릭 연결을 제공합니다.**
 
-[**v0.5.1**](docs/releases/v0.5.1.md) · Messages → Chat 변환, 트레이 제어, LAN 선택적 제어가 가능한 모바일 화면. 오프라인에서는 화면만 유지됩니다.
+[Magpie](https://github.com/yetone/magpie)의 가벼운 로컬 대안으로, 별도 모델 카탈로그를 유지하지 않고 업스트림 모델 ID를 그대로 전달합니다.
 
-### 살피고, 나누고, 지킨다.
+[Mac (.dmg)](https://github.com/wunianze666-netizen/kestrel/releases/download/v0.5.1/kestrel-desktop-macos-arm64.dmg) · [Windows (.msi)](https://github.com/wunianze666-netizen/kestrel/releases/download/v0.5.1/kestrel-desktop-windows-x64.msi) · [Linux (.AppImage)](https://github.com/wunianze666-netizen/kestrel/releases/download/v0.5.1/kestrel-desktop-linux-x64.AppImage) · [v0.5.1 릴리스 노트](docs/releases/v0.5.1.md) · [일시정지 데모(시뮬레이션)](https://wunianze666-netizen.github.io/kestrel/?lang=ko#live-demo)
 
-**가벼운 Magpie 대안. 모델 목록을 그대로 유지하고 한 번에 연결하고 복원하세요.**
-
-**v0.5.0 mock · +61 µs** JSON p50 · **&lt;6 MiB RAM** (유휴) · **3.90 MiB** macOS arm64
-
-[![Release](https://img.shields.io/badge/Release-v0.5.1-blue?style=for-the-badge)](https://github.com/wunianze666-netizen/kestrel/releases/tag/v0.5.1) [![CI](https://img.shields.io/github/actions/workflow/status/wunianze666-netizen/kestrel/ci.yml?style=for-the-badge)](https://github.com/wunianze666-netizen/kestrel/actions/workflows/ci.yml) [![Binary](https://img.shields.io/badge/CLI-3.90_MiB-ca7439?style=for-the-badge)](docs/releases/v0.5.1.md) [![RAM](https://img.shields.io/badge/idle_RAM-3.8_MiB-287967?style=for-the-badge)](docs/releases/v0.5.1.md) [![Latency](https://img.shields.io/badge/p50-%2B61_µs-315c85?style=for-the-badge)](docs/releases/v0.5.1.md) [![License](https://img.shields.io/badge/license-MIT-596376?style=for-the-badge)](LICENSE)
-
-<h4><a href="https://wunianze666-netizen.github.io/kestrel/?lang=ko">🌐 공식 사이트</a> · <a href="https://github.com/wunianze666-netizen/kestrel/releases/download/v0.5.1/kestrel-desktop-macos-arm64.dmg">🍎 다운로드 Mac (.dmg)</a> · <a href="https://github.com/wunianze666-netizen/kestrel/releases/download/v0.5.1/kestrel-desktop-windows-x64.msi">🪟 다운로드 Windows (.msi)</a> · <a href="https://github.com/wunianze666-netizen/kestrel/releases/download/v0.5.1/kestrel-desktop-linux-x64.AppImage">🐧 다운로드 Linux</a> · <a href="https://github.com/wunianze666-netizen/kestrel/discussions">💬 토론</a></h4>
+[![Release v0.5.1](https://img.shields.io/badge/release-v0.5.1-0969da)](https://github.com/wunianze666-netizen/kestrel/releases/tag/v0.5.1) [![CI](https://github.com/wunianze666-netizen/kestrel/actions/workflows/ci.yml/badge.svg)](https://github.com/wunianze666-netizen/kestrel/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-57606a)](LICENSE)
 
 [English](README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [日本語](README.ja.md) · **한국어** · [Español](README.es.md) · [Deutsch](README.de.md) · [Français](README.fr.md)
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.png" />
-  <img src="assets/hero-light.png" alt="Kestrel · 살피고, 나누고, 지킨다." width="1200" />
+  <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/app-dashboard-dark.png" />
+  <img src="docs/screenshots/app-dashboard-light.png" alt="Kestrel Desktop v0.5.1 실제 화면: Claude Code, Codex, OpenCode의 복원 가능한 연결/해제, 장애 조치 기록, 작업별 예산, 전달 및 로컬 차단 요청 표시." width="960" />
 </picture>
 
-<img src="assets/desktop-demo.gif" width="1060" alt="Kestrel Desktop · Claude Code + Codex · 200 → 503 → 200 → 400" />
-
-<sub>Kestrel Desktop · mock API · 12 fps</sub>
+<sub>Kestrel Desktop v0.5.1 실제 UI 캡처(라이트/다크 지원, 로컬 mock 상태 데이터로 렌더링 — 유료 업스트림 실호출 아님). Claude Code, Codex, OpenCode 연결/해제, 작업별 예산, 중복·한도 초과 요청의 로컬 차단을 한 화면에 보여줍니다.</sub>
 
 </div>
 
-- 별도 목록은 금방 낡습니다
-- 직접 편집하면 설정이 사라지기 쉽습니다
-- 재시도가 장애를 가리고 비용을 늘립니다
+### 누구를 위한 도구이며 무엇을 해결하나요
 
-| 🔴 Heavy Magpie / Raw API | 🦅 Kestrel |
-| --- | --- |
-| 별도 목록은 금방 낡습니다 | 원래 모델 ID 전달 |
-| 직접 편집하면 설정이 사라지기 쉽습니다 | 바이트 단위 백업 및 복원 |
-| 재시도가 장애를 가리고 비용을 늘립니다 | 장애 조치 기록과 로컬 한도 |
-| CLI + UI | 3.90 MiB CLI · Tauri 2 |
+자체 업스트림 API나 백업 엔드포인트로 **Claude Code**, **Codex**, **OpenCode**를 함께 쓰면서 무거운 프록시 없이 로컬 예산 보호 장치를 두고 싶은 개발자를 위한 도구입니다.
 
-## 🤖 AI 에이전트에게 한 문장으로 설치 요청
+- **세 개 설정 파일을 반복 편집하지 않기:** 업스트림을 바꾸거나 백업을 시험할 때마다 Claude Code, Codex, OpenCode 설정을 각각 손으로 고치면 기존 설정을 잃기 쉽습니다. Kestrel은 셋을 `127.0.0.1:8787`로 묶고 각 파일을 `.kestrel.bak`으로 자동 백업하며 `kestrel disconnect`로 바이트 단위로 복원합니다.
+- **폭주 요청이 할당량을 태우기 전에 차단:** 에이전트 무한 루프, 짧은 시간 내 동일 재시도, 과도한 요청 본문을 작업별 요청 수·바이트 상한과 중복 차단 창으로 로컬에서 막고, 장애 조치 기록을 남기며, 트레이나 LAN 페어링 휴대폰에서 전달을 일시정지할 수 있습니다.
 
-> github.com/wunianze666-netizen/kestrel 에서 Kestrel을 설치하고 체크섬을 대조한 뒤 내 업스트림과 클라이언트를 물어보고 init과 up을 실행하고 종료된 클라이언트를 연결한 후 유료 API 없이 healthz와 status로 확인해 줘.
+### 가장 빠른 체험 경로
 
-### ⚡ Kestrel CLI
+1. **데스크톱 앱(v0.5.1):** [macOS arm64 (.dmg)](https://github.com/wunianze666-netizen/kestrel/releases/download/v0.5.1/kestrel-desktop-macos-arm64.dmg), [Windows x64 (.msi)](https://github.com/wunianze666-netizen/kestrel/releases/download/v0.5.1/kestrel-desktop-windows-x64.msi), [Linux x64 (.AppImage)](https://github.com/wunianze666-netizen/kestrel/releases/download/v0.5.1/kestrel-desktop-linux-x64.AppImage)를 내려받으세요(미서명 설치 파일이므로 [Releases](https://github.com/wunianze666-netizen/kestrel/releases/tag/v0.5.1)의 `SHA256SUMS.txt`를 검증하세요). 앱에서 `Running on 127.0.0.1:8787`을 확인한 뒤 Claude Code, Codex, OpenCode의 **Connect**를 누르세요(**Disconnect**로 언제든 복원).
+2. **CLI(macOS arm64 / Linux x86_64):**
+   ```sh
+   curl -fsSL https://raw.githubusercontent.com/wunianze666-netizen/kestrel/v0.5.1/scripts/install.sh | sh -s -- v0.5.1
+   kestrel init --upstream http://127.0.0.1:8080 && kestrel up
+   kestrel connect codex && kestrel doctor   # 복원: kestrel disconnect codex && kestrel down
+   ```
+   *(Codex에 이미 사용자 지정 공급자가 있으면 `OPENAI_API_KEY`와 함께 `codex --profile kestrel`을 사용하세요.)*
+3. **AI 에이전트에게 한 문장으로 설치 요청:**
+   > github.com/wunianze666-netizen/kestrel 에서 Kestrel을 설치하고 체크섬을 대조한 뒤 내 업스트림과 클라이언트를 물어보고 init과 up을 실행하고 종료된 클라이언트를 연결한 후 유료 API 없이 healthz와 status로 확인해 줘.
 
-```sh
-kestrel init --upstream http://127.0.0.1:8080
-kestrel up
-kestrel connect codex
-kestrel doctor
-kestrel status --json
-```
+> [!NOTE]
+> **일시정지 시뮬레이션과 실제 요청 구분:** [웹사이트의 일시정지/재개 인터랙티브 데모](https://wunianze666-netizen.github.io/kestrel/?lang=ko#live-demo)(및 위 데스크톱 스크린샷의 mock 상태 데이터)는 순수 시뮬레이션으로, 내 컴퓨터에 연결하거나 외부 요청을 보내지 않습니다. 로컬 `127.0.0.1:8787`에서 `kestrel`을 실행하면 **허용된 실제 요청**은 클라이언트의 API 키(`x-api-key` 또는 `Authorization`) 그대로 설정한 업스트림에 전달되고, **예산 초과·중복·일시정지 중 요청**은 업스트림을 호출하지 않고 로컬에서 거부됩니다.
 
-**Codex 사용자 지정 공급자** → `codex --profile kestrel` · `OPENAI_API_KEY`
+[웹사이트](https://wunianze666-netizen.github.io/kestrel/?lang=ko) · [빠른 시작](#start) · [Kestrel Desktop](#desktop) · [문제 해결](#help) · [성능 측정](#performance) · [릴리스](https://github.com/wunianze666-netizen/kestrel/releases) · [토론](https://github.com/wunianze666-netizen/kestrel/discussions) · [변경 이력](CHANGELOG.md) · [기여 안내](CONTRIBUTING.md) · [보안 정책](SECURITY.md)
 
-```sh
-kestrel disconnect codex
-kestrel down
-```
-
-[macOS arm64 · v0.5.0 mock](docs/releases/v0.5.1.md) · JSON **+61 µs** p50 · SSE **+91 µs** p50 · RSS **3.8 → 5.6 MiB**
-
-[웹사이트](https://wunianze666-netizen.github.io/kestrel/?lang=ko) · [빠른 시작](#start) · [Kestrel Desktop](#desktop) · [문제 해결](#help) · [성능 측정](#performance) · [릴리스](https://github.com/wunianze666-netizen/kestrel/releases)
-
-[변경 이력](CHANGELOG.md) · [기여 안내](CONTRIBUTING.md) · [보안 정책](SECURITY.md)
-
-## Magpie보다 범위를 좁힌 이유
+## [Magpie](https://github.com/yetone/magpie)보다 범위를 좁힌 이유
 
 모델 이름과 /v1/models를 그대로 전달합니다. 동기화 문제가 생길 수 있는 별도 카탈로그, 플러그인 마켓, MCP Hub, 자동 분류기는 없습니다. 기본 API 하나로 시작하고 필요할 때만 프로토콜별로 분리하세요.
 
@@ -92,11 +71,7 @@ kestrel serve --anthropic-upstream http://127.0.0.1:8081 --openai-upstream http:
 
 연결 실패, 시간 초과, HTTP 429/5xx 또는 명시적 할당량 소진(402/422)에만 순서대로 전환합니다. 스트림 시작 후나 빈 HTTP 200에는 전환하지 않습니다. 시간 초과 시에도 원래 서버에서 처리했을 수 있습니다. **신뢰하는 서버만 지정하세요. 시도하는 각 서버에 원래 본문과 Authorization 또는 x-api-key가 전달됩니다. 원격 측정은 없습니다.** POST 전송 후 전환하려면 --shared-idempotency 및 신뢰하는 서버 간 Idempotency-Key 중복 제거가 필요합니다.
 
-`GET /kestrel/status` → `upstreams`, `current_upstream`, `failover_count`, `failovers` · [CLI / Desktop](docs/architecture.md)
-
-실제 Responses API 요청 두 건 모두 OK를 반환했습니다. 직접 연결 및 장애 조치 시간은 서버 지연을 포함한 개별 관측값입니다.
-
-2026-12-22 · codex/gpt-6.2-sol · HTTP 200 × 2 · 1.71 s / 8.91 s · input 5507 + output 5 · HTTP 400 ≤ 3 ms · x-should-retry: false
+`GET /kestrel/status` → `upstreams`, `current_upstream`, `failover_count`, `failovers` · [CLI / Desktop](docs/architecture.md) · [v0.5.1 릴리스 노트](docs/releases/v0.5.1.md) (Messages → Chat 변환, 트레이 제어, LAN 모바일 화면)
 
 
 - **사용 한도** — 요청별 본문 크기와 X-Kestrel-Task-Id별 총 바이트 및 요청 수를 제한합니다. HTTP 400의 error.message에 조정할 옵션을 표시하고 reason, estimate, limit을 반환합니다.

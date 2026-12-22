@@ -1,75 +1,54 @@
 <div align="center">
 
-<img src="assets/icon.png" width="108" alt="Kestrel" />
+<img src="assets/icon.png" width="88" alt="Kestrel" />
 
 # Kestrel
 
-[Android · debug APK / PWA](https://github.com/wunianze666-netizen/kestrel/actions/workflows/mobile.yml?query=branch%3Av0.5.1)
+**面向 Claude Code、Codex 與 OpenCode 的本機 Rust 閘道：依任務設限、攔截重複請求，並支援可還原的一鍵接入。**
 
-[**v0.5.1**](docs/releases/v0.5.1.md) · Messages → Chat 轉換、系統匣控制和支援選用控制的區域網路手機端。離線僅保留介面。
+[Magpie](https://github.com/yetone/magpie) 的輕量本機替代方案：原樣轉送上游模型 ID，無需額外維護第二份模型目錄。
 
-### 懸停 · 分流 · 護航。
+[下載 Mac (.dmg)](https://github.com/wunianze666-netizen/kestrel/releases/download/v0.5.1/kestrel-desktop-macos-arm64.dmg) · [Windows (.msi)](https://github.com/wunianze666-netizen/kestrel/releases/download/v0.5.1/kestrel-desktop-windows-x64.msi) · [Linux (.AppImage)](https://github.com/wunianze666-netizen/kestrel/releases/download/v0.5.1/kestrel-desktop-linux-x64.AppImage) · [v0.5.1 發行說明](docs/releases/v0.5.1.md) · [線上暫停模擬](https://wunianze666-netizen.github.io/kestrel/?lang=zh-TW#live-demo)
 
-**輕量替代 Magpie。模型目錄零漂移，一鍵接入，完整還原。**
-
-**v0.5.0 mock · +61 µs** JSON p50 · **&lt;6 MiB RAM** (閒置) · **3.90 MiB** macOS arm64
-
-[![Release](https://img.shields.io/badge/Release-v0.5.1-blue?style=for-the-badge)](https://github.com/wunianze666-netizen/kestrel/releases/tag/v0.5.1) [![CI](https://img.shields.io/github/actions/workflow/status/wunianze666-netizen/kestrel/ci.yml?style=for-the-badge)](https://github.com/wunianze666-netizen/kestrel/actions/workflows/ci.yml) [![Binary](https://img.shields.io/badge/CLI-3.90_MiB-ca7439?style=for-the-badge)](docs/releases/v0.5.1.md) [![RAM](https://img.shields.io/badge/idle_RAM-3.8_MiB-287967?style=for-the-badge)](docs/releases/v0.5.1.md) [![Latency](https://img.shields.io/badge/p50-%2B61_µs-315c85?style=for-the-badge)](docs/releases/v0.5.1.md) [![License](https://img.shields.io/badge/license-MIT-596376?style=for-the-badge)](LICENSE)
-
-<h4><a href="https://wunianze666-netizen.github.io/kestrel/?lang=zh-TW">🌐 官網</a> · <a href="https://github.com/wunianze666-netizen/kestrel/releases/download/v0.5.1/kestrel-desktop-macos-arm64.dmg">🍎 下載 Mac (.dmg)</a> · <a href="https://github.com/wunianze666-netizen/kestrel/releases/download/v0.5.1/kestrel-desktop-windows-x64.msi">🪟 下載 Windows (.msi)</a> · <a href="https://github.com/wunianze666-netizen/kestrel/releases/download/v0.5.1/kestrel-desktop-linux-x64.AppImage">🐧 下載 Linux</a> · <a href="https://github.com/wunianze666-netizen/kestrel/discussions">💬 討論</a></h4>
+[![Release v0.5.1](https://img.shields.io/badge/release-v0.5.1-0969da)](https://github.com/wunianze666-netizen/kestrel/releases/tag/v0.5.1) [![CI](https://github.com/wunianze666-netizen/kestrel/actions/workflows/ci.yml/badge.svg)](https://github.com/wunianze666-netizen/kestrel/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-57606a)](LICENSE)
 
 [English](README.md) · [简体中文](README.zh-CN.md) · **繁體中文** · [日本語](README.ja.md) · [한국어](README.ko.md) · [Español](README.es.md) · [Deutsch](README.de.md) · [Français](README.fr.md)
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.png" />
-  <img src="assets/hero-light.png" alt="Kestrel · 懸停 · 分流 · 護航。" width="1200" />
+  <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/app-dashboard-zh-dark.png" />
+  <img src="docs/screenshots/app-dashboard-zh-light.png" alt="Kestrel 桌面版 v0.5.1 真實介面：顯示 Claude Code、Codex 與 OpenCode 可還原接入按鈕、容錯移轉紀錄、各任務請求與位元組預算，以及已轉送與本機攔截的請求。" width="960" />
 </picture>
 
-<img src="assets/desktop-demo.gif" width="1060" alt="Kestrel Desktop · Claude Code + Codex · 200 → 503 → 200 → 400" />
-
-<sub>Kestrel Desktop · mock API · 12 fps</sub>
+<sub>Kestrel 桌面版 v0.5.1 真實介面實拍（亮／暗主題，以本機 mock 狀態資料繪製，非付費上游實跑）。同畫面呈現 Claude Code／Codex／OpenCode 可還原接入與中斷、任務預算進度及本機攔截的重複／超限請求。</sub>
 
 </div>
 
-- 額外維護的模型目錄容易過期
-- 手動修改可能遺失原設定
-- 重試掩蓋故障，也消耗預算
+### 適合誰，解決什麼痛點
 
-| 🔴 Heavy Magpie / Raw API | 🦅 Kestrel |
-| --- | --- |
-| 額外維護的模型目錄容易過期 | 原樣轉送模型 ID |
-| 手動修改可能遺失原設定 | 自動備份，逐位元組還原 |
-| 重試掩蓋故障，也消耗預算 | 明確的容錯移轉紀錄與本機預算 |
-| CLI + UI | 3.90 MiB CLI · Tauri 2 |
+適合同時使用 **Claude Code**、**Codex** 與 **OpenCode** 對接自有上游 API 或備用端點，希望在本機加上預算護欄、又不想維護重型代理層的開發者：
 
-## 🤖 一句話讓 AI 助手安裝
+- **不必重複改三份設定：** 每次切換上游或測試備用地址都要分別手改 Claude Code、Codex、OpenCode 三套設定，容易改壞或遺失原設定。Kestrel 讓三者共用 `127.0.0.1:8787`，接入前自動備份為 `.kestrel.bak`，隨時可用 `kestrel disconnect` 逐位元組還原。
+- **在失控請求耗盡額度前攔下：** 代理迴圈、短時間重複重試與過大請求本文會在本機依任務請求數／位元組上限與重複視窗直接攔截，並留下明確容錯移轉紀錄，也支援透過系統匣或區域網路配對手機隨時暫停轉送。
 
-> 請從 github.com/wunianze666-netizen/kestrel 安裝 Kestrel，核對發行檔校驗碼，詢問我的上游與用戶端，執行 init 和 up，接入已關閉的用戶端，再用 healthz 和 status 驗證，勿呼叫付費 API。
+### 最短試用路徑
 
-### ⚡ Kestrel CLI
+1. **桌面 App（v0.5.1）：** 下載 [macOS arm64 (.dmg)](https://github.com/wunianze666-netizen/kestrel/releases/download/v0.5.1/kestrel-desktop-macos-arm64.dmg)、[Windows x64 (.msi)](https://github.com/wunianze666-netizen/kestrel/releases/download/v0.5.1/kestrel-desktop-windows-x64.msi) 或 [Linux x64 (.AppImage)](https://github.com/wunianze666-netizen/kestrel/releases/download/v0.5.1/kestrel-desktop-linux-x64.AppImage)（安裝檔未簽署，請至 [Releases](https://github.com/wunianze666-netizen/kestrel/releases/tag/v0.5.1) 核對 `SHA256SUMS.txt`）。開啟後確認頂端顯示 `127.0.0.1:8787` 運作中，直接點擊 **接入** Claude Code／Codex／OpenCode（隨時點擊 **中斷** 還原）。
+2. **命令列 CLI（macOS arm64／Linux x86_64）：**
+   ```sh
+   curl -fsSL https://raw.githubusercontent.com/wunianze666-netizen/kestrel/v0.5.1/scripts/install.sh | sh -s -- v0.5.1
+   kestrel init --upstream http://127.0.0.1:8080 && kestrel up
+   kestrel connect codex && kestrel doctor   # 可還原：kestrel disconnect codex && kestrel down
+   ```
+   *（若 Codex 已有自訂供應商，請搭配 `OPENAI_API_KEY` 使用 `codex --profile kestrel`。）*
+3. **一句話讓 AI 助手安裝：**
+   > 請從 github.com/wunianze666-netizen/kestrel 安裝 Kestrel，核對發行檔校驗碼，詢問我的上游與用戶端，執行 init 和 up，接入已關閉的用戶端，再用 healthz 和 status 驗證，勿呼叫付費 API。
 
-```sh
-kestrel init --upstream http://127.0.0.1:8080
-kestrel up
-kestrel connect codex
-kestrel doctor
-kestrel status --json
-```
+> [!NOTE]
+> **區分暫停模擬與真實請求：** [官網互動式暫停／恢復示範](https://wunianze666-netizen.github.io/kestrel/?lang=zh-TW#live-demo)（以及上方桌面截圖中的 mock 狀態資料）皆為純前端／本機模擬，不會連線到你的電腦，也不會送出任何網路請求。當你在本機 `127.0.0.1:8787` 執行 `kestrel` 後，**放行的真實請求**會攜帶用戶端原本的 API key（`x-api-key` 或 `Authorization`）轉送至你設定的上游；**超預算、重複或暫停期間的請求**會在本機直接拒絕，不會送往上游。
 
-**Codex 已有自訂供應商** → `codex --profile kestrel` · `OPENAI_API_KEY`
+[官網](https://wunianze666-netizen.github.io/kestrel/?lang=zh-TW) · [快速開始](#start) · [桌面 App](#桌面-app) · [故障排查](#help) · [閘道額外負擔](#performance) · [Releases](https://github.com/wunianze666-netizen/kestrel/releases) · [討論](https://github.com/wunianze666-netizen/kestrel/discussions) · [更新紀錄](CHANGELOG.md) · [貢獻指南](CONTRIBUTING.md) · [安全性政策](SECURITY.md)
 
-```sh
-kestrel disconnect codex
-kestrel down
-```
-
-[macOS arm64 · v0.5.0 mock](docs/releases/v0.5.1.md) · JSON **+61 µs** p50 · SSE **+91 µs** p50 · RSS **3.8 → 5.6 MiB**
-
-[官網](https://wunianze666-netizen.github.io/kestrel/?lang=zh-TW) · [快速開始](#start) · [桌面 App](#桌面-app) · [故障排查](#help) · [閘道額外負擔](#performance) · [Releases](https://github.com/wunianze666-netizen/kestrel/releases)
-
-[更新紀錄](CHANGELOG.md) · [貢獻指南](CONTRIBUTING.md) · [安全性政策](SECURITY.md)
-
-## 為什麼比 Magpie 做得更少？
+## 為什麼比 [Magpie](https://github.com/yetone/magpie) 做得更少？
 
 Kestrel 原樣轉送模型名稱和 /v1/models，不維護容易失去同步的目錄，也不內建外掛市集、MCP Hub 或自動分類器。預設只需一個 API，需要時再依協定分流。
 
@@ -92,11 +71,7 @@ kestrel serve --anthropic-upstream http://127.0.0.1:8081 --openai-upstream http:
 
 僅在連線失敗、逾時、HTTP 429/5xx 或明確指出額度用盡（402/422）時依序切換。串流開始後或 HTTP 200 空回應絕不切換。逾時時原伺服器仍可能已處理請求。 **只設定可信任的網址。每次嘗試都會轉送原始請求本文及 Authorization 或 x-api-key。無遙測。** POST 送出後須啟用 --shared-idempotency，且可信上游共用 Idempotency-Key 去重才能切換。
 
-`GET /kestrel/status` → `upstreams`, `current_upstream`, `failover_count`, `failovers` · [CLI / Desktop](docs/architecture.md)
-
-兩次實際 Responses API 請求均回傳 OK。以下直連與容錯移轉耗時包含上游延遲，僅為個別觀察值。
-
-2026-12-22 · codex/gpt-6.2-sol · HTTP 200 × 2 · 1.71 s / 8.91 s · input 5507 + output 5 · HTTP 400 ≤ 3 ms · x-should-retry: false
+`GET /kestrel/status` → `upstreams`, `current_upstream`, `failover_count`, `failovers` · [CLI / Desktop](docs/architecture.md) · [v0.5.1 發行說明](docs/releases/v0.5.1.md)（Messages → Chat 轉換、系統匣控制與區域網路手機端）
 
 
 

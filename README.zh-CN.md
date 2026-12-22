@@ -1,77 +1,54 @@
 <div align="center">
 
-<img src="assets/icon.png" width="108" alt="Kestrel" />
+<img src="assets/icon.png" width="88" alt="Kestrel" />
 
 # Kestrel
 
-[Android · debug APK / PWA](https://github.com/wunianze666-netizen/kestrel/actions/workflows/mobile.yml?query=branch%3Av0.5.1)
+**面向 Claude Code、Codex 与 OpenCode 的本机 Rust 网关：按任务限额、拦截重复请求，并支持可撤销的一键接入。**
 
-[**v0.5.1**](docs/releases/v0.5.1.md) · Messages → Chat 转换、托盘控制和支持可选控制的局域网手机端。离线仅保留界面。
+[Magpie](https://github.com/yetone/magpie) 的轻量本机替代方案：原样转发上游模型 ID，无需额外维护第二份模型目录。
 
-可选的 `/bridge/v1/messages` 将 Messages 转为 Chat。首个工具实时输出，后续并行工具在收到结束原因后依次输出。[Android 原生调试版 APK](https://github.com/wunianze666-netizen/kestrel/actions/workflows/mobile.yml?query=branch%3Av0.5.1) 可离线启动，粘贴一次性二维码链接配对。远程控制需在网关和手机服务两端显式启用。
+[下载 Mac (.dmg)](https://github.com/wunianze666-netizen/kestrel/releases/download/v0.5.1/kestrel-desktop-macos-arm64.dmg) · [Windows (.msi)](https://github.com/wunianze666-netizen/kestrel/releases/download/v0.5.1/kestrel-desktop-windows-x64.msi) · [Linux (.AppImage)](https://github.com/wunianze666-netizen/kestrel/releases/download/v0.5.1/kestrel-desktop-linux-x64.AppImage) · [v0.5.1 发布说明](docs/releases/v0.5.1.md) · [在线暂停模拟](https://wunianze666-netizen.github.io/kestrel/?lang=zh-CN#live-demo)
 
-### 悬停 · 分流 · 护航。
-
-**轻量平替 Magpie。模型目录零漂移，一键接入，原样还原。**
-
-**v0.5.0 mock · +61 µs** JSON p50 · **&lt;6 MiB RAM** (空闲) · **3.90 MiB** macOS arm64
-
-[![Release](https://img.shields.io/badge/Release-v0.5.1-blue?style=for-the-badge)](https://github.com/wunianze666-netizen/kestrel/releases/tag/v0.5.1) [![CI](https://img.shields.io/github/actions/workflow/status/wunianze666-netizen/kestrel/ci.yml?style=for-the-badge)](https://github.com/wunianze666-netizen/kestrel/actions/workflows/ci.yml) [![Binary](https://img.shields.io/badge/CLI-3.90_MiB-ca7439?style=for-the-badge)](docs/releases/v0.5.1.md) [![RAM](https://img.shields.io/badge/idle_RAM-3.8_MiB-287967?style=for-the-badge)](docs/releases/v0.5.1.md) [![Latency](https://img.shields.io/badge/p50-%2B61_µs-315c85?style=for-the-badge)](docs/releases/v0.5.1.md) [![License](https://img.shields.io/badge/license-MIT-596376?style=for-the-badge)](LICENSE)
-
-<h4><a href="https://wunianze666-netizen.github.io/kestrel/?lang=zh-CN">🌐 官网</a> · <a href="https://github.com/wunianze666-netizen/kestrel/releases/download/v0.5.1/kestrel-desktop-macos-arm64.dmg">🍎 下载 Mac (.dmg)</a> · <a href="https://github.com/wunianze666-netizen/kestrel/releases/download/v0.5.1/kestrel-desktop-windows-x64.msi">🪟 下载 Windows (.msi)</a> · <a href="https://github.com/wunianze666-netizen/kestrel/releases/download/v0.5.1/kestrel-desktop-linux-x64.AppImage">🐧 下载 Linux</a> · <a href="https://github.com/wunianze666-netizen/kestrel/discussions">💬 讨论</a></h4>
+[![Release v0.5.1](https://img.shields.io/badge/release-v0.5.1-0969da)](https://github.com/wunianze666-netizen/kestrel/releases/tag/v0.5.1) [![CI](https://github.com/wunianze666-netizen/kestrel/actions/workflows/ci.yml/badge.svg)](https://github.com/wunianze666-netizen/kestrel/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-57606a)](LICENSE)
 
 [English](README.md) · **简体中文** · [繁體中文](README.zh-TW.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Español](README.es.md) · [Deutsch](README.de.md) · [Français](README.fr.md)
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.png" />
-  <img src="assets/hero-light.png" alt="Kestrel · 悬停 · 分流 · 护航。" width="1200" />
+  <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/app-dashboard-zh-dark.png" />
+  <img src="docs/screenshots/app-dashboard-zh-light.png" alt="Kestrel 桌面版 v0.5.1 真实界面：显示 Claude Code、Codex 与 OpenCode 可撤销接入按钮、故障转移记录、各任务请求与字节预算，以及已转发与本机拦截请求。" width="960" />
 </picture>
 
-<img src="assets/desktop-demo.gif" width="1060" alt="Kestrel Desktop · Claude Code + Codex · 200 → 503 → 200 → 400" />
-
-<sub>Kestrel Desktop · mock API · 12 fps</sub>
+<sub>Kestrel 桌面版 v0.5.1 真实界面实拍（亮/暗主题，由本机 mock 状态数据渲染，非付费上游实跑）。同屏展示 Claude Code / Codex / OpenCode 可撤销接入与断开、任务预算进度以及本机拦截的重复/超限请求。</sub>
 
 </div>
 
-- 额外维护的模型目录容易过期
-- 手改配置容易丢失原设置
-- 反复重试掩盖故障，还会消耗预算
+### 适合谁，解决什么痛点
 
-| 🔴 Heavy Magpie / Raw API | 🦅 Kestrel |
-| --- | --- |
-| 额外维护的模型目录容易过期 | 原样转发模型 ID |
-| 手改配置容易丢失原设置 | 自动备份，逐字节还原 |
-| 反复重试掩盖故障，还会消耗预算 | 显式故障转移记录与本地预算 |
-| CLI + UI | 3.90 MiB CLI · Tauri 2 |
+适合同时使用 **Claude Code**、**Codex** 和 **OpenCode** 对接自有上游 API 或备用中转，希望在本机加上预算护栏、又不想维护重型代理层的开发者：
 
-## 🤖 一句话让 AI 助手完成安装
+- **不再重复改三份配置：** 每次换上游或切备用地址都要分别手改 Claude Code、Codex、OpenCode 三套配置，容易改错或丢掉原设置。Kestrel 将三者统一接入 `127.0.0.1:8787`，接入前自动备份为 `.kestrel.bak`，随时可通过 `kestrel disconnect` 逐字节还原。
+- **在失控请求烧光额度前拦下：** 代理死循环、短时间重复重试和超大请求体会在本机被任务请求数/字节上限与重复窗口直接拦截，同时记录显式故障转移历史，并支持桌面托盘或局域网配对手机随时暂停转发。
 
-> 请从 github.com/wunianze666-netizen/kestrel 安装 Kestrel，核对发布校验和，询问我的上游和客户端，执行 init 和 up，接入已关闭的客户端，再用 healthz 和 status 验证，勿调用付费 API。
+### 最短试用路径
 
-### ⚡ Kestrel CLI
+1. **桌面 App（v0.5.1）：** 下载 [macOS arm64 (.dmg)](https://github.com/wunianze666-netizen/kestrel/releases/download/v0.5.1/kestrel-desktop-macos-arm64.dmg)、[Windows x64 (.msi)](https://github.com/wunianze666-netizen/kestrel/releases/download/v0.5.1/kestrel-desktop-windows-x64.msi) 或 [Linux x64 (.AppImage)](https://github.com/wunianze666-netizen/kestrel/releases/download/v0.5.1/kestrel-desktop-linux-x64.AppImage)（安装包未签名，请在 [Releases](https://github.com/wunianze666-netizen/kestrel/releases/tag/v0.5.1) 核对 `SHA256SUMS.txt`）。打开后确认顶部显示 `运行中: 127.0.0.1:8787`，直接点击 **接入** Claude Code / Codex / OpenCode（随时点 **断开** 还原）。
+2. **命令行 CLI（macOS arm64 / Linux x86_64）：**
+   ```sh
+   curl -fsSL https://raw.githubusercontent.com/wunianze666-netizen/kestrel/v0.5.1/scripts/install.sh | sh -s -- v0.5.1
+   kestrel init --upstream http://127.0.0.1:8080 && kestrel up
+   kestrel connect codex && kestrel doctor   # 可撤销：kestrel disconnect codex && kestrel down
+   ```
+   *（若 Codex 已有自定义上游，请配合 `OPENAI_API_KEY` 使用 `codex --profile kestrel`。）*
+3. **一句话让 AI 助手完成安装：**
+   > 请从 github.com/wunianze666-netizen/kestrel 安装 Kestrel，核对发布校验和，询问我的上游和客户端，执行 init 和 up，接入已关闭的客户端，再用 healthz 和 status 验证，勿调用付费 API。
 
-```sh
-kestrel init --upstream http://127.0.0.1:8080
-kestrel up
-kestrel connect codex
-kestrel doctor
-kestrel status --json
-```
+> [!NOTE]
+> **区分暂停模拟与真实请求：** [官网交互式暂停/恢复演示](https://wunianze666-netizen.github.io/kestrel/?lang=zh-CN#live-demo)（以及上方桌面截图中的 mock 状态数据）均为纯前端/本机模拟，不会连接你的电脑，也不会发出任何网络请求。当你在本机 `127.0.0.1:8787` 运行 `kestrel` 后，**放行的真实请求**会携带客户端自身的 API key（`x-api-key` 或 `Authorization`）转发至你配置的上游；**超预算、重复或暂停期间的请求**会在本机直接拒绝，不会触达上游。
 
-**Codex 已有自定义上游** → `codex --profile kestrel` · `OPENAI_API_KEY`
+[官网](https://wunianze666-netizen.github.io/kestrel/?lang=zh-CN) · [快速开始](#start) · [桌面 App](#桌面-app) · [故障排查](#help) · [网关开销](#performance) · [Releases](https://github.com/wunianze666-netizen/kestrel/releases) · [讨论](https://github.com/wunianze666-netizen/kestrel/discussions) · [更新日志](CHANGELOG.md) · [贡献指南](CONTRIBUTING.md) · [安全政策](SECURITY.md)
 
-```sh
-kestrel disconnect codex
-kestrel down
-```
-
-[macOS arm64 · v0.5.0 mock](docs/releases/v0.5.1.md) · JSON **+61 µs** p50 · SSE **+91 µs** p50 · RSS **3.8 → 5.6 MiB**
-
-[官网](https://wunianze666-netizen.github.io/kestrel/?lang=zh-CN) · [快速开始](#start) · [桌面 App](#桌面-app) · [故障排查](#help) · [网关开销](#performance) · [Releases](https://github.com/wunianze666-netizen/kestrel/releases)
-
-[更新日志](CHANGELOG.md) · [贡献指南](CONTRIBUTING.md) · [安全政策](SECURITY.md)
-
-## 为什么比 Magpie 做得更少？
+## 为什么比 [Magpie](https://github.com/yetone/magpie) 做得更少？
 
 Kestrel 原样转发模型名和 /v1/models，不维护容易失步的目录，也不内置插件市场、MCP Hub 或自动分类器。默认只需一个 API，需要时再按协议分流。
 
@@ -94,11 +71,7 @@ kestrel serve --anthropic-upstream http://127.0.0.1:8081 --openai-upstream http:
 
 只在连接失败、超时、HTTP 429/5xx 或明确额度耗尽（402/422）时按序切换。流开始后或 HTTP 200 空回复绝不切换。超时不代表首个服务器没有处理请求。 **只配置可信地址。每次尝试都会转发原始请求体和 Authorization 或 x-api-key。无遥测。** POST 发出后，只有启用 --shared-idempotency 且可信上游共享 Idempotency-Key 去重时才能切换。
 
-`GET /kestrel/status` → `upstreams`, `current_upstream`, `failover_count`, `failovers` · [CLI / Desktop](docs/architecture.md)
-
-两次真实 Responses API 请求均返回 OK。以下直连与故障转移耗时包含上游延迟，仅为单次观察。
-
-2026-12-22 · codex/gpt-6.2-sol · HTTP 200 × 2 · 1.71 s / 8.91 s · input 5507 + output 5 · HTTP 400 ≤ 3 ms · x-should-retry: false
+`GET /kestrel/status` → `upstreams`, `current_upstream`, `failover_count`, `failovers` · [CLI / Desktop](docs/architecture.md) · [v0.5.1 发布说明](docs/releases/v0.5.1.md)（Messages → Chat 转换、托盘控制与局域网手机端）
 
 
 

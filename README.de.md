@@ -1,75 +1,54 @@
 <div align="center">
 
-<img src="assets/icon.png" width="108" alt="Kestrel" />
+<img src="assets/icon.png" width="88" alt="Kestrel" />
 
 # Kestrel
 
-[Android · debug APK / PWA](https://github.com/wunianze666-netizen/kestrel/actions/workflows/mobile.yml?query=branch%3Av0.5.1)
+**Lokales Rust-Gateway für Claude Code, Codex und OpenCode — Aufgaben-Budgets, Duplikat-Schutz und rückgängig machbare Einrichtung mit einem Befehl.**
 
-[**v0.5.1**](docs/releases/v0.5.1.md) · Messages → Chat, Tray-Steuerung und mobile LAN-Ansicht mit optionaler Steuerung. Offline bleibt nur die Oberfläche verfügbar.
+Eine schlanke lokale Alternative zu [Magpie](https://github.com/yetone/magpie), die Modell-IDs unverändert weiterleitet, ohne einen zweiten Modellkatalog zu pflegen.
 
-### Wachen. Leiten. Schützen.
+[Mac (.dmg)](https://github.com/wunianze666-netizen/kestrel/releases/download/v0.5.1/kestrel-desktop-macos-arm64.dmg) · [Windows (.msi)](https://github.com/wunianze666-netizen/kestrel/releases/download/v0.5.1/kestrel-desktop-windows-x64.msi) · [Linux (.AppImage)](https://github.com/wunianze666-netizen/kestrel/releases/download/v0.5.1/kestrel-desktop-linux-x64.AppImage) · [Hinweise zu v0.5.1](docs/releases/v0.5.1.md) · [Pause-Demo (simuliert)](https://wunianze666-netizen.github.io/kestrel/?lang=de#live-demo)
 
-**Die schlanke Magpie-Alternative. Deine Modellliste bleibt aktuell und die Verbindung lässt sich rückgängig machen.**
-
-**v0.5.0 mock · +61 µs** JSON p50 · **&lt;6 MiB RAM** (im Leerlauf) · **3.90 MiB** macOS arm64
-
-[![Release](https://img.shields.io/badge/Release-v0.5.1-blue?style=for-the-badge)](https://github.com/wunianze666-netizen/kestrel/releases/tag/v0.5.1) [![CI](https://img.shields.io/github/actions/workflow/status/wunianze666-netizen/kestrel/ci.yml?style=for-the-badge)](https://github.com/wunianze666-netizen/kestrel/actions/workflows/ci.yml) [![Binary](https://img.shields.io/badge/CLI-3.90_MiB-ca7439?style=for-the-badge)](docs/releases/v0.5.1.md) [![RAM](https://img.shields.io/badge/idle_RAM-3.8_MiB-287967?style=for-the-badge)](docs/releases/v0.5.1.md) [![Latency](https://img.shields.io/badge/p50-%2B61_µs-315c85?style=for-the-badge)](docs/releases/v0.5.1.md) [![License](https://img.shields.io/badge/license-MIT-596376?style=for-the-badge)](LICENSE)
-
-<h4><a href="https://wunianze666-netizen.github.io/kestrel/?lang=de">🌐 Website</a> · <a href="https://github.com/wunianze666-netizen/kestrel/releases/download/v0.5.1/kestrel-desktop-macos-arm64.dmg">🍎 Herunterladen Mac (.dmg)</a> · <a href="https://github.com/wunianze666-netizen/kestrel/releases/download/v0.5.1/kestrel-desktop-windows-x64.msi">🪟 Herunterladen Windows (.msi)</a> · <a href="https://github.com/wunianze666-netizen/kestrel/releases/download/v0.5.1/kestrel-desktop-linux-x64.AppImage">🐧 Herunterladen Linux</a> · <a href="https://github.com/wunianze666-netizen/kestrel/discussions">💬 Diskussionen</a></h4>
+[![Release v0.5.1](https://img.shields.io/badge/release-v0.5.1-0969da)](https://github.com/wunianze666-netizen/kestrel/releases/tag/v0.5.1) [![CI](https://github.com/wunianze666-netizen/kestrel/actions/workflows/ci.yml/badge.svg)](https://github.com/wunianze666-netizen/kestrel/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-57606a)](LICENSE)
 
 [English](README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Español](README.es.md) · **Deutsch** · [Français](README.fr.md)
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.png" />
-  <img src="assets/hero-light.png" alt="Kestrel · Wachen. Leiten. Schützen." width="1200" />
+  <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/app-dashboard-dark.png" />
+  <img src="docs/screenshots/app-dashboard-light.png" alt="Echte Oberfläche von Kestrel Desktop v0.5.1 mit rückgängig machbarer Verbindung für Claude Code, Codex und OpenCode, Ausweichverlauf, Aufgaben-Budgets sowie weitergeleiteten und lokal blockierten Anfragen." width="960" />
 </picture>
 
-<img src="assets/desktop-demo.gif" width="1060" alt="Kestrel Desktop · Claude Code + Codex · 200 → 503 → 200 → 400" />
-
-<sub>Kestrel Desktop · mock API · 12 fps</sub>
+<sub>Echte Oberfläche von Kestrel Desktop v0.5.1 (Hell &amp; Dunkel, gerendert mit lokalen Mock-Statusdaten — kein Live-Aufruf bezahlter Anbieter). Zeigt Connect/Disconnect für Claude Code, Codex und OpenCode, Aufgaben-Budgets sowie lokal blockierte Duplikat- und Limit-Anfragen.</sub>
 
 </div>
 
-- Ein zweiter Modellkatalog veraltet
-- Manuelle Änderungen gehen leicht verloren
-- Wiederholungen verdecken Ausfälle und kosten Geld
+### Für wen Kestrel gedacht ist & welche Probleme es löst
 
-| 🔴 Heavy Magpie / Raw API | 🦅 Kestrel |
-| --- | --- |
-| Ein zweiter Modellkatalog veraltet | Originale Modell-ID weiterleiten |
-| Manuelle Änderungen gehen leicht verloren | Bytegenau sichern und wiederherstellen |
-| Wiederholungen verdecken Ausfälle und kosten Geld | Protokollierte Ausweichrouten und lokale Limits |
-| CLI + UI | 3.90 MiB CLI · Tauri 2 |
+Für Entwickler, die **Claude Code**, **Codex** und **OpenCode** gegen eigene APIs oder Ausweichziele nutzen und lokale Schutzgrenzen ohne schweren Proxy-Stack wollen:
 
-## 🤖 Ein Satz für die Einrichtung per KI-Agent
+- **Schluss mit dreifacher Konfigurationsarbeit:** Beim Wechsel von Upstream oder Backup müssen sonst drei getrennte Dateien von Hand angepasst werden, wobei lokale Einstellungen leicht verloren gehen. Kestrel bündelt alle drei über `127.0.0.1:8787`, sichert jede Datei als `.kestrel.bak` und stellt sie mit `kestrel disconnect` bytegenau wieder her.
+- **Ausreißer stoppen, bevor sie Kontingent verbrennen:** Endlosschleifen, identische Wiederholungen und übergroße Anfragen werden lokal per Aufgaben-Budget (Anfragen & Bytes), Duplikatfenster, explizitem Failover-Protokoll sowie optionaler Pause-Steuerung (Tray oder gekoppeltes Smartphone im LAN) gebremst.
 
-> Installiere Kestrel von github.com/wunianze666-netizen/kestrel, prüfe die Prüfsumme, frage nach Upstream und Client, führe init und up aus, verbinde den geschlossenen Client und prüfe healthz und status ohne kostenpflichtige Aufrufe.
+### Kürzester Weg zum Ausprobieren
 
-### ⚡ Kestrel CLI
+1. **Desktop-App (v0.5.1):** Lade [macOS arm64 (.dmg)](https://github.com/wunianze666-netizen/kestrel/releases/download/v0.5.1/kestrel-desktop-macos-arm64.dmg), [Windows x64 (.msi)](https://github.com/wunianze666-netizen/kestrel/releases/download/v0.5.1/kestrel-desktop-windows-x64.msi) oder [Linux x64 (.AppImage)](https://github.com/wunianze666-netizen/kestrel/releases/download/v0.5.1/kestrel-desktop-linux-x64.AppImage) herunter (unsignierte Installer; prüfe `SHA256SUMS.txt` unter [Releases](https://github.com/wunianze666-netizen/kestrel/releases/tag/v0.5.1)). Öffne Kestrel Desktop, prüfe `Running on 127.0.0.1:8787` und klicke **Connect** für Claude Code, Codex oder OpenCode (**Disconnect** stellt den Originalzustand wieder her).
+2. **CLI (macOS arm64 / Linux x86_64):**
+   ```sh
+   curl -fsSL https://raw.githubusercontent.com/wunianze666-netizen/kestrel/v0.5.1/scripts/install.sh | sh -s -- v0.5.1
+   kestrel init --upstream http://127.0.0.1:8080 && kestrel up
+   kestrel connect codex && kestrel doctor   # rückgängig: kestrel disconnect codex && kestrel down
+   ```
+   *(Bei eigenem Codex-Anbieter `codex --profile kestrel` zusammen mit `OPENAI_API_KEY` nutzen.)*
+3. **Ein Satz für die Einrichtung per KI-Agent:**
+   > Installiere Kestrel von github.com/wunianze666-netizen/kestrel, prüfe die Prüfsumme, frage nach Upstream und Client, führe init und up aus, verbinde den geschlossenen Client und prüfe healthz und status ohne kostenpflichtige Aufrufe.
 
-```sh
-kestrel init --upstream http://127.0.0.1:8080
-kestrel up
-kestrel connect codex
-kestrel doctor
-kestrel status --json
-```
+> [!NOTE]
+> **Simulierte Pause-Demo vs. echte Anfragen:** Die [interaktive Pause-/Fortsetzen-Demo auf der Website](https://wunianze666-netizen.github.io/kestrel/?lang=de#live-demo) (ebenso die Mock-Statusdaten im Screenshot oben) läuft rein simuliert — es besteht keine Verbindung zu deinem Rechner und es wird kein Netzwerkverkehr ausgelöst. Sobald `kestrel` lokal auf `127.0.0.1:8787` läuft, werden **erlaubte Anfragen** mit dem API-Schlüssel deines Clients (`x-api-key` oder `Authorization`) an dein konfiguriertes Ziel weitergeleitet, während **Anfragen über Limit, Duplikate oder bei aktiver Pause** lokal ohne Upstream-Aufruf abgewiesen werden.
 
-**Eigener Codex-Anbieter** → `codex --profile kestrel` · `OPENAI_API_KEY`
+[Website](https://wunianze666-netizen.github.io/kestrel/?lang=de) · [Schnellstart](#start) · [Kestrel Desktop](#desktop) · [Fehlerbehebung](#help) · [Messwerte](#performance) · [Versionen](https://github.com/wunianze666-netizen/kestrel/releases) · [Diskussionen](https://github.com/wunianze666-netizen/kestrel/discussions) · [Änderungsprotokoll](CHANGELOG.md) · [Mitwirken](CONTRIBUTING.md) · [Sicherheit](SECURITY.md)
 
-```sh
-kestrel disconnect codex
-kestrel down
-```
-
-[macOS arm64 · v0.5.0 mock](docs/releases/v0.5.1.md) · JSON **+61 µs** p50 · SSE **+91 µs** p50 · RSS **3.8 → 5.6 MiB**
-
-[Website](https://wunianze666-netizen.github.io/kestrel/?lang=de) · [Schnellstart](#start) · [Kestrel Desktop](#desktop) · [Fehlerbehebung](#help) · [Messwerte](#performance) · [Versionen](https://github.com/wunianze666-netizen/kestrel/releases)
-
-[Änderungsprotokoll](CHANGELOG.md) · [Mitwirken](CONTRIBUTING.md) · [Sicherheit](SECURITY.md)
-
-## Warum weniger Funktionen als bei Magpie?
+## Warum weniger Funktionen als bei [Magpie](https://github.com/yetone/magpie)?
 
 Kestrel reicht Modellnamen und /v1/models unverändert durch. Ein eigener, potenziell veralteter Katalog, Plugin-Marktplatz, MCP Hub und automatische Klassifizierung entfallen. Eine API genügt, bei Bedarf lassen sich Protokolle trennen.
 
@@ -92,11 +71,7 @@ kestrel serve --anthropic-upstream http://127.0.0.1:8081 --openai-upstream http:
 
 Wechsel in Reihenfolge nur bei Verbindungsfehler, Zeitüberschreitung, HTTP 429/5xx oder ausdrücklich erschöpftem Kontingent (402/422). Kein Wechsel bei leerem HTTP 200 oder nach Streambeginn. Trotz Zeitüberschreitung kann die erste Anfrage verarbeitet worden sein. **Nur vertrauenswürdige Ziele eintragen. Jeder angefragte Server erhält den ursprünglichen Inhalt und Authorization oder x-api-key. Keine Telemetrie.** Nach dem POST-Versand erfordert der Wechsel --shared-idempotency und gemeinsame Deduplizierung per Idempotency-Key bei vertrauenswürdigen Zielen.
 
-`GET /kestrel/status` → `upstreams`, `current_upstream`, `failover_count`, `failovers` · [CLI / Desktop](docs/architecture.md)
-
-Zwei echte Responses-API-Aufrufe ergaben OK. Die Einzelmessungen für direkte Weiterleitung und Ausweichziel enthalten die Anbieterzeit.
-
-2026-12-22 · codex/gpt-6.2-sol · HTTP 200 × 2 · 1.71 s / 8.91 s · input 5507 + output 5 · HTTP 400 ≤ 3 ms · x-should-retry: false
+`GET /kestrel/status` → `upstreams`, `current_upstream`, `failover_count`, `failovers` · [CLI / Desktop](docs/architecture.md) · [Hinweise zu v0.5.1](docs/releases/v0.5.1.md) (Messages → Chat, Tray-Steuerung und mobile LAN-Ansicht)
 
 
 - **Budgets** — Begrenzt die Größe des Anfragekörpers sowie Gesamtbytes und Anfragen pro X-Kestrel-Task-Id. HTTP 400 nennt in error.message die anzupassende Option und liefert reason, estimate und limit.

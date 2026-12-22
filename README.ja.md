@@ -1,75 +1,54 @@
 <div align="center">
 
-<img src="assets/icon.png" width="108" alt="Kestrel" />
+<img src="assets/icon.png" width="88" alt="Kestrel" />
 
 # Kestrel
 
-[Android · debug APK / PWA](https://github.com/wunianze666-netizen/kestrel/actions/workflows/mobile.yml?query=branch%3Av0.5.1)
+**Claude Code・Codex・OpenCode 向けのローカル Rust ゲートウェイ。タスク別上限、重複リクエスト遮断、元に戻せるワンコマンド接続を備えています。**
 
-[**v0.5.1**](docs/releases/v0.5.1.md) · Messages → Chat 変換、トレイ操作、LAN 内の操作も可能なモバイル画面。オフラインでは画面のみ利用可能です。
+[Magpie](https://github.com/yetone/magpie) の軽量なローカル代替として、モデル一覧を別管理せず上流のモデル ID をそのまま転送します。
 
-### 見守る。振り分ける。守り抜く。
+[Mac (.dmg)](https://github.com/wunianze666-netizen/kestrel/releases/download/v0.5.1/kestrel-desktop-macos-arm64.dmg) · [Windows (.msi)](https://github.com/wunianze666-netizen/kestrel/releases/download/v0.5.1/kestrel-desktop-windows-x64.msi) · [Linux (.AppImage)](https://github.com/wunianze666-netizen/kestrel/releases/download/v0.5.1/kestrel-desktop-linux-x64.AppImage) · [v0.5.1 リリースノート](docs/releases/v0.5.1.md) · [一時停止デモ（シミュレーション）](https://wunianze666-netizen.github.io/kestrel/?lang=ja#live-demo)
 
-**Magpie の軽量な代替。モデル一覧はそのまま、ワンクリックで接続も復元も。**
-
-**v0.5.0 mock · +61 µs** JSON p50 · **&lt;6 MiB RAM** (待機時) · **3.90 MiB** macOS arm64
-
-[![Release](https://img.shields.io/badge/Release-v0.5.1-blue?style=for-the-badge)](https://github.com/wunianze666-netizen/kestrel/releases/tag/v0.5.1) [![CI](https://img.shields.io/github/actions/workflow/status/wunianze666-netizen/kestrel/ci.yml?style=for-the-badge)](https://github.com/wunianze666-netizen/kestrel/actions/workflows/ci.yml) [![Binary](https://img.shields.io/badge/CLI-3.90_MiB-ca7439?style=for-the-badge)](docs/releases/v0.5.1.md) [![RAM](https://img.shields.io/badge/idle_RAM-3.8_MiB-287967?style=for-the-badge)](docs/releases/v0.5.1.md) [![Latency](https://img.shields.io/badge/p50-%2B61_µs-315c85?style=for-the-badge)](docs/releases/v0.5.1.md) [![License](https://img.shields.io/badge/license-MIT-596376?style=for-the-badge)](LICENSE)
-
-<h4><a href="https://wunianze666-netizen.github.io/kestrel/?lang=ja">🌐 公式サイト</a> · <a href="https://github.com/wunianze666-netizen/kestrel/releases/download/v0.5.1/kestrel-desktop-macos-arm64.dmg">🍎 ダウンロード Mac (.dmg)</a> · <a href="https://github.com/wunianze666-netizen/kestrel/releases/download/v0.5.1/kestrel-desktop-windows-x64.msi">🪟 ダウンロード Windows (.msi)</a> · <a href="https://github.com/wunianze666-netizen/kestrel/releases/download/v0.5.1/kestrel-desktop-linux-x64.AppImage">🐧 ダウンロード Linux</a> · <a href="https://github.com/wunianze666-netizen/kestrel/discussions">💬 議論</a></h4>
+[![Release v0.5.1](https://img.shields.io/badge/release-v0.5.1-0969da)](https://github.com/wunianze666-netizen/kestrel/releases/tag/v0.5.1) [![CI](https://github.com/wunianze666-netizen/kestrel/actions/workflows/ci.yml/badge.svg)](https://github.com/wunianze666-netizen/kestrel/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-57606a)](LICENSE)
 
 [English](README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · **日本語** · [한국어](README.ko.md) · [Español](README.es.md) · [Deutsch](README.de.md) · [Français](README.fr.md)
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.png" />
-  <img src="assets/hero-light.png" alt="Kestrel · 見守る。振り分ける。守り抜く。" width="1200" />
+  <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/app-dashboard-ja-dark.png" />
+  <img src="docs/screenshots/app-dashboard-ja-light.png" alt="Kestrel Desktop v0.5.1 の実画面：Claude Code・Codex・OpenCode の接続／解除ボタン、フェイルオーバー履歴、タスク別の上限、転送済みおよびローカル拒否リクエストを表示。" width="960" />
 </picture>
 
-<img src="assets/desktop-demo.gif" width="1060" alt="Kestrel Desktop · Claude Code + Codex · 200 → 503 → 200 → 400" />
-
-<sub>Kestrel Desktop · mock API · 12 fps</sub>
+<sub>Kestrel Desktop v0.5.1 の実画面キャプチャ（ライト／ダーク対応、ローカル mock 状態データで描画・有料 API 実通信ではありません）。Claude Code・Codex・OpenCode の可逆な接続／解除、タスク別上限、重複・上限超過のローカル遮断を表示しています。</sub>
 
 </div>
 
-- 別のモデル一覧は古くなる
-- 手作業で設定を失いやすい
-- 再試行で障害が見えず費用が増える
+### 対象ユーザーと解決する課題
 
-| 🔴 Heavy Magpie / Raw API | 🦅 Kestrel |
-| --- | --- |
-| 別のモデル一覧は古くなる | 元のモデル ID を転送 |
-| 手作業で設定を失いやすい | バイト単位でバックアップと復元 |
-| 再試行で障害が見えず費用が増える | 切替履歴とローカル上限 |
-| CLI + UI | 3.90 MiB CLI · Tauri 2 |
+自前の API やバックアップ経路で **Claude Code**・**Codex**・**OpenCode** を使い、重いプロキシ層を増やさずにローカルで上限管理したい開発者向けです。
 
-## 🤖 AI エージェントに一文でセットアップを依頼
+- **3 つの設定ファイルを何度も手編集しない：** 接続先やバックアップを切り替えるたびに Claude Code・Codex・OpenCode の設定を個別編集すると、元の設定を壊しやすくなります。Kestrel は 3 つを `127.0.0.1:8787` にまとめ、`.kestrel.bak` に自動退避したうえで `kestrel disconnect` でバイト単位に復元します。
+- **暴走リクエストで枠を使い切る前に止める：** ループや同一リトライ、過大なリクエスト本文をタスク別回数・バイト上限と重複ウィンドウでローカル遮断し、フェイルオーバー履歴を残します。トレイや LAN ペアリングしたスマホから転送を一時停止することもできます。
 
-> github.com/wunianze666-netizen/kestrel から Kestrel を導入し、チェックサムを照合し、接続先とクライアントを私に確認して init と up を実行し、終了済みのクライアントを接続して、有料 API を使わず healthz と status で確認してください。
+### 最短で試す手順
 
-### ⚡ Kestrel CLI
+1. **デスクトップアプリ（v0.5.1）：** [macOS arm64 (.dmg)](https://github.com/wunianze666-netizen/kestrel/releases/download/v0.5.1/kestrel-desktop-macos-arm64.dmg)・[Windows x64 (.msi)](https://github.com/wunianze666-netizen/kestrel/releases/download/v0.5.1/kestrel-desktop-windows-x64.msi)・[Linux x64 (.AppImage)](https://github.com/wunianze666-netizen/kestrel/releases/download/v0.5.1/kestrel-desktop-linux-x64.AppImage) をダウンロード（未署名のため [Releases](https://github.com/wunianze666-netizen/kestrel/releases/tag/v0.5.1) の `SHA256SUMS.txt` を確認してください）。起動して `127.0.0.1:8787` 稼働を確認し、Claude Code・Codex・OpenCode の **接続** をクリック（いつでも **解除** で復元できます）。
+2. **CLI（macOS arm64 / Linux x86_64）：**
+   ```sh
+   curl -fsSL https://raw.githubusercontent.com/wunianze666-netizen/kestrel/v0.5.1/scripts/install.sh | sh -s -- v0.5.1
+   kestrel init --upstream http://127.0.0.1:8080 && kestrel up
+   kestrel connect codex && kestrel doctor   # 復元: kestrel disconnect codex && kestrel down
+   ```
+   *（Codex に既存のカスタムプロバイダーがある場合は `OPENAI_API_KEY` と共に `codex --profile kestrel` を使用します。）*
+3. **AI エージェントに一文でセットアップを依頼：**
+   > github.com/wunianze666-netizen/kestrel から Kestrel を導入し、チェックサムを照合し、接続先とクライアントを私に確認して init と up を実行し、終了済みのクライアントを接続して、有料 API を使わず healthz と status で確認してください。
 
-```sh
-kestrel init --upstream http://127.0.0.1:8080
-kestrel up
-kestrel connect codex
-kestrel doctor
-kestrel status --json
-```
+> [!NOTE]
+> **一時停止シミュレーションと実リクエストの違い：** [公式サイトの一時停止／再開デモ](https://wunianze666-netizen.github.io/kestrel/?lang=ja#live-demo)（および上記デスクトップ画像の mock 状態データ）は完全なシミュレーションであり、手元の端末へ接続したり外部通信を行ったりしません。ローカルの `127.0.0.1:8787` で `kestrel` を起動すると、**許可された実リクエスト**はクライアントの API キー（`x-api-key` または `Authorization`）のまま設定済み上流へ転送され、**上限超過・重複・一時停止中のリクエスト**は上流へ送らずローカルで拒否されます。
 
-**Codex のカスタムプロバイダー** → `codex --profile kestrel` · `OPENAI_API_KEY`
+[公式サイト](https://wunianze666-netizen.github.io/kestrel/?lang=ja) · [クイックスタート](#start) · [Kestrel Desktop](#desktop) · [トラブルシューティング](#help) · [実測結果](#performance) · [リリース](https://github.com/wunianze666-netizen/kestrel/releases) · [議論](https://github.com/wunianze666-netizen/kestrel/discussions) · [変更履歴](CHANGELOG.md) · [貢献ガイド](CONTRIBUTING.md) · [セキュリティ](SECURITY.md)
 
-```sh
-kestrel disconnect codex
-kestrel down
-```
-
-[macOS arm64 · v0.5.0 mock](docs/releases/v0.5.1.md) · JSON **+61 µs** p50 · SSE **+91 µs** p50 · RSS **3.8 → 5.6 MiB**
-
-[公式サイト](https://wunianze666-netizen.github.io/kestrel/?lang=ja) · [クイックスタート](#start) · [Kestrel Desktop](#desktop) · [トラブルシューティング](#help) · [実測結果](#performance) · [リリース](https://github.com/wunianze666-netizen/kestrel/releases)
-
-[変更履歴](CHANGELOG.md) · [貢献ガイド](CONTRIBUTING.md) · [セキュリティ](SECURITY.md)
-
-## Magpie よりも機能を絞った理由
+## [Magpie](https://github.com/yetone/magpie) よりも機能を絞った理由
 
 モデル名と /v1/models を変更せず転送します。同期ずれを招く独自カタログ、プラグイン市場、MCP Hub、自動分類器はありません。通常は API 1 つで十分で、必要な場合だけプロトコル別に設定できます。
 
@@ -92,11 +71,7 @@ kestrel serve --anthropic-upstream http://127.0.0.1:8081 --openai-upstream http:
 
 接続失敗、タイムアウト、HTTP 429/5xx、明示的な枠の超過（402/422）の場合のみ順に切り替えます。配信開始後や空の HTTP 200 では切り替えません。タイムアウト時も元のサーバーで処理済みの可能性があります。 **信頼できる転送先のみ指定してください。各転送先に元の本文と Authorization または x-api-key が送られます。テレメトリはありません。** POST 送信後の切替には --shared-idempotency と信頼済み接続先で共有する Idempotency-Key が必要です。
 
-`GET /kestrel/status` → `upstreams`, `current_upstream`, `failover_count`, `failovers` · [CLI / Desktop](docs/architecture.md)
-
-実際の Responses API 呼び出し 2 回で OK を確認しました。直接転送と切り替え時の値は転送先の遅延を含む単発の観測です。
-
-2026-12-22 · codex/gpt-6.2-sol · HTTP 200 × 2 · 1.71 s / 8.91 s · input 5507 + output 5 · HTTP 400 ≤ 3 ms · x-should-retry: false
+`GET /kestrel/status` → `upstreams`, `current_upstream`, `failover_count`, `failovers` · [CLI / Desktop](docs/architecture.md) · [v0.5.1 リリースノート](docs/releases/v0.5.1.md)（Messages → Chat 変換、トレイ操作、LAN モバイル画面）
 
 
 - **利用上限** — 本文のバイト数をリクエストごとに、合計バイト数と回数を X-Kestrel-Task-Id ごとに制限します。HTTP 400 の error.message に変更すべき引数を示し、reason、estimate、limit を返します。
