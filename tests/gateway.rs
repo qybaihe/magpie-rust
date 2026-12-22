@@ -53,18 +53,10 @@ impl Gateway {
     async fn launch(upstream: &[&str], args: &[&str], env: &[(&str, &str)]) -> Self {
         let mut process = Command::new(env!("CARGO_BIN_EXE_kestrel"));
         // Exercise CLI defaults independently of settings in the caller's shell.
-        for key in [
-            "KESTREL_LISTEN",
-            "KESTREL_UPSTREAM",
-            "KESTREL_MAX_REQUEST_BYTES",
-            "KESTREL_MAX_TASK_REQUESTS",
-            "KESTREL_MAX_TASK_INPUT_BYTES",
-            "KESTREL_DUPLICATE_WINDOW_MS",
-            "KESTREL_MAX_IDENTICAL_REQUESTS",
-            "KESTREL_MAX_ATTEMPTS",
-            "KESTREL_RETRIES",
-        ] {
-            process.env_remove(key);
+        for (key, _) in std::env::vars() {
+            if key.starts_with("KESTREL_") {
+                process.env_remove(key);
+            }
         }
         // Never pick up the developer's real config file, and never fight over port 8787.
         process.env("KESTREL_CONFIG", "/nonexistent/kestrel.env");
@@ -1754,14 +1746,27 @@ async fn cross_protocol_503_failover_enforces_credentials_replay_and_responses_b
                     assert_eq!(headers["anthropic-version"], "2023-06-01");
                     let req: Value = serde_json::from_slice(&body).unwrap();
                     if req["stream"] == true {
-                        let sse = concat!(
-                            "event: message_start\ndata: {\"type\":\"message_start\",\"message\":{\"id\":\"m_fo\",\"type\":\"message\",\"role\":\"assistant\",\"model\":\"claude-fo\",\"content\":[],\"usage\":{\"input_tokens\":6,\"output_tokens\":0}}}\n\n",
-                            "event: content_block_start\ndata: {\"type\":\"content_block_start\",\"index\":0,\"content_block\":{\"type\":\"text\",\"text\":\"\"}}\n\n",
-                            "event: content_block_delta\ndata: {\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\"from-anthropic\"}}\n\n",
-                            "event: content_block_stop\ndata: {\"type\":\"content_block_stop\",\"index\":0}\n\n",
-                            "event: message_delta\ndata: {\"type\":\"message_delta\",\"delta\":{\"stop_reason\":\"end_turn\",\"stop_sequence\":null},\"usage\":{\"output_tokens\":4}}\n\n",
-                            "event: message_stop\ndata: {\"type\":\"message_stop\"}\n\n"
-                        );
+                        let sse = if req["tools"].is_array() {
+                            concat!(
+                                "event: message_start\ndata: {\"type\":\"message_start\",\"message\":{\"id\":\"m_fo_t\",\"type\":\"message\",\"role\":\"assistant\",\"model\":\"claude-fo\",\"content\":[],\"usage\":{\"input_tokens\":6,\"output_tokens\":0}}}\n\n",
+                                "event: content_block_start\ndata: {\"type\":\"content_block_start\",\"index\":0,\"content_block\":{\"type\":\"tool_use\",\"id\":\"call_fo_1\",\"name\":\"get\",\"input\":{}}}\n\n",
+                                "event: content_block_delta\ndata: {\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"input_json_delta\",\"partial_json\":\"{\\\"k\\\":1}\"}}\n\n",
+                                "event: content_block_stop\ndata: {\"type\":\"content_block_stop\",\"index\":0}\n\n",
+                                "event: content_block_start\ndata: {\"type\":\"content_block_start\",\"index\":1,\"content_block\":{\"type\":\"tool_use\",\"id\":\"call_fo_2\",\"name\":\"get\",\"input\":{}}}\n\n",
+                                "event: content_block_stop\ndata: {\"type\":\"content_block_stop\",\"index\":1}\n\n",
+                                "event: message_delta\ndata: {\"type\":\"message_delta\",\"delta\":{\"stop_reason\":\"tool_use\",\"stop_sequence\":null},\"usage\":{\"output_tokens\":4}}\n\n",
+                                "event: message_stop\ndata: {\"type\":\"message_stop\"}\n\n"
+                            )
+                        } else {
+                            concat!(
+                                "event: message_start\ndata: {\"type\":\"message_start\",\"message\":{\"id\":\"m_fo\",\"type\":\"message\",\"role\":\"assistant\",\"model\":\"claude-fo\",\"content\":[],\"usage\":{\"input_tokens\":6,\"output_tokens\":0}}}\n\n",
+                                "event: content_block_start\ndata: {\"type\":\"content_block_start\",\"index\":0,\"content_block\":{\"type\":\"text\",\"text\":\"\"}}\n\n",
+                                "event: content_block_delta\ndata: {\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\"from-anthropic\"}}\n\n",
+                                "event: content_block_stop\ndata: {\"type\":\"content_block_stop\",\"index\":0}\n\n",
+                                "event: message_delta\ndata: {\"type\":\"message_delta\",\"delta\":{\"stop_reason\":\"end_turn\",\"stop_sequence\":null},\"usage\":{\"output_tokens\":4}}\n\n",
+                                "event: message_stop\ndata: {\"type\":\"message_stop\"}\n\n"
+                            )
+                        };
                         return ([(header::CONTENT_TYPE, "text/event-stream")], sse).into_response();
                     }
                     Json(json!({
@@ -1781,7 +1786,11 @@ async fn cross_protocol_503_failover_enforces_credentials_replay_and_responses_b
                     if req["input"] == "ok" {
                         return Json(json!({
                             "id": "resp_1",
-                            "response": {"usage": {"input_tokens": 7, "output_tokens": 3}}
+                            "object": "response",
+                            "status": "completed",
+                            "model": "gpt-5",
+                            "output": [{"type": "message", "id": "msg_1", "role": "assistant", "status": "completed", "content": [{"type": "output_text", "text": "passthrough-ok", "annotations": []}]}],
+                            "usage": {"input_tokens": 7, "output_tokens": 3, "total_tokens": 10}
                         }))
                         .into_response();
                     }
@@ -1927,32 +1936,126 @@ async fn cross_protocol_503_failover_enforces_credentials_replay_and_responses_b
     assert_eq!(v["content"][0]["text"], "from-openai");
     assert_eq!(v["stop_reason"], "end_turn");
 
-    // 4. Responses API boundary: pass-through works, 503 does NOT cross-protocol fail over
-    let ant_before = ant_hits.load(Ordering::SeqCst);
+    // 4. Responses API: pass-through preserves stateful fields; 503 failover only when
+    //    stateless + shared-idempotency + Idempotency-Key + independent Anthropic credential.
     let resp_ok = client()
         .post(gw.url("/v1/responses"))
         .bearer_auth("sk-openai-primary")
         .header("x-kestrel-task-id", "resp-task")
-        .json(&json!({"model": "gpt-5", "input": "ok"}))
+        .json(&json!({"model": "gpt-5", "input": "ok", "previous_response_id": "resp_prev", "store": true}))
         .send()
         .await
         .unwrap();
     assert_eq!(resp_ok.status(), StatusCode::OK);
-    resp_ok.bytes().await.unwrap();
-    let resp_503 = client()
-        .post(gw.url("/v1/responses"))
+    let resp_ok_json: Value = resp_ok.json().await.unwrap();
+    assert_eq!(
+        resp_ok_json["output"][0]["content"][0]["text"],
+        "passthrough-ok"
+    );
+
+    // 4a. Without --shared-idempotency: stateless /v1/responses 503 must NOT replay
+    let ant_before = ant_hits.load(Ordering::SeqCst);
+    let resp_no_shared = client()
+        .post(default_gw.url("/v1/responses"))
         .bearer_auth("sk-openai-primary")
-        .header("idempotency-key", "k-resp-503")
-        .json(&json!({"model": "gpt-5", "input": "fail"}))
+        .header("idempotency-key", "k-resp-no-shared")
+        .json(&json!({"model": "claude-fo", "input": "fail"}))
         .send()
         .await
         .unwrap();
-    assert_eq!(resp_503.status(), StatusCode::SERVICE_UNAVAILABLE);
+    assert_eq!(resp_no_shared.status(), StatusCode::SERVICE_UNAVAILABLE);
+    assert_eq!(ant_hits.load(Ordering::SeqCst), ant_before);
+
+    // 4b. Without independent --anthropic-api-key: stateless /v1/responses 503 must NOT fail over
+    let resp_no_cred = client()
+        .post(no_cred_gw.url("/v1/responses"))
+        .bearer_auth("sk-openai-primary")
+        .header("idempotency-key", "k-resp-no-cred")
+        .json(&json!({"model": "claude-fo", "input": "fail"}))
+        .send()
+        .await
+        .unwrap();
+    assert_eq!(resp_no_cred.status(), StatusCode::SERVICE_UNAVAILABLE);
+    assert_eq!(ant_hits.load(Ordering::SeqCst), ant_before);
+
+    // 4c. Without Idempotency-Key: stateless /v1/responses 503 must NOT replay
+    let resp_no_key = client()
+        .post(gw.url("/v1/responses"))
+        .bearer_auth("sk-openai-primary")
+        .json(&json!({"model": "claude-fo", "input": "fail"}))
+        .send()
+        .await
+        .unwrap();
+    assert_eq!(resp_no_key.status(), StatusCode::SERVICE_UNAVAILABLE);
+    assert_eq!(ant_hits.load(Ordering::SeqCst), ant_before);
+
+    // 4d. Stateful or non-equivalent /v1/responses on 503 must NOT cross-protocol fail over
+    for (idx, stateful) in [
+        json!({"model": "claude-fo", "input": "fail", "previous_response_id": "resp_prev"}),
+        json!({"model": "claude-fo", "input": "fail", "store": true}),
+        json!({"model": "claude-fo", "input": "fail", "reasoning": {"effort": "high"}}),
+        json!({"model": "claude-fo", "input": "fail", "tools": [{"type": "web_search_preview"}]}),
+    ]
+    .into_iter()
+    .enumerate()
+    {
+        let res = client()
+            .post(gw.url("/v1/responses"))
+            .bearer_auth("sk-openai-primary")
+            .header("idempotency-key", format!("k-resp-stateful-{idx}"))
+            .json(&stateful)
+            .send()
+            .await
+            .unwrap();
+        assert_eq!(res.status(), StatusCode::SERVICE_UNAVAILABLE, "{stateful}");
+    }
     assert_eq!(
         ant_hits.load(Ordering::SeqCst),
         ant_before,
-        "/v1/responses must not cross-protocol fail over to Anthropic"
+        "stateful/unsupported /v1/responses must never silently fail over to Anthropic"
     );
+
+    // 4e. Stateless /v1/responses JSON 503 -> safe cross-protocol failover to Anthropic
+    let resp_fo_json = client()
+        .post(gw.url("/v1/responses"))
+        .bearer_auth("sk-openai-primary")
+        .header("idempotency-key", "k-resp-json")
+        .header("x-kestrel-task-id", "fo-task")
+        .json(&json!({"model": "claude-fo", "store": false, "input": "fail"}))
+        .send()
+        .await
+        .unwrap();
+    assert_eq!(resp_fo_json.status(), StatusCode::OK);
+    let v: Value = resp_fo_json.json().await.unwrap();
+    assert_eq!(v["object"], "response");
+    assert_eq!(v["status"], "completed");
+    assert_eq!(v["output"][0]["content"][0]["text"], "from-anthropic");
+    assert_eq!(v["usage"]["total_tokens"], 10);
+
+    // 4f. Stateless /v1/responses SSE with multi-tool calls 503 -> safe streaming failover
+    let resp_fo_sse = client()
+        .post(gw.url("/v1/responses"))
+        .bearer_auth("sk-openai-primary")
+        .header("idempotency-key", "k-resp-sse")
+        .header("x-kestrel-task-id", "fo-task")
+        .json(&json!({
+            "model": "claude-fo",
+            "stream": true,
+            "store": false,
+            "tools": [{"type": "function", "name": "get", "parameters": {"type": "object"}}],
+            "input": "fail"
+        }))
+        .send()
+        .await
+        .unwrap();
+    assert_eq!(resp_fo_sse.status(), StatusCode::OK);
+    let sse = resp_fo_sse.text().await.unwrap();
+    assert!(sse.contains("event: response.created"));
+    assert!(sse.contains("event: response.output_item.added"));
+    assert!(sse.contains("event: response.function_call_arguments.delta"));
+    assert!(sse.contains("event: response.completed"));
+    assert!(sse.contains("call_fo_1") && sse.contains("call_fo_2"));
+    assert!(sse.contains("\"total_tokens\":10"));
 
     // 5. Status & privacy check: failover recorded, task budget counted once per request, no keys leaked
     let status: Value = client()
@@ -1963,7 +2066,7 @@ async fn cross_protocol_503_failover_enforces_credentials_replay_and_responses_b
         .json()
         .await
         .unwrap();
-    assert_eq!(status["failover_count"], 3);
+    assert_eq!(status["failover_count"], 5);
     let text = status.to_string();
     for secret in [
         "sk-openai-primary",
@@ -1979,9 +2082,545 @@ async fn cross_protocol_503_failover_enforces_credentials_replay_and_responses_b
         .iter()
         .find(|t| t["id"] == "fo-task")
         .unwrap();
-    assert_eq!(fo_task["requests"]["used"], 2);
-    assert_eq!(fo_task["model_tokens"]["input"], 12);
-    assert_eq!(fo_task["model_tokens"]["output"], 8);
+    assert_eq!(fo_task["requests"]["used"], 4);
+    assert_eq!(fo_task["model_tokens"]["input"], 24);
+    assert_eq!(fo_task["model_tokens"]["output"], 16);
     assert!(oa_hits.load(Ordering::SeqCst) > 0);
+    task.abort();
+}
+
+#[tokio::test]
+async fn responses_bridge_maps_stateless_multi_tools_stream_and_rejects_stateful() {
+    let server = TcpListener::bind("127.0.0.1:0").await.unwrap();
+    let base = format!("http://{}", server.local_addr().unwrap());
+    let hits = Arc::new(AtomicUsize::new(0));
+    let hits_clone = Arc::clone(&hits);
+    let app = Router::new().fallback(move |r: Request| {
+        let hits = Arc::clone(&hits_clone);
+        async move {
+            hits.fetch_add(1, Ordering::SeqCst);
+            assert_eq!(r.uri().path(), "/ant/v1/messages");
+            assert_eq!(r.headers()["anthropic-version"], "2023-06-01");
+            assert!(!r.headers().contains_key(header::AUTHORIZATION));
+            let key = r.headers()["x-api-key"].to_str().unwrap().to_owned();
+            assert!(
+                key == "sk-ant-resp-secret" || key == "sk-ant-resp-direct",
+                "unexpected key: {key}"
+            );
+            let req: Value =
+                serde_json::from_slice(&to_bytes(r.into_body(), 10000).await.unwrap()).unwrap();
+            assert_eq!(req["system"], "inst\n\ndev");
+            assert_eq!(req["tools"][0]["name"], "get");
+            assert_eq!(req["messages"][1]["role"], "assistant");
+            assert_eq!(req["messages"][1]["content"][0]["type"], "tool_use");
+            assert_eq!(req["messages"][1]["content"][1]["type"], "tool_use");
+            assert_eq!(req["messages"][2]["role"], "user");
+            assert_eq!(req["messages"][2]["content"][0]["type"], "tool_result");
+            assert_eq!(req["messages"][2]["content"][0]["tool_use_id"], "c1");
+            assert_eq!(req["messages"][2]["content"][1]["type"], "tool_result");
+            assert_eq!(req["messages"][2]["content"][1]["tool_use_id"], "c2");
+
+            if req["model"] == "error" {
+                return (StatusCode::UNAUTHORIZED, "sensitive-resp-ant-error").into_response();
+            }
+            if req["model"] == "disconnect" {
+                let partial = async_stream::stream! {
+                    yield Ok::<_, std::io::Error>(axum::body::Bytes::from_static(
+                        b"event: message_start\ndata: {\"type\":\"message_start\",\"message\":{\"id\":\"m_drop\",\"type\":\"message\",\"role\":\"assistant\",\"model\":\"claude\",\"content\":[],\"usage\":{\"input_tokens\":4,\"output_tokens\":0}}}\n\n",
+                    ));
+                    yield Ok(axum::body::Bytes::from_static(
+                        b"event: content_block_start\ndata: {\"type\":\"content_block_start\",\"index\":0,\"content_block\":{\"type\":\"text\",\"text\":\"\"}}\n\n",
+                    ));
+                    sleep(Duration::from_millis(30)).await;
+                    yield Err(std::io::Error::other("upstream dropped"));
+                };
+                return (
+                    [(header::CONTENT_TYPE, "text/event-stream")],
+                    Body::from_stream(partial),
+                )
+                    .into_response();
+            }
+            if req["model"] == "max_tokens" {
+                let sse = concat!(
+                    "event: message_start\ndata: {\"type\":\"message_start\",\"message\":{\"id\":\"msg_inc\",\"type\":\"message\",\"role\":\"assistant\",\"model\":\"claude-mock\",\"content\":[],\"usage\":{\"input_tokens\":5,\"output_tokens\":0}}}\n\n",
+                    "event: content_block_start\ndata: {\"type\":\"content_block_start\",\"index\":0,\"content_block\":{\"type\":\"text\",\"text\":\"\"}}\n\n",
+                    "event: content_block_delta\ndata: {\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"text_delta\",\"text\":\"partial\"}}\n\n",
+                    "event: content_block_stop\ndata: {\"type\":\"content_block_stop\",\"index\":0}\n\n",
+                    "event: message_delta\ndata: {\"type\":\"message_delta\",\"delta\":{\"stop_reason\":\"max_tokens\",\"stop_sequence\":null},\"usage\":{\"output_tokens\":2}}\n\n",
+                    "event: message_stop\ndata: {\"type\":\"message_stop\"}\n\n"
+                );
+                return ([(header::CONTENT_TYPE, "text/event-stream")], sse).into_response();
+            }
+            if req["stream"] == true {
+                let mut sse = String::new();
+                for (ev, data) in [
+                    (
+                        "message_start",
+                        json!({"type":"message_start","message":{"id":"msg_rs","type":"message","role":"assistant","model":"claude-mock","content":[],"stop_reason":null,"usage":{"input_tokens":8,"output_tokens":1}}}),
+                    ),
+                    ("ping", json!({"type":"ping"})),
+                    (
+                        "content_block_start",
+                        json!({"type":"content_block_start","index":0,"content_block":{"type":"text","text":""}}),
+                    ),
+                    (
+                        "content_block_delta",
+                        json!({"type":"content_block_delta","index":0,"delta":{"type":"text_delta","text":"hi"}}),
+                    ),
+                    (
+                        "content_block_stop",
+                        json!({"type":"content_block_stop","index":0}),
+                    ),
+                    (
+                        "content_block_start",
+                        json!({"type":"content_block_start","index":1,"content_block":{"type":"tool_use","id":"t1","name":"get","input":{}}}),
+                    ),
+                    (
+                        "content_block_delta",
+                        json!({"type":"content_block_delta","index":1,"delta":{"type":"input_json_delta","partial_json":"{\"n\":"}}),
+                    ),
+                    (
+                        "content_block_delta",
+                        json!({"type":"content_block_delta","index":1,"delta":{"type":"input_json_delta","partial_json":"1}"}}),
+                    ),
+                    (
+                        "content_block_stop",
+                        json!({"type":"content_block_stop","index":1}),
+                    ),
+                    (
+                        "content_block_start",
+                        json!({"type":"content_block_start","index":2,"content_block":{"type":"tool_use","id":"t2","name":"get","input":{}}}),
+                    ),
+                    (
+                        "content_block_stop",
+                        json!({"type":"content_block_stop","index":2}),
+                    ),
+                    (
+                        "message_delta",
+                        json!({"type":"message_delta","delta":{"stop_reason":"tool_use","stop_sequence":null},"usage":{"output_tokens":6}}),
+                    ),
+                    ("message_stop", json!({"type":"message_stop"})),
+                ] {
+                    sse += &format!("event: {ev}\ndata: {data}\n\n");
+                }
+                return ([(header::CONTENT_TYPE, "text/event-stream")], sse).into_response();
+            }
+            Json(json!({
+                "id": "msg_rj",
+                "type": "message",
+                "role": "assistant",
+                "model": "claude-mock",
+                "content": [
+                    {"type": "text", "text": "ok"},
+                    {"type": "tool_use", "id": "t1", "name": "get", "input": {"k": 1}},
+                    {"type": "tool_use", "id": "t2", "name": "get", "input": {}}
+                ],
+                "stop_reason": "tool_use",
+                "stop_sequence": null,
+                "usage": {"input_tokens": 8, "output_tokens": 6}
+            }))
+            .into_response()
+        }
+    });
+    let task = tokio::spawn(async move { axum::serve(server, app).await.unwrap() });
+    let mut gateway = Gateway::start_with(
+        &base,
+        &[
+            "--anthropic-upstream",
+            &format!("{base}/ant"),
+            "--anthropic-api-key",
+            "sk-ant-resp-secret",
+            "--max-task-requests",
+            "10",
+        ],
+    )
+    .await;
+    let body_for = |model: &str, stream: bool| {
+        json!({
+            "model": model,
+            "instructions": "inst",
+            "stream": stream,
+            "store": false,
+            "tools": [{"type": "function", "name": "get", "parameters": {"type": "object"}}],
+            "input": [
+                {"type": "message", "role": "developer", "content": [{"type": "input_text", "text": "dev"}]},
+                {"type": "message", "role": "user", "content": [{"type": "input_text", "text": "hi"}]},
+                {"type": "function_call", "call_id": "c1", "name": "get", "arguments": "{}"},
+                {"type": "function_call", "call_id": "c2", "name": "get", "arguments": "{\"k\":2}"},
+                {"type": "function_call_output", "call_id": "c1", "output": "ok"},
+                {"type": "function_call_output", "call_id": "c2", "output": "done"}
+            ]
+        })
+    };
+
+    // 1. Non-streaming JSON
+    let resp = client()
+        .post(gateway.url("/bridge/v1/responses"))
+        .bearer_auth("sk-openai-resp-secret")
+        .header("x-kestrel-task-id", "resp-bridge-task")
+        .json(&body_for("claude-mock", false))
+        .send()
+        .await
+        .unwrap();
+    assert_eq!(resp.status(), StatusCode::OK);
+    let v: Value = resp.json().await.unwrap();
+    assert_eq!(v["object"], "response");
+    assert_eq!(v["status"], "completed");
+    assert_eq!(v["output"][0]["type"], "message");
+    assert_eq!(v["output"][0]["content"][0]["text"], "ok");
+    assert_eq!(v["output"][1]["type"], "function_call");
+    assert_eq!(v["output"][1]["call_id"], "t1");
+    assert_eq!(v["output"][2]["call_id"], "t2");
+    assert_eq!(v["output"][2]["arguments"], "{}");
+    assert_eq!(
+        v["usage"],
+        json!({"input_tokens": 8, "output_tokens": 6, "total_tokens": 14})
+    );
+
+    // 2. Streaming SSE with text + parallel tools (including empty {}) + usage
+    let resp = client()
+        .post(gateway.url("/bridge/v1/responses"))
+        .bearer_auth("sk-openai-resp-secret")
+        .header("x-kestrel-task-id", "resp-bridge-task")
+        .json(&body_for("claude-mock", true))
+        .send()
+        .await
+        .unwrap();
+    assert_eq!(resp.status(), StatusCode::OK);
+    let sse = resp.text().await.unwrap();
+    let events: Vec<Value> = sse
+        .lines()
+        .filter_map(|l| l.strip_prefix("data: "))
+        .map(|l| serde_json::from_str(l).unwrap())
+        .collect();
+    assert_eq!(events.first().unwrap()["type"], "response.created");
+    let last = events.last().unwrap();
+    assert_eq!(last["type"], "response.completed");
+    assert_eq!(last["response"]["output"][0]["content"][0]["text"], "hi");
+    assert_eq!(last["response"]["output"][1]["call_id"], "t1");
+    assert_eq!(last["response"]["output"][1]["arguments"], "{\"n\":1}");
+    assert_eq!(last["response"]["output"][2]["call_id"], "t2");
+    assert_eq!(last["response"]["output"][2]["arguments"], "{}");
+    assert_eq!(last["response"]["usage"]["total_tokens"], 14);
+
+    // 3. Streaming max_tokens -> response.incomplete
+    let resp = client()
+        .post(gateway.url("/bridge/v1/responses"))
+        .bearer_auth("sk-openai-resp-secret")
+        .json(&body_for("max_tokens", true))
+        .send()
+        .await
+        .unwrap();
+    assert_eq!(resp.status(), StatusCode::OK);
+    let inc_sse = resp.text().await.unwrap();
+    assert!(inc_sse.contains("event: response.incomplete"));
+    assert!(inc_sse.contains("\"max_output_tokens\""));
+
+    // 4. Upstream HTTP error sanitized
+    let resp = client()
+        .post(gateway.url("/bridge/v1/responses"))
+        .bearer_auth("sk-openai-resp-secret")
+        .json(&body_for("error", false))
+        .send()
+        .await
+        .unwrap();
+    assert_eq!(resp.status(), StatusCode::UNAUTHORIZED);
+    let err_text = resp.text().await.unwrap();
+    assert!(!err_text.contains("sensitive-resp-ant-error"));
+    assert!(err_text.contains("authentication_error"));
+
+    // 5. Upstream disconnect never emits response.completed and logs complete=false
+    let resp = client()
+        .post(gateway.url("/bridge/v1/responses"))
+        .bearer_auth("sk-openai-resp-secret")
+        .json(&body_for("disconnect", true))
+        .send()
+        .await
+        .unwrap();
+    assert_eq!(resp.status(), StatusCode::OK);
+    let mut streamed = Vec::new();
+    let mut resp = resp;
+    let mut stream_err = false;
+    loop {
+        match resp.chunk().await {
+            Ok(Some(c)) => streamed.extend_from_slice(&c),
+            Ok(None) => break,
+            Err(_) => {
+                stream_err = true;
+                break;
+            }
+        }
+    }
+    let body_str = String::from_utf8_lossy(&streamed);
+    assert!(stream_err || body_str.contains("upstream_stream_error"));
+    assert!(!body_str.contains("response.completed"));
+    let mut saw_incomplete = false;
+    for _ in 0..10 {
+        let ev = event_kind(&mut gateway.events, "response_usage").await;
+        if ev["complete"] == false {
+            saw_incomplete = true;
+            break;
+        }
+    }
+    assert!(saw_incomplete, "expected complete=false response_usage");
+
+    // 6. Explicit rejection of stateful operations & unsupported fields (zero upstream hits)
+    let before_reject = hits.load(Ordering::SeqCst);
+    for (req_body, expected_code) in [
+        (
+            json!({"model": "claude-mock", "input": "hi", "previous_response_id": "resp_1"}),
+            "unsupported_stateful_responses",
+        ),
+        (
+            json!({"model": "claude-mock", "input": "hi", "store": true}),
+            "unsupported_stateful_responses",
+        ),
+        (
+            json!({"model": "claude-mock", "input": "hi", "background": true}),
+            "unsupported_stateful_responses",
+        ),
+        (
+            json!({"model": "claude-mock", "input": "hi", "conversation": "conv_1"}),
+            "unsupported_stateful_responses",
+        ),
+        (
+            json!({"model": "claude-mock", "input": [{"type": "item_reference", "id": "i1"}]}),
+            "unsupported_stateful_responses",
+        ),
+        (
+            json!({"model": "claude-mock", "input": "hi", "tools": [{"type": "web_search_preview"}]}),
+            "unsupported_responses_tool",
+        ),
+        (
+            json!({"model": "claude-mock", "input": "hi", "reasoning": {"effort": "high"}}),
+            "unsupported_responses_field",
+        ),
+    ] {
+        let r = client()
+            .post(gateway.url("/bridge/v1/responses"))
+            .bearer_auth("sk-openai-resp-secret")
+            .json(&req_body)
+            .send()
+            .await
+            .unwrap();
+        assert_eq!(r.status(), StatusCode::BAD_REQUEST, "{req_body}");
+        assert_eq!(r.headers()["x-should-retry"], "false");
+        let err: Value = r.json().await.unwrap();
+        assert_eq!(err["error"]["code"], expected_code, "{err}");
+    }
+    for (method, path) in [
+        (reqwest::Method::GET, "/bridge/v1/responses/resp_1"),
+        (reqwest::Method::DELETE, "/bridge/v1/responses/resp_1"),
+        (reqwest::Method::POST, "/bridge/v1/responses/resp_1/cancel"),
+        (reqwest::Method::GET, "/bridge/v1/responses"),
+    ] {
+        let r = client()
+            .request(method, gateway.url(path))
+            .bearer_auth("sk-openai-resp-secret")
+            .send()
+            .await
+            .unwrap();
+        assert_eq!(r.status(), StatusCode::BAD_REQUEST, "{path}");
+        assert_eq!(r.headers()["x-should-retry"], "false");
+        let err: Value = r.json().await.unwrap();
+        assert_eq!(err["error"]["code"], "unsupported_stateful_responses");
+    }
+    assert_eq!(
+        hits.load(Ordering::SeqCst),
+        before_reject,
+        "rejected stateful/unsupported bridge requests must never reach upstream"
+    );
+
+    // 7. Privacy & task budget check
+    let status: Value = client()
+        .get(gateway.url("/kestrel/status"))
+        .send()
+        .await
+        .unwrap()
+        .json()
+        .await
+        .unwrap();
+    let status_text = status.to_string();
+    for secret in ["sk-ant-resp-secret", "sk-openai-resp-secret"] {
+        assert!(!status_text.contains(secret), "status leaked {secret}");
+    }
+    let tasks = status["tasks"].as_array().unwrap();
+    assert_eq!(tasks.len(), 1);
+    assert_eq!(tasks[0]["id"], "resp-bridge-task");
+    assert_eq!(tasks[0]["requests"]["used"], 2);
+    assert_eq!(tasks[0]["model_tokens"]["input"], 16);
+    assert_eq!(tasks[0]["model_tokens"]["output"], 12);
+
+    // 8. Auth boundary without --anthropic-api-key: refuse OpenAI Bearer, allow explicit x-api-key
+    let no_key_gw =
+        Gateway::start_with(&base, &["--anthropic-upstream", &format!("{base}/ant")]).await;
+    let before = hits.load(Ordering::SeqCst);
+    let refused = client()
+        .post(no_key_gw.url("/bridge/v1/responses"))
+        .bearer_auth("sk-openai-resp-secret")
+        .json(&body_for("claude-mock", false))
+        .send()
+        .await
+        .unwrap();
+    assert_eq!(refused.status(), StatusCode::UNAUTHORIZED);
+    assert_eq!(
+        hits.load(Ordering::SeqCst),
+        before,
+        "must not call Anthropic with OpenAI Authorization"
+    );
+    let ok = client()
+        .post(no_key_gw.url("/bridge/v1/responses"))
+        .header("x-api-key", "sk-ant-resp-direct")
+        .json(&body_for("claude-mock", false))
+        .send()
+        .await
+        .unwrap();
+    assert_eq!(ok.status(), StatusCode::OK);
+    task.abort();
+}
+
+#[tokio::test]
+async fn responses_passthrough_sse_validates_lifecycle_and_disconnect() {
+    let server = TcpListener::bind("127.0.0.1:0").await.unwrap();
+    let base = format!("http://{}", server.local_addr().unwrap());
+    let app = Router::new().fallback(|r: Request| async move {
+        let path = r.uri().path().to_owned();
+        if path == "/oa/v1/responses/resp_123" {
+            return Json(json!({"id": "resp_123", "status": "completed"})).into_response();
+        }
+        assert_eq!(path, "/oa/v1/responses");
+        let req: Value =
+            serde_json::from_slice(&to_bytes(r.into_body(), 10000).await.unwrap()).unwrap();
+        let mode = req["input"].as_str().unwrap_or("");
+        match mode {
+            "valid" => {
+                let body = concat!(
+                    "event: response.created\ndata: {\"type\":\"response.created\",\"response\":{\"id\":\"resp_ok\",\"status\":\"in_progress\"}}\n\n",
+                    "event: response.output_item.added\ndata: {\"type\":\"response.output_item.added\",\"output_index\":0,\"item\":{\"type\":\"message\",\"id\":\"msg_1\",\"role\":\"assistant\",\"status\":\"in_progress\",\"content\":[]}}\n\n",
+                    "event: response.output_text.delta\ndata: {\"type\":\"response.output_text.delta\",\"output_index\":0,\"content_index\":0,\"item_id\":\"msg_1\",\"delta\":\"hello\"}\n\n",
+                    "event: response.output_item.done\ndata: {\"type\":\"response.output_item.done\",\"output_index\":0,\"item\":{\"type\":\"message\",\"id\":\"msg_1\",\"role\":\"assistant\",\"status\":\"completed\",\"content\":[{\"type\":\"output_text\",\"text\":\"hello\",\"annotations\":[]}]}}\n\n",
+                    "event: response.completed\ndata: {\"type\":\"response.completed\",\"response\":{\"id\":\"resp_ok\",\"status\":\"completed\",\"output\":[],\"usage\":{\"input_tokens\":3,\"output_tokens\":2,\"total_tokens\":5}}}\n\n"
+                );
+                sse(Body::from(body))
+            }
+            "truncated" => {
+                let body = concat!(
+                    "event: response.created\ndata: {\"type\":\"response.created\",\"response\":{\"id\":\"resp_tr\",\"status\":\"in_progress\"}}\n\n",
+                    "event: response.output_item.added\ndata: {\"type\":\"response.output_item.added\",\"output_index\":0,\"item\":{\"type\":\"message\",\"id\":\"msg_1\",\"role\":\"assistant\",\"status\":\"in_progress\",\"content\":[]}}\n\n",
+                    "event: response.output_text.delta\ndata: {\"type\":\"response.output_text.delta\",\"output_index\":0,\"content_index\":0,\"item_id\":\"msg_1\",\"delta\":\"half\"}\n\n"
+                );
+                sse(Body::from(body))
+            }
+            "unclosed_item" => {
+                let body = concat!(
+                    "event: response.created\ndata: {\"type\":\"response.created\",\"response\":{\"id\":\"resp_uc\",\"status\":\"in_progress\"}}\n\n",
+                    "event: response.output_item.added\ndata: {\"type\":\"response.output_item.added\",\"output_index\":0,\"item\":{\"type\":\"message\",\"id\":\"msg_1\",\"role\":\"assistant\",\"status\":\"in_progress\",\"content\":[]}}\n\n",
+                    "event: response.completed\ndata: {\"type\":\"response.completed\",\"response\":{\"id\":\"resp_uc\",\"status\":\"completed\",\"output\":[]}}\n\n"
+                );
+                sse(Body::from(body))
+            }
+            "bad_tool_args" => {
+                let body = concat!(
+                    "event: response.created\ndata: {\"type\":\"response.created\",\"response\":{\"id\":\"resp_bt\",\"status\":\"in_progress\"}}\n\n",
+                    "event: response.output_item.added\ndata: {\"type\":\"response.output_item.added\",\"output_index\":0,\"item\":{\"type\":\"function_call\",\"id\":\"fc_1\",\"call_id\":\"c1\",\"name\":\"f\",\"arguments\":\"\",\"status\":\"in_progress\"}}\n\n",
+                    "event: response.output_item.done\ndata: {\"type\":\"response.output_item.done\",\"output_index\":0,\"item\":{\"type\":\"function_call\",\"id\":\"fc_1\",\"call_id\":\"c1\",\"name\":\"f\",\"arguments\":\"{\",\"status\":\"completed\"}}\n\n",
+                    "event: response.completed\ndata: {\"type\":\"response.completed\",\"response\":{\"id\":\"resp_bt\",\"status\":\"completed\",\"output\":[]}}\n\n"
+                );
+                sse(Body::from(body))
+            }
+            "disconnect" => {
+                let stream = async_stream::stream! {
+                    yield Ok::<_, std::io::Error>(Bytes::from_static(
+                        b"event: response.created\ndata: {\"type\":\"response.created\",\"response\":{\"id\":\"resp_dc\",\"status\":\"in_progress\"}}\n\n",
+                    ));
+                    sleep(Duration::from_millis(20)).await;
+                    yield Err(std::io::Error::other("upstream disconnected"));
+                };
+                sse(Body::from_stream(stream))
+            }
+            _ => StatusCode::BAD_REQUEST.into_response(),
+        }
+    });
+    let task = tokio::spawn(async move { axum::serve(server, app).await.unwrap() });
+    let mut gateway =
+        Gateway::start_with(&base, &["--openai-upstream", &format!("{base}/oa")]).await;
+
+    // Stateful sub-resource GET /v1/responses/{id} passes through to --openai-upstream.
+    let get_resp = client()
+        .get(gateway.url("/v1/responses/resp_123"))
+        .bearer_auth("sk-oa")
+        .send()
+        .await
+        .unwrap();
+    assert_eq!(get_resp.status(), StatusCode::OK);
+    let get_json: Value = get_resp.json().await.unwrap();
+    assert_eq!(get_json["id"], "resp_123");
+    let _ = event_kind(&mut gateway.events, "response_usage").await;
+
+    // Valid Responses SSE passes through cleanly with complete=true and usage.
+    let ok = client()
+        .post(gateway.url("/v1/responses"))
+        .bearer_auth("sk-oa")
+        .json(&json!({"model": "gpt-5", "stream": true, "previous_response_id": "resp_prev", "input": "valid"}))
+        .send()
+        .await
+        .unwrap();
+    assert_eq!(ok.status(), StatusCode::OK);
+    let ok_text = ok.text().await.unwrap();
+    assert!(ok_text.contains("event: response.completed"));
+    let usage = event_kind(&mut gateway.events, "response_usage").await;
+    assert_eq!(usage["complete"], true);
+    assert_eq!(usage["model_tokens"]["total"], 5);
+
+    // Truncated, lifecycle-violating, malformed-tool, and disconnected streams all abort with complete=false.
+    for (mode, expected_reason) in [
+        ("truncated", "incomplete_responses_stream"),
+        ("unclosed_item", "responses_lifecycle_error"),
+        ("bad_tool_args", "invalid_responses_sse"),
+        ("disconnect", "upstream_body_error"),
+    ] {
+        let resp = client()
+            .post(gateway.url("/v1/responses"))
+            .bearer_auth("sk-oa")
+            .json(&json!({"model": "gpt-5", "stream": true, "input": mode}))
+            .send()
+            .await
+            .unwrap();
+        assert_eq!(resp.status(), StatusCode::OK, "{mode}");
+        let mut stream = resp.bytes_stream();
+        let mut saw_err = false;
+        let mut collected = Vec::new();
+        while let Some(item) = stream.next().await {
+            match item {
+                Ok(c) => collected.extend_from_slice(&c),
+                Err(_) => {
+                    saw_err = true;
+                    break;
+                }
+            }
+        }
+        assert!(saw_err, "expected stream body error for {mode}");
+        let body_str = String::from_utf8_lossy(&collected);
+        assert!(
+            !body_str.contains("response.completed"),
+            "{mode} must not emit response.completed"
+        );
+        let mut saw_reason = false;
+        let mut saw_incomplete = false;
+        for _ in 0..8 {
+            let ev = next_event(&mut gateway.events).await;
+            if ev["event"] == "request" && ev["reason"] == expected_reason {
+                saw_reason = true;
+            }
+            if ev["event"] == "response_usage" && ev["complete"] == false {
+                saw_incomplete = true;
+            }
+            if saw_reason && saw_incomplete {
+                break;
+            }
+        }
+        assert!(saw_reason, "expected {expected_reason} log for {mode}");
+        assert!(saw_incomplete, "expected complete=false for {mode}");
+    }
     task.abort();
 }

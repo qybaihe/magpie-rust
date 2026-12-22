@@ -66,10 +66,37 @@ kestrel serve --anthropic-upstream http://127.0.0.1:8081 --openai-upstream http:
 | CLI | Environment variable | API |
 | --- | --- | --- |
 | `--anthropic-upstream` | `KESTREL_ANTHROPIC_UPSTREAM` | /v1/messages |
-| `--openai-upstream` | `KESTREL_OPENAI_UPSTREAM` | /v1/responses · /v1/chat/completions · /v1/models |
+| `--openai-upstream` | `KESTREL_OPENAI_UPSTREAM` | /v1/responses · /v1/responses/* · /v1/chat/completions · /v1/models |
 | `--fallback` | `KESTREL_FALLBACK_UPSTREAMS` | URL,URL |
+| `--anthropic-api-key` | `KESTREL_ANTHROPIC_API_KEY` | Independent key used only when forwarding to Anthropic (CLI/env only, never written to `kestrel.env`) |
+| `--openai-api-key` | `KESTREL_OPENAI_API_KEY` | Independent key used only when forwarding to OpenAI (CLI/env only, never written to `kestrel.env`) |
+| `--shared-idempotency` | `KESTREL_SHARED_IDEMPOTENCY` | Opt-in flag allowing POST failover when the request carries a non-empty `Idempotency-Key` |
 
-Backups are tried in order only on connection failure, timeout, HTTP 429/5xx or explicit quota exhaustion (402/422). Never after streaming starts or on an empty HTTP 200. A timeout can still mean the first server processed the request. **Only configure trusted destinations. Each attempted server receives the original body and Authorization or x-api-key. No telemetry.** After dispatch, POST failover requires --shared-idempotency and an Idempotency-Key shared across trusted targets.
+Backups are tried in order only on connection failure, timeout, HTTP 429/5xx or explicit quota exhaustion (402/422). Never after streaming starts or on an empty HTTP 200. A timeout can still mean the first server processed the request. **Only configure trusted destinations. Same-protocol targets receive the original body and Authorization or x-api-key; cross-protocol bridges and failover never forward one provider's credentials to another provider. No telemetry.** After dispatch, POST failover requires `--shared-idempotency` and a non-empty `Idempotency-Key` shared across trusted targets.
+
+### Cross-protocol bridges & safe 503 failover
+
+Same-protocol paths (`/v1/messages`, `/v1/chat/completions`, `/v1/responses`, `/v1/responses/*`) pass through unchanged to their matching upstream, preserving all provider-native parameters (such as `previous_response_id`, `store`, `reasoning`, and server-side tools).
+
+When you need explicit protocol translation or cross-protocol 503 failover:
+
+- **Explicit bridge routes (fail-closed, stateless JSON & SSE):**
+  - `POST /bridge/v1/messages`: Anthropic Messages → OpenAI Chat Completions (text & parallel tool calls).
+  - `POST /bridge/v1/chat/completions`: OpenAI Chat Completions → Anthropic Messages (text, parallel tool calls, merged `tool_result` turns).
+  - `POST /bridge/v1/responses`: OpenAI Responses API → Anthropic Messages (stateless text, `instructions`/leading `developer`/`system`, `function` tools, parallel `function_call`/`function_call_output`, Responses SSE lifecycle `response.created` → `response.completed`/`response.incomplete`).
+- **Explicit rejections (never silently dropped):** `/bridge/v1/responses` and `/bridge/v1/responses/*` reject stateful operations (`previous_response_id`, `conversation`, `store: true`, `background: true`, `item_reference`, and retrieve/delete/cancel sub-resources), server-side/built-in tools (such as `web_search_preview`), `reasoning` options/items, `strict: true` schemas, structured `text.format` / `verbosity`, and media blocks with `400` (`x-should-retry: false`).
+- **Credential isolation:** `/bridge/v1/chat/completions` and `/bridge/v1/responses` never forward OpenAI `Authorization: Bearer` headers to Anthropic; they require `--anthropic-api-key` (`KESTREL_ANTHROPIC_API_KEY`) or an explicit `x-api-key` header (otherwise `401`). API keys are never written to `kestrel.env`, `/kestrel/status`, or stderr logs.
+- **Cross-protocol 503 failover:** On `503` (or other pre-stream retryable failures), Kestrel can fail over `/v1/chat/completions` → Anthropic `/v1/messages`, `/v1/messages` → OpenAI `/v1/chat/completions`, and stateless `/v1/responses` → Anthropic `/v1/messages` **only when** all of the following hold: an alternate upstream URL is configured, its independent API key (`--anthropic-api-key` / `--openai-api-key`) is configured, `--shared-idempotency` is enabled, the request includes a non-empty `Idempotency-Key`, and the request is statelessly translatable. Stateful or non-equivalent `/v1/responses` requests never silently fail over and return the upstream `503`.
+
+```sh
+# Example: OpenAI primary with safe cross-protocol failover to Anthropic
+KESTREL_ANTHROPIC_API_KEY="$ANTHROPIC_API_KEY" \
+kestrel serve \
+  --upstream https://api.openai.com \
+  --openai-upstream https://api.openai.com \
+  --anthropic-upstream https://api.anthropic.com \
+  --shared-idempotency
+```
 
 `GET /kestrel/status` → `upstreams`, `current_upstream`, `failover_count`, `failovers` · [CLI / Desktop](docs/architecture.md) · [v0.5.1 release notes](docs/releases/v0.5.1.md) (Messages → Chat bridge, tray controls, and LAN companion)
 
@@ -77,7 +104,7 @@ Backups are tried in order only on connection failure, timeout, HTTP 429/5xx or 
 - **Local only by default.** It binds to `127.0.0.1:8787`, runs as a single binary, and needs no GUI. It never starts a model.
 - **Budget guardrails.** It sets per-request and per-task caps on request-body bytes and request count, and over-budget requests get a `400` whose `error.message` says which flag to change, plus `reason`, `estimate`, and `limit`.
 - **Duplicate blocking.** Identical requests that repeat inside a time window are rejected before they reach the upstream.
-- **Stream protection.** SSE events are forwarded in their original byte order. A `tool_calls` finish that has no tool deltas, or an upstream disconnect, ends the stream with an error instead of a silent success.
+- **Stream protection.** SSE events are forwarded in their original byte order. Empty `tool_calls` completions on Chat, Responses API SSE lifecycle violations or EOF truncation before a terminal event (`response.completed`/`incomplete`/`failed`/`cancelled`), malformed bridged tool JSON, and upstream disconnects end the stream with an error and `complete: false` instead of a silent success.
 
 > Kestrel measures **request-body bytes**, plus model tokens when the upstream reports them. These are usage estimates for guardrails. They are not a bill or a cost figure.
 
@@ -270,6 +297,9 @@ Settings come from command-line flags first, then `KESTREL_*` environment variab
 | `--max-identical-requests` | `KESTREL_MAX_IDENTICAL_REQUESTS` | 3 |
 | `--max-attempts` | `KESTREL_MAX_ATTEMPTS` | 1 |
 | `--retries` | `KESTREL_RETRIES` | 0 |
+| `--shared-idempotency` | `KESTREL_SHARED_IDEMPOTENCY` | `false` |
+| `--anthropic-api-key` | `KESTREL_ANTHROPIC_API_KEY` | unset (CLI/env only) |
+| `--openai-api-key` | `KESTREL_OPENAI_API_KEY` | unset (CLI/env only) |
 
 The full behavior reference, privacy boundary, and limitations are in [README.zh-CN.md](README.zh-CN.md).
 

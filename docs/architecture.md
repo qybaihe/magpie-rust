@@ -6,7 +6,7 @@ Kestrel runs as one process with a default HTTP(S) upstream and optional routes.
 1. `GET /healthz` and `HEAD /healthz` are served locally. The endpoint reports process liveness and makes no upstream request.
 2. For proxy requests, Kestrel checks the request-body byte limit before forwarding. It tracks exact duplicates within a configurable window. Requests with `X-Kestrel-Task-Id` also draw from an in-memory request-count and input-byte budget scoped to the task ID and the client's credentials (`Authorization` and `x-api-key`).
 3. Kestrel sends accepted requests to the configured upstream, preserving the client's `Authorization` and `x-api-key` and removing the Kestrel task header. Connection failures can be retried within the configured attempt limits. The final HTTP response passes through.
-4. SSE events retain their original byte order. An empty `tool_calls` completion or an upstream disconnect interrupts the response. Streaming responses are never retried after delivery starts.
+4. SSE events retain their original byte order. An empty `tool_calls` completion on Chat, a Responses API SSE lifecycle violation or premature EOF before a terminal event (`response.completed`/`incomplete`/`failed`/`cancelled`), invalid bridged tool arguments, or an upstream disconnect interrupts the response and records `complete: false`. Streaming responses are never retried after delivery starts.
 
 The stderr JSON events report request admission and response usage. Logs omit
 queries, bodies, authorization headers, raw task IDs, and model text. Kestrel
@@ -21,10 +21,22 @@ All budget and duplicate state resets on restart. See the
 ## Routing
 
 The fallback list is empty by default. The Anthropic override handles
-`/v1/messages`. The OpenAI override handles `/v1/responses`,
+`/v1/messages`. The OpenAI override handles `/v1/responses`, `/v1/responses/*`,
 `/v1/chat/completions` and `/v1/models`. Other paths use the default.
-Each new request starts at its primary. Kestrel passes through the request
-body, including the model and reasoning parameters. It has no model catalog.
+Each new request starts at its primary. Same-protocol routes pass through
+the request body unchanged, including the model, stateful parameters, and
+reasoning options. Kestrel has no model catalog.
+
+Explicit cross-protocol bridges (`/bridge/v1/messages`,
+`/bridge/v1/chat/completions`, and `/bridge/v1/responses`) translate only
+stateless text and function-tool subsets and fail closed on unsupported or
+stateful semantics (such as `previous_response_id`, `conversation`,
+`store: true`, `background: true`, `item_reference`, sub-resource endpoints,
+built-in tools, and reasoning items). Cross-protocol failover on `503` (and
+other pre-stream failover triggers) additionally requires an independent
+target credential (`--anthropic-api-key` or `--openai-api-key`),
+`--shared-idempotency`, and a non-empty `Idempotency-Key`, and never forwards
+one provider's credentials to another provider.
 
 Use `init` for initial setup or `configure --upstream URL` with the full
 desired set of overrides to replace routing without changing budgets.

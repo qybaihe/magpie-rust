@@ -20,7 +20,8 @@ are outside the release matrix.
 | HTTP forwarding | Loopback default, JSON request and response, authorization forwarding, status errors |
 | Budgets | Single-request limits for sized and chunked bodies, cumulative task request and byte caps, atomic admission |
 | Duplicate requests | Rejection within a configurable window |
-| SSE | Exact byte order, interrupted upstream, empty tool completion |
+| SSE | Exact byte order, interrupted upstream, empty Chat tool completion, Responses API SSE lifecycle and truncation checks |
+| Cross-protocol bridges & failover | Bidirectional Messages ↔ Chat and stateless Responses → Messages (text, multi-tool, JSON/SSE), fail-closed rejection of stateful Responses operations, credential isolation, idempotency-gated 503 failover |
 | Observability | JSON and SSE usage logging, local `/healthz` response |
 
 ## Limits

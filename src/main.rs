@@ -383,6 +383,7 @@ fn public_path(path: &str) -> &str {
         "/v1/messages"
         | "/bridge/v1/messages"
         | "/bridge/v1/chat/completions"
+        | "/bridge/v1/responses"
         | "/v1/chat/completions"
         | "/v1/responses"
         | "/v1/models" => path,
@@ -745,9 +746,18 @@ async fn proxy(State(state): State<Arc<Gateway>>, request: Request) -> Response 
     // Inspect SSE as plain text even if the downstream accepts compression.
     headers.insert(header::ACCEPT_ENCODING, "identity".parse().unwrap());
     let idem = headers.get("idempotency-key").cloned();
+    if route.starts_with("/bridge/v1/responses/") {
+        let reason = "unsupported_stateful_responses";
+        log(route, REJECTED, estimate, 0, Some(reason));
+        return bridge::responses_reject(
+            reason,
+            "stateful response sub-resources (retrieve, delete, cancel, input_items) are not supported by the stateless Responses bridge",
+        );
+    }
     let explicit_mode = match route {
         "/bridge/v1/messages" => Some(bridge::Mode::MessagesToChat),
         "/bridge/v1/chat/completions" => Some(bridge::Mode::ChatToMessages),
+        "/bridge/v1/responses" => Some(bridge::Mode::ResponsesToMessages),
         _ => None,
     };
     let (
@@ -845,6 +855,58 @@ async fn proxy(State(state): State<Arc<Gateway>>, request: Request) -> Response 
                 include_usage,
             )
         }
+        Some(bridge::Mode::ResponsesToMessages) => {
+            if parts.method != Method::POST || parts.uri.query().is_some() {
+                let reason = "unsupported_stateful_responses";
+                log(route, REJECTED, estimate, 0, Some(reason));
+                return bridge::responses_reject(
+                    reason,
+                    "only stateless POST /bridge/v1/responses without query parameters is supported",
+                );
+            }
+            let (converted, streaming) = match bridge::responses_request(&body) {
+                Ok(parsed) => parsed,
+                Err((reason, detail)) => {
+                    log(route, REJECTED, estimate, 0, Some(reason));
+                    return bridge::responses_reject(reason, detail);
+                }
+            };
+            let bridge_headers = if let Some(key) = configured_key(&state.config.anthropic_api_key)
+            {
+                let Some(h) = anthropic_bridge_headers(key, idem.as_ref()) else {
+                    return bridge::responses_error(REJECTED);
+                };
+                h
+            } else if let Some(key) = headers
+                .get("x-api-key")
+                .and_then(|v| v.to_str().ok())
+                .map(str::trim)
+                .filter(|v| !v.is_empty())
+            {
+                let Some(h) = anthropic_bridge_headers(key, idem.as_ref()) else {
+                    return bridge::responses_error(REJECTED);
+                };
+                h
+            } else {
+                // Never forward OpenAI Authorization credentials to Anthropic.
+                log(
+                    route,
+                    StatusCode::UNAUTHORIZED,
+                    estimate,
+                    0,
+                    Some("missing_anthropic_credential"),
+                );
+                return bridge::responses_error(StatusCode::UNAUTHORIZED);
+            };
+            (
+                Some(bridge::Mode::ResponsesToMessages),
+                "/v1/messages",
+                converted,
+                bridge_headers,
+                streaming,
+                false,
+            )
+        }
         None => (None, path, body, headers, false, false),
     };
     let replay = matches!(parts.method, Method::GET | Method::HEAD)
@@ -900,6 +962,26 @@ async fn proxy(State(state): State<Arc<Gateway>>, request: Request) -> Response 
                             mode: bridge::Mode::MessagesToChat,
                             body: translated,
                             headers: oa_headers,
+                            streaming,
+                            include_usage: false,
+                        })
+                    }),
+                "/v1/responses" => state
+                    .config
+                    .routes
+                    .anthropic_upstream
+                    .as_ref()
+                    .filter(|url| !targets.contains(url))
+                    .and_then(|url| {
+                        let key = configured_key(&state.config.anthropic_api_key)?;
+                        let ant_headers = anthropic_bridge_headers(key, idem.as_ref())?;
+                        let (translated, streaming) = bridge::responses_request(&req_body).ok()?;
+                        Some(CrossPlan {
+                            target: url,
+                            path: "/v1/messages",
+                            mode: bridge::Mode::ResponsesToMessages,
+                            body: translated,
+                            headers: ant_headers,
                             streaming,
                             include_usage: false,
                         })
@@ -1156,11 +1238,21 @@ async fn proxy(State(state): State<Arc<Gateway>>, request: Request) -> Response 
     let body = if is_sse && !no_body {
         // Invalid SSE terminates the response body after the original status and headers.
         headers.remove(header::CONTENT_LENGTH);
-        let events = sse::validated(upstream.bytes_stream(), report_error);
+        let sse_mode = if active_mode.is_none()
+            && (original_route == "/v1/responses" || original_route.starts_with("/v1/responses/"))
+        {
+            sse::Mode::Responses
+        } else {
+            sse::Mode::Default
+        };
+        let events = sse::validated(upstream.bytes_stream(), sse_mode, report_error);
         match active_mode {
             Some(bridge::Mode::MessagesToChat) => response_stream(bridge::stream(events), report),
             Some(bridge::Mode::ChatToMessages) => {
                 response_stream(bridge::chat_stream(events, active_include_usage), report)
+            }
+            Some(bridge::Mode::ResponsesToMessages) => {
+                response_stream(bridge::responses_stream(events), report)
             }
             None => response_stream(events, report),
         }
@@ -1168,6 +1260,7 @@ async fn proxy(State(state): State<Arc<Gateway>>, request: Request) -> Response 
         let translated = match mode {
             bridge::Mode::MessagesToChat => bridge::json_body(upstream).await,
             bridge::Mode::ChatToMessages => bridge::chat_json_body(upstream).await,
+            bridge::Mode::ResponsesToMessages => bridge::responses_json_body(upstream).await,
         };
         let Some(bytes) = translated else {
             log(

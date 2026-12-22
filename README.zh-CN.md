@@ -66,10 +66,37 @@ kestrel serve --anthropic-upstream http://127.0.0.1:8081 --openai-upstream http:
 | CLI | 环境变量 | API |
 | --- | --- | --- |
 | `--anthropic-upstream` | `KESTREL_ANTHROPIC_UPSTREAM` | /v1/messages |
-| `--openai-upstream` | `KESTREL_OPENAI_UPSTREAM` | /v1/responses · /v1/chat/completions · /v1/models |
+| `--openai-upstream` | `KESTREL_OPENAI_UPSTREAM` | /v1/responses · /v1/responses/* · /v1/chat/completions · /v1/models |
 | `--fallback` | `KESTREL_FALLBACK_UPSTREAMS` | URL,URL |
+| `--anthropic-api-key` | `KESTREL_ANTHROPIC_API_KEY` | 仅用于转发至 Anthropic 的独立凭据（仅限 CLI/环境变量，不写入 `kestrel.env`） |
+| `--openai-api-key` | `KESTREL_OPENAI_API_KEY` | 仅用于转发至 OpenAI 的独立凭据（仅限 CLI/环境变量，不写入 `kestrel.env`） |
+| `--shared-idempotency` | `KESTREL_SHARED_IDEMPOTENCY` | 允许携带非空 `Idempotency-Key` 的 POST 请求在故障时安全切换 |
 
-只在连接失败、超时、HTTP 429/5xx 或明确额度耗尽（402/422）时按序切换。流开始后或 HTTP 200 空回复绝不切换。超时不代表首个服务器没有处理请求。 **只配置可信地址。每次尝试都会转发原始请求体和 Authorization 或 x-api-key。无遥测。** POST 发出后，只有启用 --shared-idempotency 且可信上游共享 Idempotency-Key 去重时才能切换。
+只在连接失败、超时、HTTP 429/5xx 或明确额度耗尽（402/422）时按序切换。流开始后或 HTTP 200 空回复绝不切换。超时不代表首个服务器没有处理请求。**只配置可信地址。同协议目标会收到原始请求体和 Authorization 或 x-api-key；跨协议桥接与切换绝不会把一家厂商的凭据转发给另一家厂商。无遥测。** POST 发出后，只有启用 `--shared-idempotency` 且携带非空 `Idempotency-Key` 时才会切换，默认不重放已发出的写请求。
+
+### 跨协议桥接与 503 安全切换
+
+标准同协议路径（`/v1/messages`、`/v1/chat/completions`、`/v1/responses`、`/v1/responses/*`）默认直接透传给对应协议的上游，完整保留各厂商原生能力（包括 `previous_response_id`、`store`、`reasoning`、内置工具等）。
+
+需要显式协议转换或跨协议 503 安全切换时：
+
+- **显式桥接路由（无状态常用文本与多工具，支持 JSON 与 SSE，未知语义一律 fail-closed）：**
+  - `POST /bridge/v1/messages`：Anthropic Messages → OpenAI Chat Completions（文本、并行工具调用、用量与终止原因）。
+  - `POST /bridge/v1/chat/completions`：OpenAI Chat Completions → Anthropic Messages（文本、并行工具调用、连续 `tool` 结果合并为 `tool_result`）。
+  - `POST /bridge/v1/responses`：OpenAI Responses API → Anthropic Messages（无状态文本、`instructions`/前置 `developer`/`system`、`function` 多工具、并行 `function_call`/`function_call_output`，以及 `response.created` → `response.completed`/`response.incomplete` 完整 SSE 生命周期）。
+- **明确拒绝无法等价转发的请求（绝不静默丢弃）：** `/bridge/v1/responses` 与 `/bridge/v1/responses/*` 会以 `400` + `x-should-retry: false` 明确拒绝有状态操作（`previous_response_id`、`conversation`、`store: true`、`background: true`、`item_reference`，以及检索/删除/取消等子资源路径）、服务端内置工具（如 `web_search_preview`）、`reasoning` 配置或条目、`strict: true` 工具模式、结构化 `text.format` / `verbosity` 以及图片/文件块。
+- **跨厂商凭据隔离：** `/bridge/v1/chat/completions` 和 `/bridge/v1/responses` 绝不把 OpenAI 的 `Authorization: Bearer` 发往 Anthropic；必须配置 `--anthropic-api-key`（`KESTREL_ANTHROPIC_API_KEY`）或显式提供 `x-api-key`，否则返回 `401`。独立密钥不会写入 `kestrel.env`，也不会出现在 `/kestrel/status` 或 stderr 日志中。
+- **跨协议 503 安全切换：** 当主上游返回 `503`（或其他流开始前的可切换故障）时，支持 `/v1/chat/completions` → Anthropic `/v1/messages`、`/v1/messages` → OpenAI `/v1/chat/completions`，以及无状态 `/v1/responses` → Anthropic `/v1/messages`；**仅在**同时满足以下条件时触发：已配置目标协议上游、已配置对应独立 API key、启用 `--shared-idempotency`、请求携带非空 `Idempotency-Key`、且请求本身可无状态等价转换。包含有状态字段或不可等价转换字段的 `/v1/responses` 绝不会静默降级到 Anthropic，而是原样返回上游 `503`。
+
+```sh
+# 示例：OpenAI 为主，故障时安全跨协议切换到 Anthropic（独立凭据 + 显式幂等）
+KESTREL_ANTHROPIC_API_KEY="$ANTHROPIC_API_KEY" \
+kestrel serve \
+  --upstream https://api.openai.com \
+  --openai-upstream https://api.openai.com \
+  --anthropic-upstream https://api.anthropic.com \
+  --shared-idempotency
+```
 
 `GET /kestrel/status` → `upstreams`, `current_upstream`, `failover_count`, `failovers` · [CLI / Desktop](docs/architecture.md) · [v0.5.1 发布说明](docs/releases/v0.5.1.md)（Messages → Chat 转换、托盘控制与局域网手机端）
 
@@ -238,6 +265,9 @@ kestrel serve
 | `--max-identical-requests` | `KESTREL_MAX_IDENTICAL_REQUESTS` | 3 |
 | `--max-attempts` | `KESTREL_MAX_ATTEMPTS` | 1 |
 | `--retries` | `KESTREL_RETRIES` | 0 |
+| `--shared-idempotency` | `KESTREL_SHARED_IDEMPOTENCY` | `false` |
+| `--anthropic-api-key` | `KESTREL_ANTHROPIC_API_KEY` | 未设置（仅限 CLI/环境变量） |
+| `--openai-api-key` | `KESTREL_OPENAI_API_KEY` | 未设置（仅限 CLI/环境变量） |
 
 任务级预算需要请求带上 `X-Kestrel-Task-Id`。标识由 1 到 64 个 ASCII 字母、数字、点、连字符或下划线组成，无效标识返回 400。
 
@@ -266,7 +296,7 @@ curl -s http://127.0.0.1:8787/v1/chat/completions \
 - **任务预算**：同一任务的并发请求共用累计请求次数和请求体字节额度。额度在连接上游前扣除，连接失败后不退回。被预算或重复检测拒绝的请求不计入额度。超限时 `reason` 为 `task_requests_exceeded` 或 `task_input_bytes_exceeded`。
 - **重复阻断**：摘要由方法、路径与查询串、客户端凭据（`Authorization` 和 `x-api-key`）、任务身份和原始请求体组成。窗口从首次收到该摘要时起算，达到 `--max-identical-requests` 后返回 400（`duplicate_request`）。最多跟踪 4096 个活跃摘要，容量用尽时返回 `duplicate_tracker_capacity`。
 - **重试**：只有上游连接失败会重试，次数同时受 `--max-attempts` 和 `1 + --retries` 约束，耗尽后返回带计数的 502。最终上游的 HTTP 错误码和响应体原样转发。
-- **SSE 保护**：逐事件转发，保留原始字节顺序。如果某个 choice 以 `tool_calls` 结束但没有可用的工具增量，网关会丢弃该结束事件，并以响应体错误中断连接（`empty_tool_calls`）。上游中途断开也会以响应体错误传给客户端。流开始后不再重试。
+- **SSE 保护**：逐事件转发，保留原始字节顺序。Chat 流中若某个 choice 以 `tool_calls` 结束但没有可用工具增量，网关会中断流（`empty_tool_calls`）；`/v1/responses` 透传流会校验 Responses SSE 事件生命周期（`response.created` → 输出项开始/增量/结束 → `response.completed`/`incomplete`/`failed`/`cancelled`）与工具参数 JSON，未收到终态事件即 EOF 截断（`incomplete_responses_stream`）、生命周期违例（`responses_lifecycle_error`）或上游断流（`upstream_body_error`）都会报错中断并记为 `complete: false`；跨协议桥接流在断流、截断、上游错误或非法工具 JSON 时绝不发送 `[DONE]` / `message_stop` / `response.completed`。流开始后不再重试。
 - **用量统计**：stderr 的 `response_usage` 事件记录写出的响应体字节数、响应是否完整、上游报告的 token，以及任务累计值。缺失字段记为 `null`。输出字节和 token 只做统计，不参与额度判断。
 
 ## 当前限制

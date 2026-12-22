@@ -51,6 +51,7 @@ impl Config {
             Some("/v1/responses" | "/v1/chat/completions" | "/v1/models") => {
                 r.openai_upstream.as_ref()
             }
+            Some(p) if p.starts_with("/v1/responses/") => r.openai_upstream.as_ref(),
             _ => None,
         }
         .unwrap_or(&self.upstream);
