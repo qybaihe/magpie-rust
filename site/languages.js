@@ -2140,7 +2140,10 @@ function renderConsole() {
   const breaker = document.getElementById("c-pause");
   breaker.setAttribute("aria-pressed", String(consoleState.paused));
   breaker.setAttribute("aria-label", consoleState.paused ? strings.cResume : strings.cPause);
-  document.getElementById("c-breaker-word").textContent = consoleState.paused ? "TRIPPED" : "ARMED";
+  document.getElementById("c-breaker-word").textContent = consoleState.paused ? "RESUME" : "PAUSE";
+  const phoneState = document.getElementById("p-state");
+  phoneState.textContent = consoleState.paused ? "PAUSED · 503" : "ACTIVE";
+  phoneState.classList.toggle("paused", consoleState.paused);
   for (const btn of document.querySelectorAll("[data-client]")) {
     btn.setAttribute("aria-pressed", String(consoleState.clients[btn.dataset.client]));
   }
@@ -2200,6 +2203,27 @@ document.getElementById("c-reset")?.addEventListener("click", () => {
   consolePush("gate", "INIT", "127.0.0.1:8787", "cLogReset");
   renderConsole();
 });
+for (const btn of document.querySelectorAll("[data-scene]")) {
+  btn.addEventListener("click", () => {
+    const scene = btn.dataset.scene;
+    consoleState.paused = false;
+    if (scene === "loop") {
+      consoleState.bridge = "pass";
+      consoleRequest(false);
+      for (let i = 0; i < 3; i++) consoleRequest(true);
+    } else if (scene === "bridge") {
+      consoleState.clients.codex = true;
+      consoleState.bridge = "o2a";
+      consoleState.next = Object.keys(consoleState.clients).filter((id) => consoleState.clients[id]).indexOf("codex");
+      consoleRequest(false);
+    } else {
+      consoleState.paused = true;
+      consolePush("gate", "GATE", "paused 1", "cLogPauseOn");
+      consoleRequest(false);
+    }
+    for (const b of document.querySelectorAll("[data-scene]")) b.setAttribute("aria-pressed", String(b === btn));
+  });
+}
 consolePush("ok", "200", "POST /v1/messages", "cLogOk");
 renderConsole();
 

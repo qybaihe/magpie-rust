@@ -1,14 +1,19 @@
 # Keep the GitHub language bar focused on the Rust gateway.
-# Static site, docs, demos, brand assets and UI test fixtures are documentation.
+# Static site, docs, demos, brand assets and desktop UI/test files are documentation.
+site/* linguist-documentation
 site/** linguist-documentation
+docs/* linguist-documentation
 docs/** linguist-documentation
+demo/* linguist-documentation
 demo/** linguist-documentation
+assets/* linguist-documentation
 assets/** linguist-documentation
-examples/*.md linguist-documentation
+app/ui/* linguist-documentation
+app/ui/** linguist-documentation
+app/tests/* linguist-documentation
 app/tests/** linguist-documentation
 scripts/brand/** linguist-documentation
 mobile/web/** linguist-documentation
 tests/fixtures/** linguist-documentation
 *.lock linguist-generated
 app/package-lock.json linguist-generated
-app/ui/src/i18n.js linguist-documentation

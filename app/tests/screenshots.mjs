@@ -35,7 +35,24 @@ mkdirSync(out, { recursive: true });
 
 const browser = await puppeteer.launch({ executablePath: chrome, headless: true, args: ["--no-sandbox", "--hide-scrollbars"] });
 const failures = [];
-async function shot({ name, mock, scheme, lang, tab, width = 1120, height = 780 }) {
+// Wrap a capture in a macOS-style window frame (traffic lights + title bar).
+async function frame(file, scheme, title) {
+  const dark = scheme === "dark";
+  const img = readFileSync(file).toString("base64");
+  const page = await browser.newPage();
+  await page.setViewport({ width: 1200, height: 900, deviceScaleFactor: 2 });
+  await page.setContent(`<body style="margin:0;padding:40px;background:${dark ? "#0E0C0A" : "#E9E2D6"};display:inline-block">
+    <div id="w" style="border-radius:12px;overflow:hidden;box-shadow:0 0 0 1px ${dark ? "#ffffff1f" : "#00000026"},0 24px 60px #0000004d;width:1120px">
+      <div style="height:36px;display:flex;align-items:center;gap:8px;padding:0 14px;background:${dark ? "#1E1A15" : "#F7F3EC"};border-bottom:1px solid ${dark ? "#ffffff14" : "#0000001a"};font:600 13px system-ui;color:${dark ? "#ffffffa6" : "#00000099"}">
+        <i style="width:12px;height:12px;border-radius:50%;background:#FF5F57"></i><i style="width:12px;height:12px;border-radius:50%;background:#FEBC2E"></i><i style="width:12px;height:12px;border-radius:50%;background:#28C840"></i>
+        <span style="flex:1;text-align:center;margin-right:56px">${title}</span></div>
+      <img src="data:image/png;base64,${img}" style="display:block;width:1120px"></div></body>`);
+  const box = await (await page.$("body")).boundingBox();
+  await page.screenshot({ path: file, clip: { x: 0, y: 0, width: Math.ceil(box.width), height: Math.ceil(box.height) } });
+  await page.close();
+}
+
+async function shot({ name, mock, scheme, lang, tab, width = 1120, height = 780, framed = false }) {
   const page = await browser.newPage();
   const errors = [];
   page.on("pageerror", (err) => errors.push(err.message));
@@ -56,12 +73,13 @@ async function shot({ name, mock, scheme, lang, tab, width = 1120, height = 780 
   if (name.startsWith("app-dashboard") && !text.includes("refactor-42")) failures.push(`${name}: no task`);
   const file = join(out, `${name}.png`);
   await page.screenshot({ path: file, fullPage: true });
-  console.log("wrote", file);
   await page.close();
+  if (framed) await frame(file, scheme, "Magpie-Rust Desktop");
+  console.log("wrote", file);
 }
 
 for (const scheme of ["light", "dark"]) {
-  await shot({ name: `app-dashboard-${scheme}`, mock: runningMock, scheme, lang: "en" });
+  await shot({ name: `app-dashboard-${scheme}`, mock: runningMock, scheme, lang: "en", framed: true });
 }
 for (const scheme of ["light", "dark"]) {
   await shot({ name: `app-dashboard-zh-${scheme}`, mock: runningMock, scheme, lang: "zh-CN" });
