@@ -134,6 +134,12 @@ struct Config {
     /// Retries after an upstream connection failure. HTTP errors are never retried.
     #[arg(long, env = "KESTREL_RETRIES", default_value_t = 0, value_parser = clap::value_parser!(u32).range(0..=9))]
     retries: u32,
+    /// Independent API key used only when forwarding to an Anthropic upstream.
+    #[arg(long, env = "KESTREL_ANTHROPIC_API_KEY", hide_env_values = true)]
+    anthropic_api_key: Option<String>,
+    /// Independent API key used only when forwarding to an OpenAI upstream.
+    #[arg(long, env = "KESTREL_OPENAI_API_KEY", hide_env_values = true)]
+    openai_api_key: Option<String>,
 }
 
 fn upstream_url(input: &str) -> Result<Url, String> {
@@ -376,6 +382,7 @@ fn public_path(path: &str) -> &str {
     match path {
         "/v1/messages"
         | "/bridge/v1/messages"
+        | "/bridge/v1/chat/completions"
         | "/v1/chat/completions"
         | "/v1/responses"
         | "/v1/models" => path,
@@ -621,6 +628,51 @@ fn end_to_end(headers: &HeaderMap) -> HeaderMap {
     forwarded
 }
 
+fn configured_key(key: &Option<String>) -> Option<&str> {
+    key.as_deref().map(str::trim).filter(|k| !k.is_empty())
+}
+
+fn openai_bridge_headers(
+    api_key: &str,
+    idem: Option<&axum::http::HeaderValue>,
+) -> Option<HeaderMap> {
+    let auth: axum::http::HeaderValue = format!("Bearer {api_key}").parse().ok()?;
+    let mut headers = HeaderMap::new();
+    headers.insert(header::CONTENT_TYPE, "application/json".parse().unwrap());
+    headers.insert(header::ACCEPT_ENCODING, "identity".parse().unwrap());
+    headers.insert(header::AUTHORIZATION, auth);
+    if let Some(i) = idem {
+        headers.insert("idempotency-key", i.clone());
+    }
+    Some(headers)
+}
+
+fn anthropic_bridge_headers(
+    api_key: &str,
+    idem: Option<&axum::http::HeaderValue>,
+) -> Option<HeaderMap> {
+    let key: axum::http::HeaderValue = api_key.parse().ok()?;
+    let mut headers = HeaderMap::new();
+    headers.insert(header::CONTENT_TYPE, "application/json".parse().unwrap());
+    headers.insert(header::ACCEPT_ENCODING, "identity".parse().unwrap());
+    headers.insert("x-api-key", key);
+    headers.insert("anthropic-version", "2023-06-01".parse().unwrap());
+    if let Some(i) = idem {
+        headers.insert("idempotency-key", i.clone());
+    }
+    Some(headers)
+}
+
+struct CrossPlan<'a> {
+    target: &'a Url,
+    path: &'static str,
+    mode: bridge::Mode,
+    body: Bytes,
+    headers: HeaderMap,
+    streaming: bool,
+    include_usage: bool,
+}
+
 async fn proxy(State(state): State<Arc<Gateway>>, request: Request) -> Response {
     let (parts, body) = request.into_parts();
     let route = parts.uri.path();
@@ -692,70 +744,199 @@ async fn proxy(State(state): State<Arc<Gateway>>, request: Request) -> Response 
     headers.remove(header::CONTENT_LENGTH);
     // Inspect SSE as plain text even if the downstream accepts compression.
     headers.insert(header::ACCEPT_ENCODING, "identity".parse().unwrap());
-    let translating = route == "/bridge/v1/messages";
-    let (body, streaming) = if translating {
-        if parts.method != Method::POST || parts.uri.query().is_some() {
-            return bridge::error(REJECTED);
-        }
-        let Some(converted) = bridge::request(&body) else {
-            return bridge::error(REJECTED);
-        };
-        let auth = headers.get(header::AUTHORIZATION).cloned();
-        let key = headers.get("x-api-key").cloned();
-        let idem = headers.get("idempotency-key").cloned();
-        headers.clear();
-        headers.insert(header::CONTENT_TYPE, "application/json".parse().unwrap());
-        headers.insert(header::ACCEPT_ENCODING, "identity".parse().unwrap());
-        if let Some(a) = auth {
-            headers.insert(header::AUTHORIZATION, a);
-        } else if let Some(k) = key {
-            let Some(a) = k
-                .to_str()
-                .ok()
-                .and_then(|v| format!("Bearer {v}").parse().ok())
-            else {
+    let idem = headers.get("idempotency-key").cloned();
+    let explicit_mode = match route {
+        "/bridge/v1/messages" => Some(bridge::Mode::MessagesToChat),
+        "/bridge/v1/chat/completions" => Some(bridge::Mode::ChatToMessages),
+        _ => None,
+    };
+    let (
+        mut active_mode,
+        mut req_path,
+        mut req_body,
+        mut req_headers,
+        mut active_streaming,
+        mut active_include_usage,
+    ) = match explicit_mode {
+        Some(bridge::Mode::MessagesToChat) => {
+            if parts.method != Method::POST || parts.uri.query().is_some() {
+                return bridge::error(REJECTED);
+            }
+            let Some((converted, streaming)) = bridge::request(&body) else {
                 return bridge::error(REJECTED);
             };
-            headers.insert(header::AUTHORIZATION, a);
+            let bridge_headers = if let Some(key) = configured_key(&state.config.openai_api_key) {
+                let Some(h) = openai_bridge_headers(key, idem.as_ref()) else {
+                    return bridge::error(REJECTED);
+                };
+                h
+            } else {
+                let auth = headers.get(header::AUTHORIZATION).cloned();
+                let key = headers.get("x-api-key").cloned();
+                let mut h = HeaderMap::new();
+                h.insert(header::CONTENT_TYPE, "application/json".parse().unwrap());
+                h.insert(header::ACCEPT_ENCODING, "identity".parse().unwrap());
+                if let Some(a) = auth {
+                    h.insert(header::AUTHORIZATION, a);
+                } else if let Some(k) = key {
+                    let Some(a) = k
+                        .to_str()
+                        .ok()
+                        .and_then(|v| format!("Bearer {v}").parse().ok())
+                    else {
+                        return bridge::error(REJECTED);
+                    };
+                    h.insert(header::AUTHORIZATION, a);
+                }
+                if let Some(i) = idem.as_ref() {
+                    h.insert("idempotency-key", i.clone());
+                }
+                h
+            };
+            (
+                Some(bridge::Mode::MessagesToChat),
+                "/v1/chat/completions",
+                converted,
+                bridge_headers,
+                streaming,
+                false,
+            )
         }
-        if let Some(i) = idem {
-            headers.insert("idempotency-key", i);
+        Some(bridge::Mode::ChatToMessages) => {
+            if parts.method != Method::POST || parts.uri.query().is_some() {
+                return bridge::chat_error(REJECTED);
+            }
+            let Some((converted, streaming, include_usage)) = bridge::chat_request(&body) else {
+                return bridge::chat_error(REJECTED);
+            };
+            let bridge_headers = if let Some(key) = configured_key(&state.config.anthropic_api_key)
+            {
+                let Some(h) = anthropic_bridge_headers(key, idem.as_ref()) else {
+                    return bridge::chat_error(REJECTED);
+                };
+                h
+            } else if let Some(key) = headers
+                .get("x-api-key")
+                .and_then(|v| v.to_str().ok())
+                .map(str::trim)
+                .filter(|v| !v.is_empty())
+            {
+                let Some(h) = anthropic_bridge_headers(key, idem.as_ref()) else {
+                    return bridge::chat_error(REJECTED);
+                };
+                h
+            } else {
+                // Never forward OpenAI Authorization credentials to Anthropic.
+                log(
+                    route,
+                    StatusCode::UNAUTHORIZED,
+                    estimate,
+                    0,
+                    Some("missing_anthropic_credential"),
+                );
+                return bridge::chat_error(StatusCode::UNAUTHORIZED);
+            };
+            (
+                Some(bridge::Mode::ChatToMessages),
+                "/v1/messages",
+                converted,
+                bridge_headers,
+                streaming,
+                include_usage,
+            )
         }
-        converted
-    } else {
-        (body, false)
-    };
-    let path = if translating {
-        "/v1/chat/completions"
-    } else {
-        path
+        None => (None, path, body, headers, false, false),
     };
     let replay = matches!(parts.method, Method::GET | Method::HEAD)
         || state.config.shared_idempotency
-            && headers
-                .get("idempotency-key")
+            && idem
+                .as_ref()
                 .and_then(|v| v.to_str().ok())
                 .is_some_and(|v| !v.trim().is_empty());
     let attempt_limit = state.config.max_attempts.min(state.config.retries + 1);
     let mut attempts = 0;
-    let targets = state
-        .config
-        .targets(Some(if translating { path } else { route }));
+    let targets = state.config.targets(Some(if explicit_mode.is_some() {
+        req_path
+    } else {
+        route
+    }));
+    let cross_plan: Option<CrossPlan<'_>> =
+        if explicit_mode.is_none() && parts.method == Method::POST && parts.uri.query().is_none() {
+            match route {
+                "/v1/chat/completions" => state
+                    .config
+                    .routes
+                    .anthropic_upstream
+                    .as_ref()
+                    .filter(|url| !targets.contains(url))
+                    .and_then(|url| {
+                        let key = configured_key(&state.config.anthropic_api_key)?;
+                        let ant_headers = anthropic_bridge_headers(key, idem.as_ref())?;
+                        let (translated, streaming, include_usage) =
+                            bridge::chat_request(&req_body)?;
+                        Some(CrossPlan {
+                            target: url,
+                            path: "/v1/messages",
+                            mode: bridge::Mode::ChatToMessages,
+                            body: translated,
+                            headers: ant_headers,
+                            streaming,
+                            include_usage,
+                        })
+                    }),
+                "/v1/messages" => state
+                    .config
+                    .routes
+                    .openai_upstream
+                    .as_ref()
+                    .filter(|url| !targets.contains(url))
+                    .and_then(|url| {
+                        let key = configured_key(&state.config.openai_api_key)?;
+                        let oa_headers = openai_bridge_headers(key, idem.as_ref())?;
+                        let (translated, streaming) = bridge::request(&req_body)?;
+                        Some(CrossPlan {
+                            target: url,
+                            path: "/v1/chat/completions",
+                            mode: bridge::Mode::MessagesToChat,
+                            body: translated,
+                            headers: oa_headers,
+                            streaming,
+                            include_usage: false,
+                        })
+                    }),
+                _ => None,
+            }
+        } else {
+            None
+        };
     let mut index = 0;
+    let mut used_cross = false;
     let mut local_attempts = 0;
+    let total_targets = targets.len() + usize::from(cross_plan.is_some());
     let upstream = loop {
-        let target = targets[index];
-        let next = targets.get(index + 1);
+        let target = if used_cross {
+            cross_plan.as_ref().unwrap().target
+        } else {
+            targets[index]
+        };
+        let next = if used_cross {
+            None
+        } else {
+            targets
+                .get(index + 1)
+                .copied()
+                .or_else(|| cross_plan.as_ref().map(|plan| plan.target))
+        };
         attempts += 1;
         local_attempts += 1;
         let request = state
             .client
             .request(
                 parts.method.clone(),
-                format!("{}{}", target.as_str().trim_end_matches('/'), path),
+                format!("{}{}", target.as_str().trim_end_matches('/'), req_path),
             )
-            .headers(headers.clone())
-            .body(body.clone())
+            .headers(req_headers.clone())
+            .body(req_body.clone())
             .send();
         let sent = match tokio::time::timeout(Duration::from_secs(120), request).await {
             Ok(result) => result,
@@ -766,7 +947,17 @@ async fn proxy(State(state): State<Arc<Gateway>>, request: Request) -> Response 
                         .lock()
                         .unwrap()
                         .change(target, next, "header_timeout");
-                    index += 1;
+                    if index + 1 < targets.len() {
+                        index += 1;
+                    } else if let Some(plan) = cross_plan.as_ref() {
+                        used_cross = true;
+                        active_mode = Some(plan.mode);
+                        active_streaming = plan.streaming;
+                        active_include_usage = plan.include_usage;
+                        req_path = plan.path;
+                        req_body = plan.body.clone();
+                        req_headers = plan.headers.clone();
+                    }
                     local_attempts = 0;
                     continue;
                 }
@@ -777,8 +968,8 @@ async fn proxy(State(state): State<Arc<Gateway>>, request: Request) -> Response 
                     attempts,
                     Some("header_timeout"),
                 );
-                if translating {
-                    return bridge::error(StatusCode::GATEWAY_TIMEOUT);
+                if let Some(mode) = active_mode {
+                    return bridge::mode_error(mode, StatusCode::GATEWAY_TIMEOUT);
                 }
                 return failure(
                     StatusCode::GATEWAY_TIMEOUT,
@@ -798,7 +989,17 @@ async fn proxy(State(state): State<Arc<Gateway>>, request: Request) -> Response 
                 };
                 if let (Some(next), Some(reason)) = (next, reason) {
                     state.history.lock().unwrap().change(target, next, reason);
-                    index += 1;
+                    if index + 1 < targets.len() {
+                        index += 1;
+                    } else if let Some(plan) = cross_plan.as_ref() {
+                        used_cross = true;
+                        active_mode = Some(plan.mode);
+                        active_streaming = plan.streaming;
+                        active_include_usage = plan.include_usage;
+                        req_path = plan.path;
+                        req_body = plan.body.clone();
+                        req_headers = plan.headers.clone();
+                    }
                     local_attempts = 0;
                     continue;
                 }
@@ -819,7 +1020,17 @@ async fn proxy(State(state): State<Arc<Gateway>>, request: Request) -> Response 
                             "connect_failed"
                         },
                     );
-                    index += 1;
+                    if index + 1 < targets.len() {
+                        index += 1;
+                    } else if let Some(plan) = cross_plan.as_ref() {
+                        used_cross = true;
+                        active_mode = Some(plan.mode);
+                        active_streaming = plan.streaming;
+                        active_include_usage = plan.include_usage;
+                        req_path = plan.path;
+                        req_body = plan.body.clone();
+                        req_headers = plan.headers.clone();
+                    }
                     local_attempts = 0;
                     continue;
                 }
@@ -838,14 +1049,14 @@ async fn proxy(State(state): State<Arc<Gateway>>, request: Request) -> Response 
                     attempts,
                     Some(reason),
                 );
-                if translating {
-                    return bridge::error(StatusCode::BAD_GATEWAY);
+                if let Some(mode) = active_mode {
+                    return bridge::mode_error(mode, StatusCode::BAD_GATEWAY);
                 }
                 return failure(
                     StatusCode::BAD_GATEWAY,
                     reason,
                     attempts.into(),
-                    u64::from(attempt_limit) * targets.len() as u64,
+                    u64::from(attempt_limit) * total_targets as u64,
                     "attempts",
                 );
             }
@@ -875,6 +1086,9 @@ async fn proxy(State(state): State<Arc<Gateway>>, request: Request) -> Response 
             attempts,
             Some("unsupported_sse_encoding"),
         );
+        if let Some(mode) = active_mode {
+            return bridge::mode_error(mode, StatusCode::BAD_GATEWAY);
+        }
         return failure(
             StatusCode::BAD_GATEWAY,
             "unsupported_sse_encoding",
@@ -883,7 +1097,9 @@ async fn proxy(State(state): State<Arc<Gateway>>, request: Request) -> Response 
             "bytes",
         );
     }
-    if translating && (status != StatusCode::OK || !identity || streaming != is_sse) {
+    if let Some(mode) = active_mode
+        && (status != StatusCode::OK || !identity || active_streaming != is_sse)
+    {
         let code = if status.is_client_error() || status.is_server_error() {
             status
         } else {
@@ -896,8 +1112,9 @@ async fn proxy(State(state): State<Arc<Gateway>>, request: Request) -> Response 
             attempts,
             Some("bridge_upstream_error"),
         );
-        return bridge::error(code);
+        return bridge::mode_error(mode, code);
     }
+    let translating = active_mode.is_some();
     let mut headers = if translating {
         let mut h = HeaderMap::new();
         h.insert(
@@ -940,21 +1157,27 @@ async fn proxy(State(state): State<Arc<Gateway>>, request: Request) -> Response 
         // Invalid SSE terminates the response body after the original status and headers.
         headers.remove(header::CONTENT_LENGTH);
         let events = sse::validated(upstream.bytes_stream(), report_error);
-        if translating {
-            response_stream(bridge::stream(events), report)
-        } else {
-            response_stream(events, report)
+        match active_mode {
+            Some(bridge::Mode::MessagesToChat) => response_stream(bridge::stream(events), report),
+            Some(bridge::Mode::ChatToMessages) => {
+                response_stream(bridge::chat_stream(events, active_include_usage), report)
+            }
+            None => response_stream(events, report),
         }
-    } else if translating {
-        let Some(bytes) = bridge::json_body(upstream).await else {
+    } else if let Some(mode) = active_mode {
+        let translated = match mode {
+            bridge::Mode::MessagesToChat => bridge::json_body(upstream).await,
+            bridge::Mode::ChatToMessages => bridge::chat_json_body(upstream).await,
+        };
+        let Some(bytes) = translated else {
             log(
                 original_route,
                 StatusCode::BAD_GATEWAY,
                 estimate,
                 attempts,
-                Some("invalid_chat_json"),
+                Some("invalid_bridge_json"),
             );
-            return bridge::error(StatusCode::BAD_GATEWAY);
+            return bridge::mode_error(mode, StatusCode::BAD_GATEWAY);
         };
         response_stream(
             futures_util::stream::iter([Ok::<_, std::io::Error>(usage::Chunk::from(bytes))]),
