@@ -4,7 +4,7 @@
 
 # Kestrel
 
-**Claude Code, Codex, OpenCode용 로컬 Rust 게이트웨이 — 작업별 예산 제한, 중복 요청 차단, 복원 가능한 원클릭 연결을 제공합니다.**
+**Claude Code, Codex, OpenCode용 경량 로컬 Rust 게이트웨이 — OpenAI ↔ Anthropic 양방향 프로토콜 변환, 작업별 예산·루프 차단, 모바일 원격 차단기, 복원 가능한 원클릭 연결을 제공합니다.**
 
 [Magpie](https://github.com/yetone/magpie)의 가벼운 로컬 대안으로, 별도 모델 카탈로그를 유지하지 않고 업스트림 모델 ID를 그대로 전달합니다.
 

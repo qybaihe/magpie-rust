@@ -4,7 +4,7 @@
 
 # Kestrel
 
-**Claude Code・Codex・OpenCode 向けのローカル Rust ゲートウェイ。タスク別上限、重複リクエスト遮断、元に戻せるワンコマンド接続を備えています。**
+**Claude Code・Codex・OpenCode 向けの軽量ローカル Rust ゲートウェイ。OpenAI ↔ Anthropic 双方向プロトコル変換、タスク別上限・ループ遮断、スマホ遠隔遮断、可逆なワンコマンド接続を備えています。**
 
 [Magpie](https://github.com/yetone/magpie) の軽量なローカル代替として、モデル一覧を別管理せず上流のモデル ID をそのまま転送します。
 

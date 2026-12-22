@@ -4,7 +4,7 @@
 
 # Kestrel
 
-**Passerelle locale en Rust pour Claude Code, Codex et OpenCode : quotas par tâche, blocage des doublons et connexion réversible en une commande.**
+**Passerelle locale légère en Rust pour Claude Code, Codex et OpenCode : traduction bidirectionnelle OpenAI ↔ Anthropic, quotas par tâche, blocage anti-boucles, coupe-circuit mobile à distance et connexion réversible.**
 
 Une alternative locale légère à [Magpie](https://github.com/yetone/magpie) qui transmet les identifiants de modèles tels quels, sans entretenir un second catalogue.
 

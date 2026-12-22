@@ -4,7 +4,7 @@
 
 # Kestrel
 
-**Pasarela local en Rust para Claude Code, Codex y OpenCode: presupuestos por tarea, bloqueo de duplicados y conexión reversible en un comando.**
+**Pasarela local ligera en Rust para Claude Code, Codex y OpenCode: conversión bidireccional OpenAI ↔ Anthropic, presupuestos por tarea, freno anti-bucles, corte remoto desde el móvil y conexión reversible.**
 
 Una alternativa local ligera a [Magpie](https://github.com/yetone/magpie) que reenvía los IDs de modelo de tu servidor sin mantener un segundo catálogo.
 

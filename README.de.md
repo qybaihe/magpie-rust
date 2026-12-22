@@ -4,7 +4,7 @@
 
 # Kestrel
 
-**Lokales Rust-Gateway für Claude Code, Codex und OpenCode — Aufgaben-Budgets, Duplikat-Schutz und rückgängig machbare Einrichtung mit einem Befehl.**
+**Schlankes lokales Rust-Gateway für Claude Code, Codex und OpenCode — bidirektionale OpenAI ↔ Anthropic-Übersetzung, Aufgaben-Budgets, Schleifenschutz, mobiler Not-Aus und rückgängig machbare Einrichtung.**
 
 Eine schlanke lokale Alternative zu [Magpie](https://github.com/yetone/magpie), die Modell-IDs unverändert weiterleitet, ohne einen zweiten Modellkatalog zu pflegen.
 

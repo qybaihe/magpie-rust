@@ -4,7 +4,7 @@
 
 # Kestrel
 
-**Local Rust gateway for Claude Code, Codex, and OpenCode — per-task budgets, duplicate blocking, and reversible one-command client wiring.**
+**Lightweight local Rust gateway for Claude Code, Codex, and OpenCode — bidirectional OpenAI ↔ Anthropic protocol bridges, per-task budgets, anti-loop blocking, and remote phone circuit-breaker.**
 
 A lightweight local alternative to [Magpie](https://github.com/yetone/magpie) that forwards your upstream model IDs unchanged, without maintaining a second model catalog.
 

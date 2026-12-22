@@ -4,7 +4,7 @@
 
 # Kestrel
 
-**面向 Claude Code、Codex 與 OpenCode 的本機 Rust 閘道：依任務設限、攔截重複請求，並支援可還原的一鍵接入。**
+**面向 Claude Code、Codex 與 OpenCode 的輕量本機 Rust 閘道：OpenAI ↔ Anthropic 雙向協定轉換、任務預算與防迴圈攔截、手機遠端熔斷，以及可還原一鍵接入。**
 
 [Magpie](https://github.com/yetone/magpie) 的輕量本機替代方案：原樣轉送上游模型 ID，無需額外維護第二份模型目錄。
 
@@ -84,7 +84,7 @@ kestrel serve --anthropic-upstream http://127.0.0.1:8081 --openai-upstream http:
 
 ## 安裝
 
-需要 Rust 工具鏈（edition 2024）和 Cargo。
+需要 Rust 工具鏈（MSRV 1.88+）和 Cargo。
 
 ```sh
 git clone https://github.com/wnzai/kestrel.git && cd kestrel

@@ -4,7 +4,7 @@
 
 # Kestrel
 
-**面向 Claude Code、Codex 与 OpenCode 的本机 Rust 网关：按任务限额、拦截重复请求，并支持可撤销的一键接入。**
+**面向 Claude Code、Codex 与 OpenCode 的轻量本地 Rust 网关：OpenAI ↔ Anthropic 双向协议转换、任务预算与防循环拦截、手机远程熔断，以及可撤销一键接入。**
 
 [Magpie](https://github.com/yetone/magpie) 的轻量本机替代方案：原样转发上游模型 ID，无需额外维护第二份模型目录。
 
@@ -111,7 +111,7 @@ kestrel serve \
 
 ## 安装
 
-需要 Rust 工具链（edition 2024）和 Cargo。
+需要 Rust 工具链（MSRV 1.88+）和 Cargo。
 
 ```sh
 git clone https://github.com/wnzai/kestrel.git && cd kestrel
