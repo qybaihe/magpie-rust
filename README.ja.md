@@ -1,76 +1,69 @@
 <div align="center">
 
-<img src="assets/logo-mark.svg" width="72" alt="Kestrel" />
+<img src="assets/logo-mark.svg" width="96" alt="Magpie-Rust" />
 
-# Kestrel
+# Magpie-Rust
 
-**Claude Code・OpenAI Codex・OpenCode 向けの超軽量ローカル Rust ゲートウェイ — [Magpie](https://github.com/yetone/magpie) の軽量シングルバイナリ代替。**
+### One Binary → Two Protocols → Zero Runaway Bills.
 
-`3.90 MiB` 単一バイナリ · 待機 RAM `3.8 MiB` · JSON `+61 µs` / SSE `+91 µs` p50 *（v0.5.0 ローカル mock 実測ベースライン）* · モデル一覧ドリフトゼロ · テレメトリなし
+**暴走した Claude Code / Codex / OpenCode のループに、API 請求を焼き尽くさせるのは終わりにしよう。**<br/>
+Magpie から無駄を削ぎ落とし、純 Rust で 3.90 MiB のシングルバイナリに鍛え直しました。ループをマイクロ秒でローカル遮断、OpenAI ↔ Anthropic を双方向にブリッジ、コマンド一発で接続と完全復元、スマホのボタンひとつで即停止。
 
-[**公式サイト**](https://wnzai.github.io/kestrel/) · [Mac (.dmg)](https://github.com/wnzai/kestrel/releases/download/v0.6.0/kestrel-desktop-macos-arm64.dmg) · [Windows (.msi)](https://github.com/wnzai/kestrel/releases/download/v0.6.0/kestrel-desktop-windows-x64.msi) · [Linux (.AppImage)](https://github.com/wnzai/kestrel/releases/download/v0.6.0/kestrel-desktop-linux-x64.AppImage) · [Android (.apk)](https://github.com/wnzai/kestrel/releases/download/v0.6.0/kestrel-android-v0.6.0-vc9-release.apk) · [v0.6.0 リリースノート](docs/releases/v0.6.0.md) · [一時停止デモ（シミュレーション）](https://wnzai.github.io/kestrel/?lang=ja#live-demo)
+[![GitHub Stars](https://img.shields.io/github/stars/wnzai/magpie-rust?style=for-the-badge&logo=github&color=E23D2B&labelColor=14110E)](https://github.com/wnzai/magpie-rust/stargazers) [![Release](https://img.shields.io/github/v/release/wnzai/magpie-rust?style=for-the-badge&color=F4EFE6&labelColor=14110E)](https://github.com/wnzai/magpie-rust/releases/tag/v0.6.0) [![CI](https://img.shields.io/github/actions/workflow/status/wnzai/magpie-rust/ci.yml?branch=main&style=for-the-badge&label=CI&labelColor=14110E)](https://github.com/wnzai/magpie-rust/actions/workflows/ci.yml) [![Pure Rust](https://img.shields.io/badge/pure-Rust-E23D2B?style=for-the-badge&logo=rust&labelColor=14110E)](Cargo.toml) [![License MIT](https://img.shields.io/badge/license-MIT-F4EFE6?style=for-the-badge&labelColor=14110E)](LICENSE)
 
-[![Release v0.6.0](https://img.shields.io/badge/release-v0.6.0-0969da?style=flat-square)](https://github.com/wnzai/kestrel/releases/tag/v0.6.0) [![CI](https://github.com/wnzai/kestrel/actions/workflows/ci.yml/badge.svg)](https://github.com/wnzai/kestrel/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-57606a?style=flat-square)](LICENSE) [![GitHub Stars](https://img.shields.io/github/stars/wnzai/kestrel?style=flat-square)](https://github.com/wnzai/kestrel/stargazers)
+**[🌐 公式サイト](https://wnzai.github.io/magpie-rust/?lang=ja)** · **[🕹️ ライブコンソール](https://wnzai.github.io/magpie-rust/?lang=ja#live-demo)** · **[⬇️ macOS](https://github.com/wnzai/magpie-rust/releases/download/v0.6.0/kestrel-desktop-macos-arm64.dmg)** · **[⬇️ Windows](https://github.com/wnzai/magpie-rust/releases/download/v0.6.0/kestrel-desktop-windows-x64.msi)** · **[⬇️ Linux](https://github.com/wnzai/magpie-rust/releases/download/v0.6.0/kestrel-desktop-linux-x64.AppImage)** · **[⬇️ Android](https://github.com/wnzai/magpie-rust/releases/download/v0.6.0/kestrel-android-v0.6.0-vc9-release.apk)** · [リリースノート](docs/releases/v0.6.0.md)
 
 [English](README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · **日本語** · [한국어](README.ko.md) · [Español](README.es.md) · [Deutsch](README.de.md) · [Français](README.fr.md)
 
+```sh
+curl -fsSL https://raw.githubusercontent.com/wnzai/magpie-rust/v0.6.0/scripts/install.sh | sh -s -- v0.6.0
+```
+
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/app-dashboard-ja-dark.png" />
-  <img src="docs/screenshots/app-dashboard-ja-light.png" alt="Kestrel Desktop v0.6.0 の実画面：Claude Code・Codex・OpenCode の接続／解除ボタン、フェイルオーバー履歴、タスク別の上限、転送済みおよびローカル拒否リクエストを表示。" width="960" />
+  <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/app-dashboard-dark.png" />
+  <img src="docs/screenshots/app-dashboard-light.png" alt="Magpie-Rust Desktop v0.6.0 の実際の画面（モックのステータスで描画。実際の課金リクエストではありません）：可逆なクライアント接続、フェイルオーバー履歴、タスク別上限、ローカルで拒否したリクエスト。" width="960" />
 </picture>
 
-<sub>Kestrel Desktop v0.6.0 の実画面キャプチャ（ライト／ダーク対応、ローカル mock 状態データで描画・有料 API 実通信ではありません）。Claude Code・Codex・OpenCode の可逆な接続／解除、タスク別上限、重複・上限超過のローカル遮断を表示しています。</sub>
+<sub>Magpie-Rust Desktop v0.6.0 の実際の画面（モックのステータスで描画。実際の課金リクエストではありません）：可逆なクライアント接続、フェイルオーバー履歴、タスク別上限、ローカルで拒否したリクエスト。</sub>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/showcase-dark.svg" />
+  <img src="assets/showcase-light.svg" alt="構成：エージェント → 127.0.0.1:8787 の Magpie-Rust → 上流。横にスマホ遮断スイッチ。" width="960" />
+</picture>
 
 </div>
 
-### 主なハイライト
+### ここが違う
 
-自前の API やバックアップ経路で **Claude Code**・**OpenAI Codex**・**OpenCode** を使い、重いプロキシ層を増やさずにローカルで確実な上限管理を行いたい開発者向けです：
+| 😵 直接接続 / 重いプロキシ | 🛡️ Magpie-Rust ワンクリック防御 | 🦀 純 Rust シングルバイナリ |
+| :--- | :--- | :--- |
+| ループしたエージェントが気付くまで課金し続ける | **タスク別のリクエスト数・バイト上限と重複判定でループを遮断（`HTTP 400`）、上流には届かない** | `3.90 MiB` バイナリ · 待機時 RAM `3.8 MiB` · JSON `+61 µs` / SSE `+91 µs` p50 |
+| クライアントごとにネイティブ API に縛られる | **OpenAI ↔ Anthropic 双方向ブリッジ（`/bridge/v1/*`）、フェイルクローズ、キー分離、冪等性で守る `503` 切替** | 上流のモデル ID と `/v1/models` をそのまま転送。ずれるカタログがない |
+| 設定 3 つを手で編集、重いスタックの運用 | **`kestrel connect` で Claude Code・Codex・OpenCode を接続。トレイとスマホで新規リクエストを `HTTP 503` 停止** | `.kestrel.bak` で無損失バックアップ、`kestrel disconnect` でバイト単位に復元、テレメトリなし |
 
-- **OpenAI ↔ Anthropic 双方向プロトコル変換：** 同一プロトコル経路はそのまま透過転送し、明示的な `/bridge/v1/*` で Anthropic Messages ↔ OpenAI Chat Completions およびステートレス OpenAI Responses → Anthropic Messages を変換（JSON/SSE 対応、fail-closed、認証キー完全分離）。
-- **タスク別上限＆無限ループ重複遮断：** 単一リクエスト本文バイト数、`X-Kestrel-Task-Id` ごとの回数・バイト上限、重複ウィンドウで暴走ループをローカル遮断（`HTTP 400` + `x-should-retry: false`）。
-- **安全な冪等 503 自動フェイルオーバー：** 独立した宛先 API キー、`--shared-idempotency`、非空の `Idempotency-Key` が揃った場合のみ順序切替・クロスプロトコル `503` 切替を実行（ストリーム開始後は再試行しません）。
-- **ワンクリック可逆接続／復元（`.kestrel.bak`）：** Claude Code・Codex・OpenCode を `127.0.0.1:8787` に一括配線し、`.kestrel.bak` へ自動バックアップ。`kestrel disconnect` でバイト単位に原状回復できます。
-- **デスクトップトレイ＋スマホ遠隔ブレーカー：** Tauri 2 デスクトップ＆トレイに加え、LAN HTTPS PWA とオフライン正式署名 Android APK（`v0.6.0`）から新規リクエストを即座に一時停止（`HTTP 503`、処理中ターンは継続完了）。
+### 1 行でインストール
 
-### アーキテクチャ
-
-```mermaid
-flowchart LR
-    Clients["Claude Code / OpenAI Codex / OpenCode"] -->|"127.0.0.1:8787"| Gateway["Kestrel ローカルゲートウェイ (127.0.0.1:8787：タスク上限 + 重複遮断 + 双方向プロトコル変換)"]
-    Gateway -->|"透過転送 / 変換 / 安全な 503 切替"| Upstream["主 / バックアップ上流 API"]
-    Control["デスクトップトレイ / Android 遠隔一時停止"] -.->|"一時停止 / 再開ゲート"| Gateway
+```sh
+curl -fsSL https://raw.githubusercontent.com/wnzai/magpie-rust/v0.6.0/scripts/install.sh | sh -s -- v0.6.0
+kestrel init --upstream https://api.anthropic.com && kestrel up
+kestrel connect all && kestrel doctor      # undo: kestrel disconnect all && kestrel down
 ```
 
-### 比較表
+macOS arm64 / Linux x86_64 対応。スクリプトは `.sha256` を検証してから `~/.local/bin` に配置します。Windows は Releases の `.zip` を使ってください。
 
-| 比較項目 | 3 つのクライアント設定を手動編集 | 重量級プロキシ / [Magpie](https://github.com/yetone/magpie) | Kestrel（ローカル Rust ゲートウェイ） |
-| --- | --- | --- | --- |
-| **サイズ・単一バイナリ** | なし（設定ファイル 3 箇所が分散） | 多機能プロキシ基盤（モデルカタログ、プラグイン / MCP Hub 等） | **単一 Rust バイナリ（`3.90 MiB`・待機 RAM `3.8 MiB`・v0.5.0 mock `+61–91 µs` p50）** |
-| **モデル一覧のドリフト** | クライアントごとに個別管理 | 独自カタログ／分類器が古くなるリスクあり | **ドリフトゼロ — 上流モデル ID と `/v1/models` をそのまま転送** |
-| **OpenAI ↔ Anthropic 双方向変換** | 非対応（各クライアント固有 API に固定） | カタログ経由のマルチプロバイダー変換・ルーティング | **ステートレス双方向 Messages ↔ Chat ＆ Responses → Messages（`/bridge/v1/*`・fail-closed・キー分離）** |
-| **タスク上限＆ループ遮断** | なし（暴走ループが直接上流へ到達） | プロキシ設定・プラグイン依存 | **単発／タスク別バイト・回数上限＋重複ウィンドウ遮断を標準搭載（`HTTP 400`）** |
-| **安全な 503 フェイルオーバー** | 手動編集＆再起動 | プロキシ方針による自動切替／再試行 | **独立キー＋`--shared-idempotency`＋`Idempotency-Key` 条件付きの安全な順序／クロスプロトコル `503` 切替** |
-| **可逆 `.kestrel.bak` 接続** | 3 ファイルを手編集、設定紛失リスクあり | 手動またはプロキシ固有のクライアント設定 | **ワンクリック `connect` / `disconnect`（`.kestrel.bak` 自動退避・バイト単位復元）＋ `kestrel doctor`** |
-| **トレイ＆スマホ遠隔遮断** | CLI プロセスを手動終了 | Web UI / プロキシ管理画面 | **Tauri 2 デスクトップ＋トレイ＋LAN HTTPS PWA ＆正式署名 Android APK で遠隔一時停止** |
+### 🤖 AI エージェントに任せる
 
-### 最短で試す手順
+> github.com/wnzai/magpie-rust から Magpie-Rust をインストールし、リリースのチェックサムを検証して、上流とクライアントを私に確認し、`kestrel init` と `kestrel up` を実行、終了済みのクライアントを接続してから、課金リクエストを送らずに `/healthz` と `kestrel doctor` を確認してください。
 
-1. **デスクトップアプリ（v0.6.0）：** [macOS arm64 (.dmg)](https://github.com/wnzai/kestrel/releases/download/v0.6.0/kestrel-desktop-macos-arm64.dmg)・[Windows x64 (.msi)](https://github.com/wnzai/kestrel/releases/download/v0.6.0/kestrel-desktop-windows-x64.msi)・[Linux x64 (.AppImage)](https://github.com/wnzai/kestrel/releases/download/v0.6.0/kestrel-desktop-linux-x64.AppImage) をダウンロード（未署名のため [Releases](https://github.com/wnzai/kestrel/releases/tag/v0.6.0) の `SHA256SUMS.txt` を確認してください）。起動して `127.0.0.1:8787` 稼働を確認し、Claude Code・Codex・OpenCode の **接続** をクリック（いつでも **解除** で復元できます）。
-2. **CLI（macOS arm64 / Linux x86_64）：**
-   ```sh
-   curl -fsSL https://raw.githubusercontent.com/wnzai/kestrel/v0.6.0/scripts/install.sh | sh -s -- v0.6.0
-   kestrel init --upstream http://127.0.0.1:8080 && kestrel up
-   kestrel connect codex && kestrel doctor   # 復元: kestrel disconnect codex && kestrel down
-   ```
-   *（Codex に既存のカスタムプロバイダーがある場合は `OPENAI_API_KEY` と共に `codex --profile kestrel` を使用します。）*
-3. **AI エージェントに一文でセットアップを依頼：**
-   > github.com/wnzai/kestrel から Kestrel を導入し、チェックサムを照合し、接続先とクライアントを私に確認して init と up を実行し、終了済みのクライアントを接続して、有料 API を使わず healthz と status で確認してください。
+### ダウンロード（v0.6.0）
+
+| macOS | Windows | Linux | Android 遮断アプリ |
+| :---: | :---: | :---: | :---: |
+| [`.dmg` arm64](https://github.com/wnzai/magpie-rust/releases/download/v0.6.0/kestrel-desktop-macos-arm64.dmg) | [`.msi`](https://github.com/wnzai/magpie-rust/releases/download/v0.6.0/kestrel-desktop-windows-x64.msi) · [`.exe`](https://github.com/wnzai/magpie-rust/releases/download/v0.6.0/kestrel-desktop-windows-x64.exe) | [`.AppImage`](https://github.com/wnzai/magpie-rust/releases/download/v0.6.0/kestrel-desktop-linux-x64.AppImage) · [`.deb`](https://github.com/wnzai/magpie-rust/releases/download/v0.6.0/kestrel-desktop-linux-x64.deb) | [`.apk`](https://github.com/wnzai/magpie-rust/releases/download/v0.6.0/kestrel-android-v0.6.0-vc9-release.apk) |
+| [CLI `.tar.gz`](https://github.com/wnzai/magpie-rust/releases/download/v0.6.0/macos-arm64.tar.gz) | [CLI `.zip`](https://github.com/wnzai/magpie-rust/releases/download/v0.6.0/windows-x86_64.zip) | [CLI `.tar.gz`](https://github.com/wnzai/magpie-rust/releases/download/v0.6.0/linux-x86_64.tar.gz) | [`SHA256SUMS.txt`](https://github.com/wnzai/magpie-rust/releases/download/v0.6.0/SHA256SUMS.txt) |
 
 > [!NOTE]
-> **一時停止シミュレーションと実リクエストの違い：** [公式サイトの一時停止／再開デモ](https://wnzai.github.io/kestrel/?lang=ja#live-demo)（および上記デスクトップ画像の mock 状態データ）は完全なシミュレーションであり、手元の端末へ接続したり外部通信を行ったりしません。ローカルの `127.0.0.1:8787` で `kestrel` を起動すると、**許可された実リクエスト**はクライアントの API キー（`x-api-key` または `Authorization`）のまま設定済み上流へ転送され、**上限超過・重複・一時停止中のリクエスト**は上流へ送らずローカルで拒否されます。
-
-[公式サイト](https://wnzai.github.io/kestrel/?lang=ja) · [クイックスタート](#start) · [Kestrel Desktop](#desktop) · [トラブルシューティング](#help) · [実測結果](#performance) · [リリース](https://github.com/wnzai/kestrel/releases) · [議論](https://github.com/wnzai/kestrel/discussions) · [変更履歴](CHANGELOG.md) · [貢献ガイド](CONTRIBUTING.md) · [セキュリティ](SECURITY.md)
+> **正直な注記：** サイトのコンソールと上のスクリーンショットはシミュレーションまたはモックデータで、あなたのマシンには接続しません。オーバーヘッドの数値は v0.5.0 のローカルモック基準です。互換性のため CLI バイナリ、設定ディレクトリ、バックアップ拡張子は `kestrel` のままです。
 
 ## [Magpie](https://github.com/yetone/magpie) よりも機能を絞った理由
 
@@ -118,7 +111,7 @@ kestrel serve --anthropic-upstream http://127.0.0.1:8081 --openai-upstream http:
 Linux x86_64 · macOS arm64 — 最新リリースを .sha256 で検証して ~/.local/bin にインストールします。
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/wnzai/kestrel/main/scripts/install.sh | sh
+curl -fsSL https://raw.githubusercontent.com/wnzai/magpie-rust/main/scripts/install.sh | sh
 kestrel --version
 ```
 
@@ -126,7 +119,7 @@ kestrel --version
 
 Windows x86_64 — ZIP と .sha256 をダウンロードし、Get-FileHash で検証します。 [デプロイ手順](docs/deployment.md#install-a-github-release)
 
-安定版 Rust と Cargo でソースからビルド — `cargo install --locked --git https://github.com/wnzai/kestrel`
+安定版 Rust と Cargo でソースからビルド — `cargo install --locked --git https://github.com/wnzai/magpie-rust`
 
 ### 2. 設定と起動
 
@@ -172,7 +165,7 @@ model = "gpt-5.5"
 model_provider = "kestrel"
 
 [model_providers.kestrel]
-name = "Kestrel"
+name = "Magpie-Rust"
 base_url = "http://127.0.0.1:8787/v1"
 env_key = "OPENAI_API_KEY"
 wire_api = "responses"
@@ -193,7 +186,7 @@ OPENCODE_CONFIG=~/.config/kestrel/opencode.json opencode
   "provider": {
     "kestrel": {
       "npm": "@ai-sdk/openai-compatible",
-      "name": "Kestrel",
+      "name": "Magpie-Rust",
       "options": { "baseURL": "http://127.0.0.1:8787/v1", "apiKey": "{env:OPENAI_API_KEY}" },
       "models": { "gpt-5.5": { "name": "gpt-5.5" } }
     }
@@ -221,7 +214,7 @@ Codex と OpenCode には転送先で使えるモデルを `kestrel init --model
 Compose はホストのループバック（127.0.0.1:8787）にのみ公開します。コンテナから届く転送先を指定し、外部公開前に認証と TLS を追加してください。
 
 ```sh
-git clone https://github.com/wnzai/kestrel.git && cd kestrel
+git clone https://github.com/wnzai/magpie-rust.git && cd kestrel
 KESTREL_UPSTREAM=https://api.anthropic.com docker compose up --build
 curl --fail http://127.0.0.1:8787/healthz
 ```
@@ -230,16 +223,16 @@ curl --fail http://127.0.0.1:8787/healthz
 
 <a id="desktop"></a>
 
-## Kestrel Desktop
+## Magpie-Rust Desktop
 
 [`app/`](app/) — Tauri 2 から同じ kestrel を起動・停止し、kestrel init と同じ設定を書き込めます。接続コマンドのコピーや上限と重複判定期間の変更も可能です。毎秒 GET /kestrel/status でタスク別の利用状況、接続状態、p50/p99 レイテンシ、最近のリクエストを取得し、拒否したものは理由付きで赤く表示します。テーマは OS に連動し、上部で 8 言語を選べます。
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/app-dashboard-dark.png" />
-  <img src="docs/screenshots/app-dashboard-light.png" alt="Kestrel Desktop · ダッシュボード" width="900" />
+  <img src="docs/screenshots/app-dashboard-light.png" alt="Magpie-Rust Desktop · ダッシュボード" width="900" />
 </picture>
 
-[Kestrel Desktop v0.6.0](https://github.com/wnzai/kestrel/releases/tag/v0.6.0) · macOS arm64 (`.dmg`) · Windows x64 (`.msi`, `.exe`) · Linux x64 (`.AppImage`, `.deb`)
+[Magpie-Rust Desktop v0.6.0](https://github.com/wnzai/magpie-rust/releases/tag/v0.6.0) · macOS arm64 (`.dmg`) · Windows x64 (`.msi`, `.exe`) · Linux x64 (`.AppImage`, `.deb`)
 
 インストーラーは未署名のため、macOS Gatekeeper や Windows SmartScreen で警告が表示される場合があります。
 
@@ -275,23 +268,23 @@ cd app && npm ci && npx tauri build
 | `kestrel: no upstream configured. Run kestrel init --upstream <URL> ...` | 設定がありません。 `kestrel init --upstream <URL>` · `KESTREL_UPSTREAM` |
 | `kestrel: 127.0.0.1:8787 is already in use, probably by another kestrel ...` | ポート使用中。使用中のプロセスを停止するか、ポートとクライアント URL を変更します。 `--listen 127.0.0.1:<port>` |
 | `drop the trailing /v1: clients already send /v1/... paths` | 末尾の `/v1` を削除します。 `--upstream` |
-| `upstream_unreachable` · stderr → `502 Kestrel: could not connect to the upstream ...` | 転送先を起動するか URL を修正します。接続再試行の例 `--upstream` · `--retries 2 --max-attempts 3` |
-| `400 Kestrel: request body is N bytes, over the per-request limit of 1048576 ...` | 会話を要約するか上限を上げます（Claude Code の初回だけで約 90 KB）。 `--max-request-bytes` ≤ 64 MiB |
-| `400 Kestrel: this task already used its 32 requests ...` / `... over its limit of ...` | タスク上限に達しました。新しい ID を使うか上限を上げます。 `X-Kestrel-Task-Id` · `--max-task-requests` / `--max-task-input-bytes` |
-| `400 Kestrel: identical request #4 inside the duplicate window ...` | 2 秒で同じ本文を 4 回受信。再試行ループを調べ、上限を上げるか検査を無効にします。 `--max-identical-requests` / `--duplicate-window-ms 0` |
-| `400 Kestrel: X-Kestrel-Task-Id must be sent once, as 1-64 characters ...` | ヘッダーの値と重複を確認します。 `X-Kestrel-Task-Id` · 1–64 · `A-Za-z0-9._-` |
+| `upstream_unreachable` · stderr → `502 Magpie-Rust: could not connect to the upstream ...` | 転送先を起動するか URL を修正します。接続再試行の例 `--upstream` · `--retries 2 --max-attempts 3` |
+| `400 Magpie-Rust: request body is N bytes, over the per-request limit of 1048576 ...` | 会話を要約するか上限を上げます（Claude Code の初回だけで約 90 KB）。 `--max-request-bytes` ≤ 64 MiB |
+| `400 Magpie-Rust: this task already used its 32 requests ...` / `... over its limit of ...` | タスク上限に達しました。新しい ID を使うか上限を上げます。 `X-Kestrel-Task-Id` · `--max-task-requests` / `--max-task-input-bytes` |
+| `400 Magpie-Rust: identical request #4 inside the duplicate window ...` | 2 秒で同じ本文を 4 回受信。再試行ループを調べ、上限を上げるか検査を無効にします。 `--max-identical-requests` / `--duplicate-window-ms 0` |
+| `400 Magpie-Rust: X-Kestrel-Task-Id must be sent once, as 1-64 characters ...` | ヘッダーの値と重複を確認します。 `X-Kestrel-Task-Id` · 1–64 · `A-Za-z0-9._-` |
 
 <a id="performance"></a>
 
 ## 実測結果
 
-Apple M5 で即時応答するローカルモックを使用。モデル処理時間は含みません。図は処理の概略です。 リリースビルドで同一プロセス内のモックに直接または Kestrel 経由で接続した 3 回の中央値です。各 SSE イベントは個別のチャンクです。
+Apple M5 で即時応答するローカルモックを使用。モデル処理時間は含みません。図は処理の概略です。 リリースビルドで同一プロセス内のモックに直接または Magpie-Rust 経由で接続した 3 回の中央値です。各 SSE イベントは個別のチャンクです。
 
 Apple M5 (10 コア) · macOS 26.5 · 4 KiB + `x-api-key` · 22 × Anthropic SSE
 
 **v0.4.x · 2026-12-22** · [v0.6.0 ↗](docs/releases/v0.6.0.md#local-verification)
 
-| API | p50 直結 | p50 Kestrel | p99 直結 | p99 Kestrel | スループット (直結) | スループット (Kestrel) |
+| API | p50 直結 | p50 Magpie-Rust | p99 直結 | p99 Magpie-Rust | スループット (直結) | スループット (Magpie-Rust) |
 | --- | --- | --- | --- | --- | --- | --- |
 | JSON | 35 µs | 87 µs (+51 µs) | 67 µs | 108 µs (+41 µs) | 39,300 req/s | 15,300 req/s |
 | SSE | 201 µs | 285 µs (+82 µs) | 258 µs | 329 µs (+69 µs) | 23,000 req/s | 7,400 req/s |

@@ -14,8 +14,8 @@ On Windows, the executable is `target\release\kestrel.exe`.
 
 ## Install a GitHub Release
 
-Once a version is available under [GitHub Releases](https://github.com/wnzai/kestrel/releases),
-run `curl -fsSL https://raw.githubusercontent.com/wnzai/kestrel/main/scripts/install.sh | sh`
+Once a version is available under [GitHub Releases](https://github.com/wnzai/magpie-rust/releases),
+run `curl -fsSL https://raw.githubusercontent.com/wnzai/magpie-rust/main/scripts/install.sh | sh`
 (or `sh scripts/install.sh` from a checkout) on Linux x86_64 or macOS arm64.
 Pass a release tag to select a version, or let the script use the latest
 published version. It checks the downloaded archive against its matching

@@ -3,9 +3,9 @@
 ## Reporting a vulnerability
 
 If GitHub displays **Report a vulnerability** in the repository’s
-[Security tab](https://github.com/wnzai/kestrel/security),
+[Security tab](https://github.com/wnzai/magpie-rust/security),
 use it to contact the maintainer privately. If the option is unavailable,
-[open an issue requesting a private contact channel](https://github.com/wnzai/kestrel/issues/new).
+[open an issue requesting a private contact channel](https://github.com/wnzai/magpie-rust/issues/new).
 Include only your preferred way to be contacted in that request. Keep
 technical details, affected deployments and proof of concept private until
 a channel is agreed.
@@ -49,7 +49,7 @@ them to a bug report. Keep credentials in the client's own secret store.
 
 ## Download verification
 
-Use the [official releases](https://github.com/wnzai/kestrel/releases).
+Use the [official releases](https://github.com/wnzai/magpie-rust/releases).
 Compare the file’s SHA-256 with `SHA256SUMS.txt` for v0.3.0 and later.
 The CLI installer checks the archive’s individual checksum. Hashes come
 from the same release and cannot independently authenticate its publisher.

@@ -52,7 +52,7 @@ const translations = {
     "retry": "Backups are tried in order only on connection failure, timeout, HTTP 429/5xx or explicit quota exhaustion (402/422). Never after streaming starts or on an empty HTTP 200. A timeout can still mean the first server processed the request. After dispatch, POST failover requires --shared-idempotency and an Idempotency-Key shared across trusted targets.",
     "tests": "Local tests replay real client requests without a model or internet once dependencies are installed.",
     "language": "Language",
-    "wizardTitle": "Set up Kestrel",
+    "wizardTitle": "Set up Magpie-Rust",
     "tabDashboard": "Dashboard",
     "tabSetup": "Connect clients",
     "upstream": "Upstream",
@@ -60,7 +60,7 @@ const translations = {
     "desktopText": "Start and stop the same kestrel binary with Tauri 2, write settings as with kestrel init, copy client commands and edit budgets and the duplicate window. The dashboard polls GET /kestrel/status every second for task budgets, connectivity, p50/p99 latency and recent requests. Blocked requests appear in red with reasons. The app follows the system theme and offers eight languages in the header.",
     "dockerText": "Compose binds only to host loopback (127.0.0.1:8787). Choose an upstream reachable from the container. Add authentication and TLS before exposing the gateway beyond localhost.",
     "focus": "Why a smaller scope than Magpie?",
-    "scope": "Kestrel forwards model names and /v1/models unchanged. It maintains no catalog that could drift, plugin marketplace, MCP Hub or automatic classifier. One API is enough by default. Override routes by protocol only when needed.",
+    "scope": "Magpie-Rust forwards model names and /v1/models unchanged. It maintains no catalog that could drift, plugin marketplace, MCP Hub or automatic classifier. One API is enough by default. Override routes by protocol only when needed.",
     "wiring": "Desktop and the CLI use the same endpoint overrides. Close clients first. Connect backs up each file to .kestrel.bak and writes a .kestrel.json marker. Disconnect restores original bytes or removes a newly created file. If a file changed, reconcile edits manually. Doctor checks the port, TCP latency and client wiring. Use --home DIR for an isolated setup.",
     "live": "Two live Responses API calls returned OK. Direct and failover times below include provider latency. These are individual observations."
   },
@@ -117,7 +117,7 @@ const translations = {
     "retry": "只在连接失败、超时、HTTP 429/5xx 或明确额度耗尽（402/422）时按序切换。流开始后或 HTTP 200 空回复绝不切换。超时不代表首个服务器没有处理请求。 POST 发出后，只有启用 --shared-idempotency 且可信上游共享 Idempotency-Key 去重时才能切换。",
     "tests": "依赖安装后，本地测试可离线回放真实客户端请求，无需模型。",
     "language": "语言",
-    "wizardTitle": "设置 Kestrel",
+    "wizardTitle": "设置 Magpie-Rust",
     "tabDashboard": "面板",
     "tabSetup": "接入客户端",
     "upstream": "上游",
@@ -125,7 +125,7 @@ const translations = {
     "desktopText": "Tauri 2 桌面端可启停同一个 kestrel 程序，像 kestrel init 一样写配置、复制客户端命令并调整预算和重复窗口。面板每秒读取 GET /kestrel/status，显示任务预算、上游连通性、p50/p99 延迟和最近请求。被拦截的请求标红并注明原因。主题跟随系统，顶栏可选八种语言。",
     "dockerText": "Compose 仅发布到宿主机回环地址（127.0.0.1:8787）。请指定容器内可达的上游。对外开放前需另加鉴权和 TLS。",
     "focus": "为什么比 Magpie 做得更少？",
-    "scope": "Kestrel 原样转发模型名和 /v1/models，不维护容易失步的目录，也不内置插件市场、MCP Hub 或自动分类器。默认只需一个 API，需要时再按协议分流。",
+    "scope": "Magpie-Rust 原样转发模型名和 /v1/models，不维护容易失步的目录，也不内置插件市场、MCP Hub 或自动分类器。默认只需一个 API，需要时再按协议分流。",
     "wiring": "桌面端和 CLI 共用接线逻辑。先关闭客户端。接入时逐文件备份到 .kestrel.bak，并写入 .kestrel.json 标记。断开时原样还原或删除本次新建的文件。若文件被另行修改，需先手动合并。doctor 检查端口、TCP 延迟和接入状态。用 --home DIR 隔离环境。",
     "live": "两次真实 Responses API 请求均返回 OK。以下直连与故障转移耗时包含上游延迟，仅为单次观察。"
   },
@@ -182,7 +182,7 @@ const translations = {
     "retry": "僅在連線失敗、逾時、HTTP 429/5xx 或明確指出額度用盡（402/422）時依序切換。串流開始後或 HTTP 200 空回應絕不切換。逾時時原伺服器仍可能已處理請求。 POST 送出後須啟用 --shared-idempotency，且可信上游共用 Idempotency-Key 去重才能切換。",
     "tests": "依賴安裝後，本地測試可離線回放真實用戶端請求，無需模型。",
     "language": "語言",
-    "wizardTitle": "設定 Kestrel",
+    "wizardTitle": "設定 Magpie-Rust",
     "tabDashboard": "儀表板",
     "tabSetup": "連接用戶端",
     "upstream": "上游",
@@ -190,7 +190,7 @@ const translations = {
     "desktopText": "Tauri 2 桌面端可啟停同一個 kestrel 程式，像 kestrel init 一樣寫設定、複製用戶端命令並調整預算和重複偵測時間範圍。儀表板每秒讀取 GET /kestrel/status，顯示任務預算、上游連通性、p50/p99 延遲和最近請求。被攔截的請求標紅並註明原因。主題跟隨系統，頂欄可選八種語言。",
     "dockerText": "Compose 僅釋出到主機回送位址（127.0.0.1:8787）。請指定容器內可達的上游。對外開放前需另加身分驗證和 TLS。",
     "focus": "為什麼比 Magpie 做得更少？",
-    "scope": "Kestrel 原樣轉送模型名稱和 /v1/models，不維護容易失去同步的目錄，也不內建外掛市集、MCP Hub 或自動分類器。預設只需一個 API，需要時再依協定分流。",
+    "scope": "Magpie-Rust 原樣轉送模型名稱和 /v1/models，不維護容易失去同步的目錄，也不內建外掛市集、MCP Hub 或自動分類器。預設只需一個 API，需要時再依協定分流。",
     "wiring": "桌面版與 CLI 共用連線設定。請先關閉用戶端。連接時將各檔案備份為 .kestrel.bak 並寫入 .kestrel.json 標記。中斷時會還原原始內容或刪除新建的檔案。若另有修改，請先手動合併。doctor 檢查連接埠、TCP 延遲與連線設定。可用 --home DIR 隔離環境。",
     "live": "兩次實際 Responses API 請求均回傳 OK。以下直連與容錯移轉耗時包含上游延遲，僅為個別觀察值。"
   },
@@ -247,7 +247,7 @@ const translations = {
     "retry": "接続失敗、タイムアウト、HTTP 429/5xx、明示的な枠の超過（402/422）の場合のみ順に切り替えます。配信開始後や空の HTTP 200 では切り替えません。タイムアウト時も元のサーバーで処理済みの可能性があります。 POST 送信後の切替には --shared-idempotency と信頼済み接続先で共有する Idempotency-Key が必要です。",
     "tests": "依存関係の導入後はモデルやネット接続なしで実際のクライアントのリクエストを再生できます。",
     "language": "言語",
-    "wizardTitle": "Kestrel の初期設定",
+    "wizardTitle": "Magpie-Rust の初期設定",
     "tabDashboard": "ダッシュボード",
     "tabSetup": "クライアント接続",
     "upstream": "転送先",
@@ -312,7 +312,7 @@ const translations = {
     "retry": "연결 실패, 시간 초과, HTTP 429/5xx 또는 명시적 할당량 소진(402/422)에만 순서대로 전환합니다. 스트림 시작 후나 빈 HTTP 200에는 전환하지 않습니다. 시간 초과 시에도 원래 서버에서 처리했을 수 있습니다. POST 전송 후 전환하려면 --shared-idempotency 및 신뢰하는 서버 간 Idempotency-Key 중복 제거가 필요합니다.",
     "tests": "의존성을 설치하면 인터넷이나 모델 없이 실제 클라이언트 요청을 재생해 테스트합니다.",
     "language": "언어",
-    "wizardTitle": "Kestrel 초기 설정",
+    "wizardTitle": "Magpie-Rust 초기 설정",
     "tabDashboard": "대시보드",
     "tabSetup": "클라이언트 연결",
     "upstream": "업스트림",
@@ -377,7 +377,7 @@ const translations = {
     "retry": "Solo se cambia en orden por fallo de conexión, tiempo agotado, HTTP 429/5xx o cuota agotada explícita (402/422). Nunca tras iniciar el flujo ni con un HTTP 200 vacío. Un servidor puede haber procesado la solicitud aunque expire el plazo. Tras enviar un POST se requiere --shared-idempotency y deduplicación por Idempotency-Key entre destinos de confianza.",
     "tests": "Una vez instaladas las dependencias, las pruebas locales reproducen solicitudes reales sin modelo ni conexión a internet.",
     "language": "Idioma",
-    "wizardTitle": "Configurar Kestrel",
+    "wizardTitle": "Configurar Magpie-Rust",
     "tabDashboard": "Panel",
     "tabSetup": "Conectar clientes",
     "upstream": "Servidor de destino",
@@ -385,7 +385,7 @@ const translations = {
     "desktopText": "La aplicación Tauri 2 inicia y detiene el mismo binario kestrel, configura como kestrel init, permite copiar comandos y ajustar límites e intervalos de detección. Cada segundo, el panel consulta GET /kestrel/status para mostrar cuotas, conectividad, latencia p50/p99 y solicitudes recientes. Las bloqueadas aparecen en rojo con el motivo. Sigue el tema del sistema y ofrece ocho idiomas en la barra superior.",
     "dockerText": "Compose solo publica en la interfaz local del host (127.0.0.1:8787). Elige un destino accesible desde el contenedor. Añade autenticación y TLS antes de exponer la pasarela al exterior.",
     "focus": "Por qué un alcance menor que Magpie",
-    "scope": "Kestrel transmite sin cambios los nombres de modelos y /v1/models. Prescinde de un catálogo que pueda quedar desfasado, mercado de complementos, MCP Hub y clasificación automática. Basta una API salvo que prefieras separar protocolos.",
+    "scope": "Magpie-Rust transmite sin cambios los nombres de modelos y /v1/models. Prescinde de un catálogo que pueda quedar desfasado, mercado de complementos, MCP Hub y clasificación automática. Basta una API salvo que prefieras separar protocolos.",
     "wiring": "La aplicación y la CLI comparten la configuración. Cierra los clientes antes de conectar. Se crean una copia .kestrel.bak y una marca .kestrel.json por archivo. Al desconectar se restaura el original exacto o se elimina el archivo nuevo. Integra a mano los cambios posteriores. doctor comprueba el puerto, la latencia TCP y los clientes. Usa --home DIR para aislar la prueba.",
     "live": "Dos llamadas reales a Responses API devolvieron OK. Los tiempos directo y con respaldo incluyen la latencia del proveedor y son observaciones individuales."
   },
@@ -415,7 +415,7 @@ const translations = {
     "budget": "Budgets",
     "caps": "Begrenzt die Größe des Anfragekörpers sowie Gesamtbytes und Anfragen pro X-Kestrel-Task-Id. HTTP 400 nennt in error.message die anzupassende Option und liefert reason, estimate und limit.",
     "duplicates": "Duplikaterkennung",
-    "window": "Stimmen Methode, Pfad, Abfrage, Zugangsdaten, Aufgabe und Inhalt überein, blockiert Kestrel weitere Anfragen über dem Limit im Zeitfenster vor der Weiterleitung (duplicate_request).",
+    "window": "Stimmen Methode, Pfad, Abfrage, Zugangsdaten, Aufgabe und Inhalt überein, blockiert Magpie-Rust weitere Anfragen über dem Limit im Zeitfenster vor der Weiterleitung (duplicate_request).",
     "stream": "Die Bytereihenfolge bleibt bei JSON und SSE erhalten. Ein Abschluss mit tool_calls ohne Tool-Deltas oder ein Verbindungsabbruch beendet den Stream mit einem Fehler. Laufende Streams werden nie erneut gestartet.",
     "health": "GET /healthz meldet 200 ok, wenn das Gateway läuft. Zielserver und Zugangsdaten werden nicht geprüft.",
     "artifacts": "Die Installationspakete sind nicht signiert. macOS Gatekeeper und Windows SmartScreen können Warnungen anzeigen.",
@@ -442,7 +442,7 @@ const translations = {
     "retry": "Wechsel in Reihenfolge nur bei Verbindungsfehler, Zeitüberschreitung, HTTP 429/5xx oder ausdrücklich erschöpftem Kontingent (402/422). Kein Wechsel bei leerem HTTP 200 oder nach Streambeginn. Trotz Zeitüberschreitung kann die erste Anfrage verarbeitet worden sein. Nach dem POST-Versand erfordert der Wechsel --shared-idempotency und gemeinsame Deduplizierung per Idempotency-Key bei vertrauenswürdigen Zielen.",
     "tests": "Nach Installation der Abhängigkeiten spielen lokale Tests echte Clientanfragen ohne Modell und Internetzugang nach.",
     "language": "Sprache",
-    "wizardTitle": "Kestrel einrichten",
+    "wizardTitle": "Magpie-Rust einrichten",
     "tabDashboard": "Übersicht",
     "tabSetup": "Clients verbinden",
     "upstream": "Zielserver",
@@ -450,7 +450,7 @@ const translations = {
     "desktopText": "Die Tauri-2-App startet und stoppt dieselbe kestrel-Binärdatei und schreibt die Konfiguration wie kestrel init. Du kannst Clientbefehle kopieren, Budgets und Zeitfenster ändern. Die Übersicht ruft jede Sekunde über GET /kestrel/status Aufgabenbudgets, Erreichbarkeit, p50/p99-Latenz und letzte Anfragen ab. Blockierte Anfragen erscheinen rot mit Begründung. Das Design folgt dem System, die Kopfzeile bietet acht Sprachen.",
     "dockerText": "Compose bindet nur an die Loopback-Adresse des Hosts (127.0.0.1:8787). Wähle ein vom Container erreichbares Ziel. Richte vor externem Zugriff Authentifizierung und TLS ein.",
     "focus": "Warum weniger Funktionen als bei Magpie?",
-    "scope": "Kestrel reicht Modellnamen und /v1/models unverändert durch. Ein eigener, potenziell veralteter Katalog, Plugin-Marktplatz, MCP Hub und automatische Klassifizierung entfallen. Eine API genügt, bei Bedarf lassen sich Protokolle trennen.",
+    "scope": "Magpie-Rust reicht Modellnamen und /v1/models unverändert durch. Ein eigener, potenziell veralteter Katalog, Plugin-Marktplatz, MCP Hub und automatische Klassifizierung entfallen. Eine API genügt, bei Bedarf lassen sich Protokolle trennen.",
     "wiring": "Desktop und CLI verwenden dieselbe Einrichtung. Schließe zuerst die Clients. Pro Datei entstehen eine Sicherung .kestrel.bak und eine Markierung .kestrel.json. Beim Trennen wird das Original bytegenau wiederhergestellt oder die neue Datei entfernt. Spätere Änderungen musst du manuell zusammenführen. doctor prüft Port, TCP-Latenz und Clientkonfiguration. --home DIR isoliert den Test.",
     "live": "Zwei echte Responses-API-Aufrufe ergaben OK. Die Einzelmessungen für direkte Weiterleitung und Ausweichziel enthalten die Anbieterzeit."
   },
@@ -507,7 +507,7 @@ const translations = {
     "retry": "Basculement dans l’ordre uniquement en cas d’échec de connexion, délai dépassé, HTTP 429/5xx ou quota explicitement épuisé (402/422). Jamais après le début du flux ni sur un HTTP 200 vide. Le premier serveur peut avoir traité la requête malgré le délai dépassé. Après envoi du POST, le basculement exige --shared-idempotency et une déduplication commune par Idempotency-Key entre serveurs de confiance.",
     "tests": "Après installation des dépendances, les tests locaux rejouent de vraies requêtes clientes sans modèle ni accès Internet.",
     "language": "Langue",
-    "wizardTitle": "Configurer Kestrel",
+    "wizardTitle": "Configurer Magpie-Rust",
     "tabDashboard": "Tableau de bord",
     "tabSetup": "Connecter les clients",
     "upstream": "Serveur cible",
@@ -515,7 +515,7 @@ const translations = {
     "desktopText": "L’application Tauri 2 démarre et arrête le même binaire kestrel et écrit la configuration comme kestrel init. Copiez les commandes de connexion et ajustez les quotas et la fenêtre de détection. Chaque seconde, le tableau de bord interroge GET /kestrel/status pour afficher les quotas, la connectivité, la latence p50/p99 et les dernières requêtes. Les refus apparaissent en rouge avec leur motif. Le thème suit le système et le bandeau propose huit langues.",
     "dockerText": "Compose publie uniquement sur la boucle locale de l’hôte (127.0.0.1:8787). Choisissez une cible accessible depuis le conteneur. Ajoutez une authentification et TLS avant toute exposition externe.",
     "focus": "Pourquoi un périmètre plus restreint que Magpie ?",
-    "scope": "Kestrel transmet les noms de modèles et /v1/models tels quels. Aucun catalogue à synchroniser, marché d’extensions, MCP Hub ou classement automatique. Une API suffit, avec séparation par protocole si nécessaire.",
+    "scope": "Magpie-Rust transmet les noms de modèles et /v1/models tels quels. Aucun catalogue à synchroniser, marché d’extensions, MCP Hub ou classement automatique. Une API suffit, avec séparation par protocole si nécessaire.",
     "wiring": "L’application et la CLI partagent la même configuration. Fermez les clients. La connexion crée une sauvegarde .kestrel.bak et un marqueur .kestrel.json par fichier. La déconnexion restaure l’original exact ou supprime le nouveau fichier. Fusionnez manuellement les modifications ultérieures. doctor vérifie le port, la latence TCP et les clients. Utilisez --home DIR pour isoler le test.",
     "live": "Deux appels réels à la Responses API ont renvoyé OK. Les durées en direct et avec basculement incluent la latence du fournisseur et restent des mesures ponctuelles."
   }
@@ -546,7 +546,7 @@ const onboardingStrings = {
     "troubleCertBody": "The phone must trust the CA that signed the cert, and the cert SAN must include the computer’s private IPv4 address (RFC 1918). Verify you are on the same LAN and retry.",
     "troubleControlHead": "Read-only mode or gate file unconfirmed",
     "troubleControlBody": "Pause/Resume stay hidden unless both kestrel serve and companion.py use the same --control-dir. If Control unconfirmed (503) appears, stop companion.py, reset kestrel.gate to \"active 0\", and restart.",
-    "noPcTitle": "No computer with Kestrel yet?",
+    "noPcTitle": "No computer with Magpie-Rust yet?",
     "noPcBody": "Try the safe Pause & Resume demo below right now, or copy the desktop release link to open on macOS, Windows or Linux.",
     "tryDemoCta": "Try Pause & Resume demo",
     "copyReleaseLink": "Copy desktop link",
@@ -556,7 +556,7 @@ const onboardingStrings = {
     "androidTestNote": "Offline release-signed APK (not a Play Store listing). Verify its .sha256 and pinned certificate fingerprint before sideloading, or use the LAN PWA.",
     "androidTestLink": "Download Android APK ↗",
     "desktopStartTitle": "Install for your system, then confirm it is running",
-    "desktopStartSub": "Pick your OS to download Kestrel Desktop v0.6.0 or use the CLI. Verify the gateway locally before connecting clients.",
+    "desktopStartSub": "Pick your OS to download Magpie-Rust Desktop v0.6.0 or use the CLI. Verify the gateway locally before connecting clients.",
     "osDownloadMac": "Download for macOS arm64 (.dmg)",
     "osDownloadWin": "Download for Windows x64 (.msi)",
     "osDownloadLinux": "Download for Linux x64 (.AppImage)",
@@ -565,14 +565,14 @@ const onboardingStrings = {
     "osMetaLinux": "Unsigned v0.6.0 AppImage (.deb and CLI .tar.gz also on Releases) · Verify SHA256SUMS.txt.",
     "osDetected": "Recommended for your OS",
     "verifyStep1Title": "Desktop window & tray",
-    "verifyStep1Body": "After opening Kestrel Desktop, confirm the top badge shows Running on 127.0.0.1:8787. Closing the window keeps the tray menu active.",
+    "verifyStep1Body": "After opening Magpie-Rust Desktop, confirm the top badge shows Running on 127.0.0.1:8787. Closing the window keeps the tray menu active.",
     "verifyStep2Title": "Check /healthz",
     "verifyStep2Body": "Run curl http://127.0.0.1:8787/healthz — 200 ok confirms the local gateway is listening (it does not call your upstream).",
     "verifyStep3Title": "Run kestrel doctor",
     "verifyStep3Body": "Verify port reachability, TCP latency and Claude Code, Codex or OpenCode wiring before starting agent tasks.",
     "demoTitle": "See Pause & Resume in action",
     "demoBadge": "INTERACTIVE DEMO · SIMULATED ONLY · NO LOCAL CONNECTION",
-    "demoLead": "Try Kestrel’s actual Companion control surface below. All state is simulated inside this page — it never connects to your computer or sends network requests.",
+    "demoLead": "Try Magpie-Rust’s actual Companion control surface below. All state is simulated inside this page — it never connects to your computer or sends network requests.",
     "demoTag": "DEMO",
     "simLabel": "GATEWAY · LAN (SIMULATED)",
     "simRoute": "Last upstream",
@@ -624,7 +624,7 @@ const onboardingStrings = {
     "troubleCertBody": "手机必须信任签发该证书的 CA，且证书 SAN 须包含电脑的私有 IPv4 地址（RFC 1918）。请确认处于同一局域网后重试。",
     "troubleControlHead": "当前为只读模式，或门控文件未确认",
     "troubleControlBody": "未同时传入相同 --control-dir 时，暂停/恢复按钮不会显示。若提示「操作未确认 (503)」，请先停掉 companion.py，将 kestrel.gate 重置为 active 0 后重启。",
-    "noPcTitle": "还没有在电脑上安装 Kestrel？",
+    "noPcTitle": "还没有在电脑上安装 Magpie-Rust？",
     "noPcBody": "现在就可以在下方安全体验一次暂停与恢复，或复制桌面端下载链接发到 macOS、Windows 或 Linux 电脑。",
     "tryDemoCta": "体验暂停与恢复演示",
     "copyReleaseLink": "复制电脑端下载链接",
@@ -634,7 +634,7 @@ const onboardingStrings = {
     "androidTestNote": "本地离线固定密钥签名 APK（非应用商店上架）。侧载前请核对 .sha256 与固定公钥指纹，或直接使用局域网 PWA。",
     "androidTestLink": "下载 Android APK ↗",
     "desktopStartTitle": "按你的系统下载安装，并确认网关已在运行",
-    "desktopStartSub": "优先选择对应系统的 Kestrel Desktop v0.6.0 安装包或 CLI，在接入客户端前先于本机验证。",
+    "desktopStartSub": "优先选择对应系统的 Magpie-Rust Desktop v0.6.0 安装包或 CLI，在接入客户端前先于本机验证。",
     "osDownloadMac": "下载 macOS arm64 安装包 (.dmg)",
     "osDownloadWin": "下载 Windows x64 安装包 (.msi)",
     "osDownloadLinux": "下载 Linux x64 安装包 (.AppImage)",
@@ -643,14 +643,14 @@ const onboardingStrings = {
     "osMetaLinux": "v0.6.0 未签名 AppImage（Releases 另含 .deb 与 CLI .tar.gz）· 请核对 SHA256SUMS.txt。",
     "osDetected": "已匹配当前系统",
     "verifyStep1Title": "桌面窗口与托盘状态",
-    "verifyStep1Body": "打开 Kestrel Desktop 后，确认顶部状态显示 Running on 127.0.0.1:8787。关闭窗口后托盘菜单仍保持运行。",
+    "verifyStep1Body": "打开 Magpie-Rust Desktop 后，确认顶部状态显示 Running on 127.0.0.1:8787。关闭窗口后托盘菜单仍保持运行。",
     "verifyStep2Title": "检查 /healthz",
     "verifyStep2Body": "运行 curl http://127.0.0.1:8787/healthz，返回 200 ok 即说明本地网关正在监听（不请求上游）。",
     "verifyStep3Title": "运行 kestrel doctor",
     "verifyStep3Body": "一次性核对端口可达性、TCP 延迟以及 Claude Code、Codex 或 OpenCode 的接入配置。",
     "demoTitle": "用真实界面体验暂停与恢复",
     "demoBadge": "交互演示 · 纯页面模拟 · 绝不连接访客本机",
-    "demoLead": "下方直接展示 Kestrel 手机伴侣的真实控制界面。所有状态均在当前页面内存模拟，绝不访问你的本机或发起任何网络请求。",
+    "demoLead": "下方直接展示 Magpie-Rust 手机伴侣的真实控制界面。所有状态均在当前页面内存模拟，绝不访问你的本机或发起任何网络请求。",
     "demoTag": "演示",
     "simLabel": "网关 · 局域网（模拟）",
     "simRoute": "最近使用的上游",
@@ -702,7 +702,7 @@ const onboardingStrings = {
     "troubleCertBody": "手機必須信任簽發該憑證的 CA，且憑證 SAN 須包含電腦的私有 IPv4 位址（RFC 1918）。確認同區網後再重試。",
     "troubleControlHead": "目前為唯讀模式，或閘控檔未確認",
     "troubleControlBody": "未同時指定相同 --control-dir 時不會顯示控制鈕。若出現「操作未確認 (503)」，請停止 companion.py，將 kestrel.gate 重設為 active 0 並重啟。",
-    "noPcTitle": "電腦上還沒安裝 Kestrel？",
+    "noPcTitle": "電腦上還沒安裝 Magpie-Rust？",
     "noPcBody": "現在即可在下方安全體驗暫停與恢復，或複製桌面端下載連結傳到 macOS、Windows 或 Linux 電腦。",
     "tryDemoCta": "體驗暫停與恢復演示",
     "copyReleaseLink": "複製電腦端下載連結",
@@ -712,7 +712,7 @@ const onboardingStrings = {
     "androidTestNote": "本機離線固定金鑰簽署 APK（非商店上架版本）。側載前請核對 .sha256 與固定憑證指紋，或直接使用區網 PWA。",
     "androidTestLink": "下載 Android APK ↗",
     "desktopStartTitle": "依系統下載安裝，並確認閘道正在執行",
-    "desktopStartSub": "選擇對應系統的 Kestrel Desktop v0.6.0 安裝檔或 CLI，在連接用戶端前先於本機確認。",
+    "desktopStartSub": "選擇對應系統的 Magpie-Rust Desktop v0.6.0 安裝檔或 CLI，在連接用戶端前先於本機確認。",
     "osDownloadMac": "下載 macOS arm64 安裝檔 (.dmg)",
     "osDownloadWin": "下載 Windows x64 安裝檔 (.msi)",
     "osDownloadLinux": "下載 Linux x64 安裝檔 (.AppImage)",
@@ -721,14 +721,14 @@ const onboardingStrings = {
     "osMetaLinux": "v0.6.0 未簽署 AppImage（Releases 另含 .deb 與 CLI .tar.gz）· 請核對 SHA256SUMS.txt。",
     "osDetected": "已符合目前系統",
     "verifyStep1Title": "桌面視窗與系統匣",
-    "verifyStep1Body": "開啟 Kestrel Desktop 後，確認頂部顯示 Running on 127.0.0.1:8787。關閉視窗後系統匣選單仍會維持執行。",
+    "verifyStep1Body": "開啟 Magpie-Rust Desktop 後，確認頂部顯示 Running on 127.0.0.1:8787。關閉視窗後系統匣選單仍會維持執行。",
     "verifyStep2Title": "檢查 /healthz",
     "verifyStep2Body": "執行 curl http://127.0.0.1:8787/healthz，回傳 200 ok 表示本機閘道正在監聽（不會連線到上游）。",
     "verifyStep3Title": "執行 kestrel doctor",
     "verifyStep3Body": "一次確認連接埠、TCP 延遲與 Claude Code、Codex 或 OpenCode 的連線設定。",
     "demoTitle": "以實際介面體驗暫停與恢復",
     "demoBadge": "互動演示 · 純頁面模擬 · 絕不連線本機",
-    "demoLead": "下方呈現 Kestrel 手機端實際控制介面。所有狀態皆在瀏覽器記憶體內模擬，絕不連線你的電腦或發出網路請求。",
+    "demoLead": "下方呈現 Magpie-Rust 手機端實際控制介面。所有狀態皆在瀏覽器記憶體內模擬，絕不連線你的電腦或發出網路請求。",
     "demoTag": "演示",
     "simLabel": "閘道 · 區網（模擬）",
     "simRoute": "最近使用的上游",
@@ -780,7 +780,7 @@ const onboardingStrings = {
     "troubleCertBody": "スマホ側で発行元 CA を信頼し、証明書の SAN に PC のプライベート IPv4（RFC 1918）が含まれているか確認してください。",
     "troubleControlHead": "読み取り専用、またはゲートファイル異常",
     "troubleControlBody": "同じ --control-dir を指定しない限り操作ボタンは出ません。503 未確認が出る場合は companion.py を止め、kestrel.gate を active 0 に戻して再起動します。",
-    "noPcTitle": "まだ PC に Kestrel がありませんか？",
+    "noPcTitle": "まだ PC に Magpie-Rust がありませんか？",
     "noPcBody": "下の安全なデモで一時停止と再開をすぐ試すか、macOS / Windows / Linux 用のダウンロードリンクをコピーできます。",
     "tryDemoCta": "一時停止・再開デモを試す",
     "copyReleaseLink": "PC 向けリンクをコピー",
@@ -790,7 +790,7 @@ const onboardingStrings = {
     "androidTestNote": "ローカル固定鍵で署名された正式 APK です（ストア配信ではありません）。導入前に .sha256 と固定証明書指紋を確認するか、LAN PWA をご利用ください。",
     "androidTestLink": "Android APK をダウンロード ↗",
     "desktopStartTitle": "お使いの OS 向けに入手し、稼働を確認",
-    "desktopStartSub": "OS を選んで Kestrel Desktop v0.6.0 または CLI を導入し、クライアント接続前にローカル稼働を確認します。",
+    "desktopStartSub": "OS を選んで Magpie-Rust Desktop v0.6.0 または CLI を導入し、クライアント接続前にローカル稼働を確認します。",
     "osDownloadMac": "macOS arm64 版をダウンロード (.dmg)",
     "osDownloadWin": "Windows x64 版をダウンロード (.msi)",
     "osDownloadLinux": "Linux x64 版をダウンロード (.AppImage)",
@@ -868,7 +868,7 @@ const onboardingStrings = {
     "androidTestNote": "로컬 고정 키로 서명된 정식 APK입니다(스토어 배포 아님). 설치 전 .sha256과 고정 인증서 지문을 확인하거나 LAN PWA를 사용하세요.",
     "androidTestLink": "Android APK 다운로드 ↗",
     "desktopStartTitle": "운영체제에 맞게 설치하고 실행 상태를 확인하세요",
-    "desktopStartSub": "OS를 선택해 Kestrel Desktop v0.6.0 또는 CLI를 설치한 뒤, 클라이언트 연결 전에 로컬 동작을 확인합니다.",
+    "desktopStartSub": "OS를 선택해 Magpie-Rust Desktop v0.6.0 또는 CLI를 설치한 뒤, 클라이언트 연결 전에 로컬 동작을 확인합니다.",
     "osDownloadMac": "macOS arm64 다운로드 (.dmg)",
     "osDownloadWin": "Windows x64 다운로드 (.msi)",
     "osDownloadLinux": "Linux x64 다운로드 (.AppImage)",
@@ -884,7 +884,7 @@ const onboardingStrings = {
     "verifyStep3Body": "포트 연결, TCP 지연 시간 및 Claude Code, Codex, OpenCode 연결 설정을 한 번에 점검합니다.",
     "demoTitle": "실제 화면으로 일시 중지와 재개 보기",
     "demoBadge": "대화형 데모 · 페이지 내 시뮬레이션 · 로컬 연결 없음",
-    "demoLead": "실제 Kestrel 모바일 제어 UI에서 일시 중지와 재개 결과를 확인해 보세요. 모든 상태는 페이지 내부 시뮬레이션이며 방문자 PC에 절대 연결하지 않습니다.",
+    "demoLead": "실제 Magpie-Rust 모바일 제어 UI에서 일시 중지와 재개 결과를 확인해 보세요. 모든 상태는 페이지 내부 시뮬레이션이며 방문자 PC에 절대 연결하지 않습니다.",
     "demoTag": "데모",
     "simLabel": "게이트웨이 · LAN (시뮬레이션)",
     "simRoute": "최근 업스트림",
@@ -936,7 +936,7 @@ const onboardingStrings = {
     "troubleCertBody": "El teléfono debe confiar en la CA emisora y el SAN debe incluir la IPv4 privada (RFC 1918). Comprueba que estás en la misma LAN y reintenta.",
     "troubleControlHead": "Modo solo lectura o archivo de control sin confirmar",
     "troubleControlBody": "Los botones se ocultan salvo que ambos procesos compartan --control-dir. Ante 503 sin confirmar, detén companion.py, restablece kestrel.gate a \"active 0\" y reinicia.",
-    "noPcTitle": "¿Aún no tienes Kestrel en un ordenador?",
+    "noPcTitle": "¿Aún no tienes Magpie-Rust en un ordenador?",
     "noPcBody": "Prueba ahora la demo segura de Pausa y Reanudación abajo, o copia el enlace de descarga para abrirlo en macOS, Windows o Linux.",
     "tryDemoCta": "Probar demo de Pausa y Reanudación",
     "copyReleaseLink": "Copiar enlace de escritorio",
@@ -946,7 +946,7 @@ const onboardingStrings = {
     "androidTestNote": "APK firmado offline con clave oficial (no publicado en tienda). Verifica su .sha256 y la huella del certificado antes de instalarlo, o usa la PWA en LAN.",
     "androidTestLink": "Descargar APK Android ↗",
     "desktopStartTitle": "Instala para tu sistema y confirma que funciona",
-    "desktopStartSub": "Elige tu sistema para descargar Kestrel Desktop v0.6.0 o usar la CLI. Comprueba la pasarela en local antes de conectar clientes.",
+    "desktopStartSub": "Elige tu sistema para descargar Magpie-Rust Desktop v0.6.0 o usar la CLI. Comprueba la pasarela en local antes de conectar clientes.",
     "osDownloadMac": "Descargar para macOS arm64 (.dmg)",
     "osDownloadWin": "Descargar para Windows x64 (.msi)",
     "osDownloadLinux": "Descargar para Linux x64 (.AppImage)",
@@ -955,14 +955,14 @@ const onboardingStrings = {
     "osMetaLinux": "AppImage v0.6.0 sin firmar (.deb y CLI .tar.gz en Releases) · Verifica SHA256SUMS.txt.",
     "osDetected": "Recomendado para tu sistema",
     "verifyStep1Title": "Ventana y bandeja",
-    "verifyStep1Body": "Al abrir Kestrel Desktop, comprueba que el indicador superior muestre Running on 127.0.0.1:8787. Cerrar la ventana mantiene activa la bandeja.",
+    "verifyStep1Body": "Al abrir Magpie-Rust Desktop, comprueba que el indicador superior muestre Running on 127.0.0.1:8787. Cerrar la ventana mantiene activa la bandeja.",
     "verifyStep2Title": "Comprueba /healthz",
     "verifyStep2Body": "Ejecuta curl http://127.0.0.1:8787/healthz — 200 ok confirma que la pasarela escucha en local (no contacta al destino).",
     "verifyStep3Title": "Ejecuta kestrel doctor",
     "verifyStep3Body": "Verifica el puerto, la latencia TCP y la configuración de Claude Code, Codex u OpenCode antes de empezar.",
     "demoTitle": "Prueba Pausa y Reanudación en la interfaz real",
     "demoBadge": "DEMO INTERACTIVA · SOLO SIMULACIÓN · SIN CONEXIÓN LOCAL",
-    "demoLead": "Prueba abajo la interfaz real de Kestrel Companion. Todo el estado se simula en esta página: nunca se conecta a tu equipo ni envía solicitudes de red.",
+    "demoLead": "Prueba abajo la interfaz real de Magpie-Rust Companion. Todo el estado se simula en esta página: nunca se conecta a tu equipo ni envía solicitudes de red.",
     "demoTag": "DEMO",
     "simLabel": "PASARELA · LAN (SIMULADO)",
     "simRoute": "Último destino",
@@ -1014,7 +1014,7 @@ const onboardingStrings = {
     "troubleCertBody": "Das Handy muss der ausstellenden CA vertrauen und die private IPv4 (RFC 1918) muss im Zertifikats-SAN stehen. Prüfe das LAN und versuche es erneut.",
     "troubleControlHead": "Schreibschutz aktiv oder Gate-Datei unbestätigt",
     "troubleControlBody": "Steuerbuttons erscheinen nur mit gemeinsamem --control-dir. Bei 503 Unbestätigt stoppe companion.py, setze kestrel.gate auf \"active 0\" und starte neu.",
-    "noPcTitle": "Noch kein Rechner mit Kestrel eingerichtet?",
+    "noPcTitle": "Noch kein Rechner mit Magpie-Rust eingerichtet?",
     "noPcBody": "Teste unten direkt die sichere Pause-&-Fortsetzen-Demo oder kopiere den Desktop-Link für macOS, Windows oder Linux.",
     "tryDemoCta": "Pause-&-Fortsetzen-Demo testen",
     "copyReleaseLink": "Desktop-Link kopieren",
@@ -1024,7 +1024,7 @@ const onboardingStrings = {
     "androidTestNote": "Offline mit dem offiziellen Release-Schlüssel signiertes APK (kein Store-Listing). Prüfe .sha256 und Zertifikats-Fingerabdruck vor der Installation oder nutze die LAN-PWA.",
     "androidTestLink": "Android-APK herunterladen ↗",
     "desktopStartTitle": "Für dein System laden und Betrieb prüfen",
-    "desktopStartSub": "Wähle dein Betriebssystem für Kestrel Desktop v0.6.0 oder die CLI. Prüfe das Gateway lokal, bevor du Clients verbindest.",
+    "desktopStartSub": "Wähle dein Betriebssystem für Magpie-Rust Desktop v0.6.0 oder die CLI. Prüfe das Gateway lokal, bevor du Clients verbindest.",
     "osDownloadMac": "Für macOS arm64 laden (.dmg)",
     "osDownloadWin": "Für Windows x64 laden (.msi)",
     "osDownloadLinux": "Für Linux x64 laden (.AppImage)",
@@ -1040,7 +1040,7 @@ const onboardingStrings = {
     "verifyStep3Body": "Prüft Port, TCP-Latenz und die Anbindung von Claude Code, Codex oder OpenCode vor dem ersten Lauf.",
     "demoTitle": "Pause & Fortsetzen in der echten Oberfläche",
     "demoBadge": "INTERAKTIVE DEMO · NUR SIMULIERT · KEINE LOKALE VERBINDUNG",
-    "demoLead": "Teste unten die echte Companion-Oberfläche von Kestrel. Alle Zustände sind rein im Browser simuliert — keine Verbindung zu deinem Gerät, keine Netzwerkanfragen.",
+    "demoLead": "Teste unten die echte Companion-Oberfläche von Magpie-Rust. Alle Zustände sind rein im Browser simuliert — keine Verbindung zu deinem Gerät, keine Netzwerkanfragen.",
     "demoTag": "DEMO",
     "simLabel": "GATEWAY · LAN (SIMULIERT)",
     "simRoute": "Letztes Ziel",
@@ -1092,7 +1092,7 @@ const onboardingStrings = {
     "troubleCertBody": "Le téléphone doit approuver l’autorité de certification et le SAN doit inclure l’IPv4 privée (RFC 1918). Vérifiez le réseau local puis réessayez.",
     "troubleControlHead": "Mode lecture seule ou fichier de contrôle non confirmé",
     "troubleControlBody": "Les boutons restent masqués sans --control-dir partagé. En cas de 503 non confirmé, arrêtez companion.py, réinitialisez kestrel.gate à \"active 0\" et redémarrez.",
-    "noPcTitle": "Pas encore d’ordinateur avec Kestrel ?",
+    "noPcTitle": "Pas encore d’ordinateur avec Magpie-Rust ?",
     "noPcBody": "Essayez dès maintenant la démo sécurisée Pause et Reprise ci-dessous, ou copiez le lien de téléchargement pour macOS, Windows ou Linux.",
     "tryDemoCta": "Essayer la démo Pause & Reprise",
     "copyReleaseLink": "Copier le lien ordinateur",
@@ -1102,7 +1102,7 @@ const onboardingStrings = {
     "androidTestNote": "APK signé hors ligne avec la clé officielle (hors boutique). Vérifiez son .sha256 et l’empreinte du certificat avant installation, ou utilisez la PWA LAN.",
     "androidTestLink": "Télécharger l’APK Android ↗",
     "desktopStartTitle": "Installez pour votre système puis vérifiez l’exécution",
-    "desktopStartSub": "Choisissez votre système pour télécharger Kestrel Desktop v0.6.0 ou la CLI. Vérifiez la passerelle en local avant de connecter vos clients.",
+    "desktopStartSub": "Choisissez votre système pour télécharger Magpie-Rust Desktop v0.6.0 ou la CLI. Vérifiez la passerelle en local avant de connecter vos clients.",
     "osDownloadMac": "Télécharger pour macOS arm64 (.dmg)",
     "osDownloadWin": "Télécharger pour Windows x64 (.msi)",
     "osDownloadLinux": "Télécharger pour Linux x64 (.AppImage)",
@@ -1118,7 +1118,7 @@ const onboardingStrings = {
     "verifyStep3Body": "Contrôle le port, la latence TCP et le câblage de Claude Code, Codex ou OpenCode avant vos tâches.",
     "demoTitle": "Tester Pause & Reprise sur l’interface réelle",
     "demoBadge": "DÉMO INTERACTIVE · SIMULATION LOCALE · AUCUNE CONNEXION",
-    "demoLead": "Essayez ci-dessous la véritable interface Kestrel Companion. Tout l’état est simulé dans cette page : aucune connexion à votre ordinateur ni requête réseau.",
+    "demoLead": "Essayez ci-dessous la véritable interface Magpie-Rust Companion. Tout l’état est simulé dans cette page : aucune connexion à votre ordinateur ni requête réseau.",
     "demoTag": "DÉMO",
     "simLabel": "PASSERELLE · LAN (SIMULÉ)",
     "simRoute": "Dernier serveur cible",
@@ -1156,11 +1156,11 @@ const showcaseStrings = {
     "pillFailover": "Safe idempotent 503 failover",
     "pillWiring": "1-click reversible wiring (.kestrel.bak)",
     "pillControl": "Desktop tray + phone remote pause",
-    "compareTitle": "How Kestrel compares",
+    "compareTitle": "How Magpie-Rust compares",
     "cmpDim": "Capability",
     "cmpManual": "Manual 3-client configs",
     "cmpHeavy": "Heavy proxy / Magpie",
-    "cmpKestrel": "Kestrel (local Rust gateway)",
+    "cmpKestrel": "Magpie-Rust (local Rust gateway)",
     "cmpRow1Dim": "Footprint & binary",
     "cmpRow1Manual": "None (3 separate config files)",
     "cmpRow1Heavy": "Full-featured proxy stack (catalog, plugins / MCP Hub)",
@@ -1188,7 +1188,7 @@ const showcaseStrings = {
     "bridgeTitle": "OpenAI ↔ Anthropic & safe 503 failover",
     "bridgeDesc": "Same-protocol routes pass through unchanged. Explicit /bridge/v1/* routes translate Messages ↔ Chat and stateless Responses → Messages with credential isolation and idempotency-gated 503 failover.",
     "cliKeyOnly": "unset (CLI/env only)",
-    "archGateway": "Kestrel (127.0.0.1:8787 · Budgets + Anti-loop + OpenAI ↔ Anthropic)",
+    "archGateway": "Magpie-Rust (127.0.0.1:8787 · Budgets + Anti-loop + OpenAI ↔ Anthropic)",
     "archUpstream": "Primary / Backup Upstream APIs",
     "archControl": "Desktop Tray / Android Companion (LAN HTTPS)",
     "archGate": "Pause / Resume Gate (kestrel.gate · HTTP 503)"
@@ -1204,7 +1204,7 @@ const showcaseStrings = {
     "cmpDim": "对比维度",
     "cmpManual": "手动分别改三套客户端配置",
     "cmpHeavy": "重型代理 / Magpie",
-    "cmpKestrel": "Kestrel（本地 Rust 网关）",
+    "cmpKestrel": "Magpie-Rust（本地 Rust 网关）",
     "cmpRow1Dim": "体积与单二进制",
     "cmpRow1Manual": "无额外程序（散落 3 份配置）",
     "cmpRow1Heavy": "多功能代理栈（模型目录、插件 / MCP Hub 等）",
@@ -1232,7 +1232,7 @@ const showcaseStrings = {
     "bridgeTitle": "OpenAI ↔ Anthropic 双向转换与 503 安全切换",
     "bridgeDesc": "同协议路径原样透传；显式 /bridge/v1/* 支持 Messages ↔ Chat 及无状态 Responses → Messages，严格隔离厂商密钥，并支持幂等门控的 503 自动切换。",
     "cliKeyOnly": "未设置（仅限 CLI/环境变量）",
-    "archGateway": "Kestrel 本地网关（127.0.0.1:8787 · 预算限流 + 重复拦截 + 双向协议转换）",
+    "archGateway": "Magpie-Rust 本地网关（127.0.0.1:8787 · 预算限流 + 重复拦截 + 双向协议转换）",
     "archUpstream": "主 / 备上游 API",
     "archControl": "桌面托盘 / Android 手机（局域网 HTTPS）",
     "archGate": "暂停 / 恢复门控（kestrel.gate · HTTP 503）"
@@ -1248,7 +1248,7 @@ const showcaseStrings = {
     "cmpDim": "對比維度",
     "cmpManual": "手動分別改三套用戶端設定",
     "cmpHeavy": "重型代理 / Magpie",
-    "cmpKestrel": "Kestrel（本機 Rust 閘道）",
+    "cmpKestrel": "Magpie-Rust（本機 Rust 閘道）",
     "cmpRow1Dim": "體積與單一執行檔",
     "cmpRow1Manual": "無額外程式（散落 3 份設定）",
     "cmpRow1Heavy": "多功能代理堆疊（模型目錄、外掛 / MCP Hub 等）",
@@ -1276,7 +1276,7 @@ const showcaseStrings = {
     "bridgeTitle": "OpenAI ↔ Anthropic 雙向轉換與 503 安全切換",
     "bridgeDesc": "同協定路徑原樣透傳；明確 /bridge/v1/* 支援 Messages ↔ Chat 與無狀態 Responses → Messages，嚴格隔離廠商金鑰，並支援冪等閘控的 503 切換。",
     "cliKeyOnly": "未設定（僅限 CLI/環境變數）",
-    "archGateway": "Kestrel 本機閘道（127.0.0.1:8787 · 預算限流 + 重複攔截 + 雙向協定轉換）",
+    "archGateway": "Magpie-Rust 本機閘道（127.0.0.1:8787 · 預算限流 + 重複攔截 + 雙向協定轉換）",
     "archUpstream": "主 / 備上游 API",
     "archControl": "桌面系統匣 / Android 手機（區網 HTTPS）",
     "archGate": "暫停 / 恢復閘控（kestrel.gate · HTTP 503）"
@@ -1292,7 +1292,7 @@ const showcaseStrings = {
     "cmpDim": "比較項目",
     "cmpManual": "3 クライアント設定を手動編集",
     "cmpHeavy": "重量級プロキシ / Magpie",
-    "cmpKestrel": "Kestrel（ローカル Rust ゲートウェイ）",
+    "cmpKestrel": "Magpie-Rust（ローカル Rust ゲートウェイ）",
     "cmpRow1Dim": "サイズ・単一バイナリ",
     "cmpRow1Manual": "なし（設定ファイル 3 箇所が分散）",
     "cmpRow1Heavy": "多機能プロキシ基盤（カタログ・プラグイン / MCP Hub）",
@@ -1320,7 +1320,7 @@ const showcaseStrings = {
     "bridgeTitle": "OpenAI ↔ Anthropic 変換＆安全な 503 切替",
     "bridgeDesc": "同一プロトコル経路は透過転送。明示的な /bridge/v1/* で Messages ↔ Chat とステートレス Responses → Messages をキー分離・冪等 503 切替付きで提供します。",
     "cliKeyOnly": "未設定（CLI／環境変数のみ）",
-    "archGateway": "Kestrel ローカルゲートウェイ（127.0.0.1:8787 · 上限＋重複遮断＋双方向変換）",
+    "archGateway": "Magpie-Rust ローカルゲートウェイ（127.0.0.1:8787 · 上限＋重複遮断＋双方向変換）",
     "archUpstream": "主 / バックアップ上流 API",
     "archControl": "デスクトップトレイ / Android 伴侶（LAN HTTPS）",
     "archGate": "一時停止 / 再開ゲート（kestrel.gate · HTTP 503）"
@@ -1336,7 +1336,7 @@ const showcaseStrings = {
     "cmpDim": "비교 항목",
     "cmpManual": "3개 클라이언트 설정 수동 편집",
     "cmpHeavy": "무거운 프록시 / Magpie",
-    "cmpKestrel": "Kestrel (로컬 Rust 게이트웨이)",
+    "cmpKestrel": "Magpie-Rust (로컬 Rust 게이트웨이)",
     "cmpRow1Dim": "크기 및 단일 바이너리",
     "cmpRow1Manual": "없음 (설정 파일 3곳 분산)",
     "cmpRow1Heavy": "다기능 프록시 스택 (카탈로그, 플러그인 / MCP Hub)",
@@ -1364,7 +1364,7 @@ const showcaseStrings = {
     "bridgeTitle": "OpenAI ↔ Anthropic 변환 및 안전한 503 전환",
     "bridgeDesc": "동일 프로토콜은 원본 통과. 명시적 /bridge/v1/* 경로가 키 격리 및 멱등성 기반 503 장애 조치와 함께 Messages ↔ Chat 및 무상태 Responses → Messages를 변환합니다.",
     "cliKeyOnly": "미설정 (CLI/환경 변수 전용)",
-    "archGateway": "Kestrel 로컬 게이트웨이 (127.0.0.1:8787 · 예산 + 중복 차단 + 양방향 변환)",
+    "archGateway": "Magpie-Rust 로컬 게이트웨이 (127.0.0.1:8787 · 예산 + 중복 차단 + 양방향 변환)",
     "archUpstream": "주 / 백업 업스트림 API",
     "archControl": "데스크톱 트레이 / Android 컴패니언 (LAN HTTPS)",
     "archGate": "일시정지 / 재개 게이트 (kestrel.gate · HTTP 503)"
@@ -1380,7 +1380,7 @@ const showcaseStrings = {
     "cmpDim": "Capacidad",
     "cmpManual": "Editar 3 configs a mano",
     "cmpHeavy": "Proxy pesado / Magpie",
-    "cmpKestrel": "Kestrel (pasarela local Rust)",
+    "cmpKestrel": "Magpie-Rust (pasarela local Rust)",
     "cmpRow1Dim": "Tamaño y binario único",
     "cmpRow1Manual": "Ninguno (3 archivos separados)",
     "cmpRow1Heavy": "Pila proxy completa (catálogo, plugins / MCP Hub)",
@@ -1408,7 +1408,7 @@ const showcaseStrings = {
     "bridgeTitle": "Puentes OpenAI ↔ Anthropic y conmutación 503 segura",
     "bridgeDesc": "Las rutas del mismo protocolo pasan intactas. /bridge/v1/* traduce Messages ↔ Chat y Responses sin estado → Messages con claves aisladas y conmutación 503 condicionada por idempotencia.",
     "cliKeyOnly": "sin definir (solo CLI/entorno)",
-    "archGateway": "Kestrel (127.0.0.1:8787 · Presupuestos + Anti-bucles + OpenAI ↔ Anthropic)",
+    "archGateway": "Magpie-Rust (127.0.0.1:8787 · Presupuestos + Anti-bucles + OpenAI ↔ Anthropic)",
     "archUpstream": "APIs principal y de respaldo",
     "archControl": "Bandeja de escritorio / Android Companion (HTTPS LAN)",
     "archGate": "Compuerta Pausa / Reanudar (kestrel.gate · HTTP 503)"
@@ -1424,7 +1424,7 @@ const showcaseStrings = {
     "cmpDim": "Kriterium",
     "cmpManual": "3 Client-Konfigs manuell",
     "cmpHeavy": "Schwerer Proxy / Magpie",
-    "cmpKestrel": "Kestrel (lokales Rust-Gateway)",
+    "cmpKestrel": "Magpie-Rust (lokales Rust-Gateway)",
     "cmpRow1Dim": "Größe & Einzelbinary",
     "cmpRow1Manual": "Keine (3 getrennte Konfigdateien)",
     "cmpRow1Heavy": "Umfangreicher Proxy-Stack (Katalog, Plugins / MCP Hub)",
@@ -1452,7 +1452,7 @@ const showcaseStrings = {
     "bridgeTitle": "OpenAI ↔ Anthropic & sicheres 503-Failover",
     "bridgeDesc": "Gleichprotokoll-Pfade laufen unverändert durch. Explizite /bridge/v1/*-Routen übersetzen Messages ↔ Chat und zustandsloses Responses → Messages mit Schlüsselisolierung und idempotentem 503-Failover.",
     "cliKeyOnly": "nicht gesetzt (nur CLI/Umgebung)",
-    "archGateway": "Kestrel (127.0.0.1:8787 · Budgets + Schleifenschutz + OpenAI ↔ Anthropic)",
+    "archGateway": "Magpie-Rust (127.0.0.1:8787 · Budgets + Schleifenschutz + OpenAI ↔ Anthropic)",
     "archUpstream": "Primäre / Backup-Upstream-APIs",
     "archControl": "Desktop-Tray / Android Companion (LAN-HTTPS)",
     "archGate": "Pause- / Fortsetzen-Gate (kestrel.gate · HTTP 503)"
@@ -1468,7 +1468,7 @@ const showcaseStrings = {
     "cmpDim": "Critère",
     "cmpManual": "Éditer 3 configs à la main",
     "cmpHeavy": "Proxy lourd / Magpie",
-    "cmpKestrel": "Kestrel (passerelle locale Rust)",
+    "cmpKestrel": "Magpie-Rust (passerelle locale Rust)",
     "cmpRow1Dim": "Empreinte & binaire unique",
     "cmpRow1Manual": "Aucune (3 fichiers de config séparés)",
     "cmpRow1Heavy": "Pile proxy complète (catalogue, extensions / MCP Hub)",
@@ -1496,7 +1496,7 @@ const showcaseStrings = {
     "bridgeTitle": "OpenAI ↔ Anthropic & bascule 503 sûre",
     "bridgeDesc": "Les routes de même protocole passent intactes. /bridge/v1/* traduit Messages ↔ Chat et Responses sans état → Messages avec isolation des clés et bascule 503 idempotente.",
     "cliKeyOnly": "non défini (CLI/env uniquement)",
-    "archGateway": "Kestrel (127.0.0.1:8787 · Quotas + Anti-boucles + OpenAI ↔ Anthropic)",
+    "archGateway": "Magpie-Rust (127.0.0.1:8787 · Quotas + Anti-boucles + OpenAI ↔ Anthropic)",
     "archUpstream": "APIs cible principale et de secours",
     "archControl": "Zone de notification / Android Companion (HTTPS LAN)",
     "archGate": "Porte Pause / Reprendre (kestrel.gate · HTTP 503)"
@@ -1510,24 +1510,293 @@ for (const [lang, extra] of Object.entries(showcaseStrings)) {
   if (translations[lang]) Object.assign(translations[lang], extra);
 }
 
-const RELEASE_TAG_URL = "https://github.com/wnzai/kestrel/releases/tag/v0.6.0";
+const heroStrings = {
+  "en": {
+    "cBreaker": "PHONE BREAKER", "cBreakerHint": "Press it. New requests get HTTP 503 locally; in-flight turns finish.",
+    "headline": "Stop letting a looping Claude Code, Codex or OpenCode session drain your API bill. Magpie, stripped to the bone and forged in pure Rust: local blocking in microseconds, OpenAI ↔ Anthropic bridging both ways, one command to wire and restore, and a phone button that kills it on the spot.",
+    "copyInstall": "Copy", "copied": "Copied", "copyPrompt": "Copy prompt",
+    "chip": "Bidirectional OpenAI ↔ Anthropic bridges are here",
+    "navWhy": "Why", "navDownload": "Download", "tryConsole": "Try the live console",
+    "consoleTitle": "The whole gateway, in one console",
+    "consoleLead": "Wire a client, flip the protocol bridge, burn a task budget, trigger a loop or hit the phone breaker. Everything runs inside this page and never touches your computer.",
+    "cClients": "ONE-CLICK WIRING", "cBak": "Each connect writes a .kestrel.bak backup. Disconnect restores the original bytes.",
+    "cBridge": "PROTOCOL BRIDGE", "cPass": "Pass-through", "cBudget": "TASK BUDGET · refactor-42",
+    "cSend": "Send request", "cLoop": "Simulate loop ×4", "cPause": "Phone breaker: pause", "cResume": "Resume", "cReset": "Reset",
+    "cRunning": "● Running", "cPaused": "❚❚ Paused",
+    "cLogOk": "forwarded to upstream", "cLogBridged": "bridged {from} → {to}", "cLogBudget": "task_requests_exceeded · blocked locally",
+    "cLogDup": "duplicate_request · loop blocked locally", "cLogPaused": "paused · blocked locally, upstream not called",
+    "cLogPauseOn": "phone breaker engaged · in-flight turns finish", "cLogResume": "resumed · forwarding again",
+    "cLogWire": "{client} connected · .kestrel.bak written", "cLogUnwire": "{client} disconnected · original bytes restored",
+    "cLogNoClient": "no client connected · turn one on first", "cLogReset": "simulation reset",
+    "whyTitle": "Why developers switch",
+    "col1Tag": "THE PROBLEM", "col1Title": "Direct calls and heavy proxies",
+    "col1a": "A looping agent bills you until someone notices", "col1b": "Each client is locked to its native API",
+    "col1c": "Proxy stacks bring catalogs, plugins and services to run", "col1d": "Hand-edited client configs are easy to lose",
+    "col2Tag": "ONE-CLICK GUARD", "col2Title": "Guardrails and two-way bridges",
+    "col2a": "Per-task request and byte budgets (HTTP 400 names the flag to change)", "col2b": "Duplicate-window loop blocking before the upstream sees it",
+    "col2c": "OpenAI ↔ Anthropic bridges, fail-closed, isolated keys", "col2d": "Tray and phone breaker pause new requests with HTTP 503",
+    "col3Tag": "PURE RUST", "col3Title": "One binary, nothing lost",
+    "col3a": "3.90 MiB binary, 3.8 MiB idle RAM, +61 µs JSON p50", "col3b": "Forwards upstream model IDs unchanged, no catalog drift",
+    "col3c": "connect / disconnect with .kestrel.bak byte-exact restore", "col3d": "No telemetry. Runs on 127.0.0.1.",
+    "dlTitle": "Download for every platform", "dlAndroid": "Phone breaker · signed .apk",
+    "agentTitle": "Let your agent install it", "agentLead": "Paste this sentence into Claude Code, Codex or OpenCode.",
+    "agentPrompt": "Install Magpie-Rust from github.com/wnzai/magpie-rust, verify the release checksum, ask me for my upstream and client, run kestrel init and kestrel up, connect the closed client, then check /healthz and kestrel doctor without making a paid request.",
+    "startTitle": "Get running in a minute"
+  },
+  "zh-CN": {
+    "cBreaker": "手机熔断", "cBreakerHint": "按下去。新请求在本地直接返回 HTTP 503，进行中的轮次照常完成。",
+    "headline": "别再让失控的 Claude Code / Codex / OpenCode 死循环烧干你的 API 账单。我们把 Magpie 砍掉全部冗余，用纯 Rust 锻造成一把单二进制瑞士军刀：微秒级本地拦截、OpenAI ↔ Anthropic 双向无感桥接、一条命令无损接线与还原，手机一按当场熔断。",
+    "copyInstall": "复制", "copied": "已复制", "copyPrompt": "复制提示词",
+    "chip": "OpenAI ↔ Anthropic 双向桥接已上线",
+    "navWhy": "优势", "navDownload": "下载", "tryConsole": "试用在线控制台",
+    "consoleTitle": "整个网关，尽在一个控制台",
+    "consoleLead": "接入客户端、切换协议桥接、耗尽任务预算、触发死循环或按下手机熔断。所有操作只在本页模拟，不会连接你的电脑。",
+    "cClients": "一键接线", "cBak": "每次接入都会写入 .kestrel.bak 备份，断开时按原字节还原。",
+    "cBridge": "协议桥接", "cPass": "原样透传", "cBudget": "任务预算 · refactor-42",
+    "cSend": "发送请求", "cLoop": "模拟死循环 ×4", "cPause": "手机熔断：暂停", "cResume": "恢复", "cReset": "重置",
+    "cRunning": "● 运行中", "cPaused": "❚❚ 已暂停",
+    "cLogOk": "已转发到上游", "cLogBridged": "已桥接 {from} → {to}", "cLogBudget": "task_requests_exceeded · 本地拦截",
+    "cLogDup": "duplicate_request · 死循环已在本地拦截", "cLogPaused": "已暂停 · 本地拦截，未调用上游",
+    "cLogPauseOn": "手机熔断已生效 · 进行中的轮次继续完成", "cLogResume": "已恢复 · 重新转发",
+    "cLogWire": "{client} 已接入 · 已写入 .kestrel.bak", "cLogUnwire": "{client} 已断开 · 已按原字节还原",
+    "cLogNoClient": "没有已接入的客户端 · 请先打开一个", "cLogReset": "模拟已重置",
+    "whyTitle": "开发者为什么换用它",
+    "col1Tag": "痛点", "col1Title": "直连上游与重型代理",
+    "col1a": "代理陷入死循环，账单一路上涨直到有人发现", "col1b": "每个客户端都锁死在自己的原生 API",
+    "col1c": "重型代理要维护模型目录、插件和额外服务", "col1d": "手改三份客户端配置，很容易丢设置",
+    "col2Tag": "一键防护", "col2Title": "防护栏与双向桥接",
+    "col2a": "按任务限制请求数与字节数（HTTP 400 直接指出要改的参数）", "col2b": "重复窗口拦截死循环，上游根本收不到",
+    "col2c": "OpenAI ↔ Anthropic 双向桥接，默认拒绝，密钥隔离", "col2d": "托盘和手机熔断以 HTTP 503 暂停新请求",
+    "col3Tag": "纯 Rust", "col3Title": "单二进制，零损失",
+    "col3a": "3.90 MiB 二进制，空闲内存 3.8 MiB，JSON p50 仅 +61 µs", "col3b": "原样转发上游模型 ID，没有目录漂移",
+    "col3c": "connect / disconnect 配合 .kestrel.bak 逐字节还原", "col3d": "零遥测，只监听 127.0.0.1。",
+    "dlTitle": "全平台下载", "dlAndroid": "手机熔断 · 已签名 .apk",
+    "agentTitle": "让 AI Agent 替你安装", "agentLead": "把这句话粘贴给 Claude Code、Codex 或 OpenCode。",
+    "agentPrompt": "从 github.com/wnzai/magpie-rust 安装 Magpie-Rust，校验发布包 checksum，问我上游地址和要接入的客户端，运行 kestrel init 和 kestrel up，接入已关闭的客户端，然后检查 /healthz 和 kestrel doctor，不要发出任何付费请求。",
+    "startTitle": "一分钟跑起来"
+  },
+  "zh-TW": {
+    "cBreaker": "手機熔斷", "cBreakerHint": "按下去。新請求在本機直接回傳 HTTP 503，進行中的回合照常完成。",
+    "headline": "別再讓失控的 Claude Code / Codex / OpenCode 無限迴圈燒光你的 API 帳單。我們把 Magpie 砍掉所有冗餘，用純 Rust 鍛造成一把單一執行檔瑞士刀：微秒級本機攔截、OpenAI ↔ Anthropic 雙向無感橋接、一條指令無損接線與還原，手機一按當場熔斷。",
+    "copyInstall": "複製", "copied": "已複製", "copyPrompt": "複製提示詞",
+    "chip": "OpenAI ↔ Anthropic 雙向橋接已上線",
+    "navWhy": "優勢", "navDownload": "下載", "tryConsole": "試用線上控制台",
+    "consoleTitle": "整個閘道，盡在一個控制台",
+    "consoleLead": "接入用戶端、切換協定橋接、耗盡任務預算、觸發無限迴圈或按下手機熔斷。所有操作只在本頁模擬，不會連到你的電腦。",
+    "cClients": "一鍵接線", "cBak": "每次接入都會寫入 .kestrel.bak 備份，中斷時按原位元組還原。",
+    "cBridge": "協定橋接", "cPass": "原樣轉送", "cBudget": "任務預算 · refactor-42",
+    "cSend": "送出請求", "cLoop": "模擬無限迴圈 ×4", "cPause": "手機熔斷：暫停", "cResume": "恢復", "cReset": "重設",
+    "cRunning": "● 執行中", "cPaused": "❚❚ 已暫停",
+    "cLogOk": "已轉送到上游", "cLogBridged": "已橋接 {from} → {to}", "cLogBudget": "task_requests_exceeded · 本機攔截",
+    "cLogDup": "duplicate_request · 迴圈已在本機攔截", "cLogPaused": "已暫停 · 本機攔截，未呼叫上游",
+    "cLogPauseOn": "手機熔斷已生效 · 進行中的回合繼續完成", "cLogResume": "已恢復 · 重新轉送",
+    "cLogWire": "{client} 已接入 · 已寫入 .kestrel.bak", "cLogUnwire": "{client} 已中斷 · 已按原位元組還原",
+    "cLogNoClient": "沒有已接入的用戶端 · 請先開啟一個", "cLogReset": "模擬已重設",
+    "whyTitle": "開發者為什麼換用它",
+    "col1Tag": "痛點", "col1Title": "直連上游與重型代理",
+    "col1a": "代理陷入迴圈，帳單一路上漲直到有人發現", "col1b": "每個用戶端都鎖死在自己的原生 API",
+    "col1c": "重型代理要維護模型目錄、外掛與額外服務", "col1d": "手改三份用戶端設定，很容易遺失",
+    "col2Tag": "一鍵防護", "col2Title": "防護欄與雙向橋接",
+    "col2a": "依任務限制請求數與位元組（HTTP 400 直接指出要改的參數）", "col2b": "重複時間窗攔截迴圈，上游完全收不到",
+    "col2c": "OpenAI ↔ Anthropic 雙向橋接，預設拒絕，金鑰隔離", "col2d": "系統匣和手機熔斷以 HTTP 503 暫停新請求",
+    "col3Tag": "純 Rust", "col3Title": "單一執行檔，零損失",
+    "col3a": "3.90 MiB 執行檔，閒置記憶體 3.8 MiB，JSON p50 僅 +61 µs", "col3b": "原樣轉送上游模型 ID，沒有目錄漂移",
+    "col3c": "connect / disconnect 搭配 .kestrel.bak 逐位元組還原", "col3d": "零遙測，只監聽 127.0.0.1。",
+    "dlTitle": "全平台下載", "dlAndroid": "手機熔斷 · 已簽署 .apk",
+    "agentTitle": "讓 AI Agent 替你安裝", "agentLead": "把這句話貼給 Claude Code、Codex 或 OpenCode。",
+    "agentPrompt": "從 github.com/wnzai/magpie-rust 安裝 Magpie-Rust，驗證發行檔 checksum，問我上游位址和要接入的用戶端，執行 kestrel init 與 kestrel up，接入已關閉的用戶端，再檢查 /healthz 與 kestrel doctor，不要發出任何付費請求。",
+    "startTitle": "一分鐘跑起來"
+  },
+  "ja": {
+    "cBreaker": "スマホ遮断", "cBreakerHint": "押してみてください。新しいリクエストはローカルで HTTP 503、処理中のターンは完了します。",
+    "headline": "暴走した Claude Code / Codex / OpenCode のループに API 請求を焼き尽くさせるのは終わりです。Magpie から無駄を削ぎ落とし、純 Rust のシングルバイナリに鍛え直しました。マイクロ秒のローカル遮断、OpenAI ↔ Anthropic の双方向ブリッジ、コマンド一発の接続と完全復元、そしてスマホのボタンひとつで即遮断。",
+    "copyInstall": "コピー", "copied": "コピー済み", "copyPrompt": "プロンプトをコピー",
+    "chip": "OpenAI ↔ Anthropic 双方向ブリッジに対応",
+    "navWhy": "特長", "navDownload": "ダウンロード", "tryConsole": "ライブコンソールを試す",
+    "consoleTitle": "ゲートウェイのすべてを、ひとつのコンソールで",
+    "consoleLead": "クライアントの接続、プロトコル変換の切替、タスク上限の消費、ループの発生、スマホからの遮断を試せます。すべてこのページ内のシミュレーションで、あなたの PC には接続しません。",
+    "cClients": "ワンクリック接続", "cBak": "接続のたびに .kestrel.bak を作成し、解除すると元のバイト列に戻します。",
+    "cBridge": "プロトコル変換", "cPass": "そのまま転送", "cBudget": "タスク上限 · refactor-42",
+    "cSend": "リクエスト送信", "cLoop": "ループを再現 ×4", "cPause": "スマホで遮断", "cResume": "再開", "cReset": "リセット",
+    "cRunning": "● 稼働中", "cPaused": "❚❚ 一時停止",
+    "cLogOk": "上流へ転送", "cLogBridged": "{from} → {to} に変換", "cLogBudget": "task_requests_exceeded · ローカルで拒否",
+    "cLogDup": "duplicate_request · ループをローカルで遮断", "cLogPaused": "一時停止中 · ローカルで拒否、上流は呼びません",
+    "cLogPauseOn": "スマホ遮断が有効 · 処理中のターンは完了まで継続", "cLogResume": "再開 · 転送を再開",
+    "cLogWire": "{client} を接続 · .kestrel.bak を作成", "cLogUnwire": "{client} を解除 · 元のバイト列に復元",
+    "cLogNoClient": "接続中のクライアントがありません · 先にオンにしてください", "cLogReset": "シミュレーションをリセット",
+    "whyTitle": "開発者が乗り換える理由",
+    "col1Tag": "課題", "col1Title": "直接接続と重いプロキシ",
+    "col1a": "ループしたエージェントが気付くまで課金を続ける", "col1b": "クライアントごとにネイティブ API に縛られる",
+    "col1c": "重いプロキシはカタログ・プラグイン・追加サービスの運用が必要", "col1d": "手作業の設定変更は失われやすい",
+    "col2Tag": "ワンクリック防御", "col2Title": "ガードレールと双方向ブリッジ",
+    "col2a": "タスク別のリクエスト数・バイト上限（HTTP 400 で変更すべきフラグを提示）", "col2b": "重複判定ウィンドウでループを上流に届く前に遮断",
+    "col2c": "OpenAI ↔ Anthropic 双方向変換、フェイルクローズ、キー分離", "col2d": "トレイとスマホから HTTP 503 で新規リクエストを停止",
+    "col3Tag": "ピュア Rust", "col3Title": "シングルバイナリ、失うものなし",
+    "col3a": "3.90 MiB のバイナリ、待機時 RAM 3.8 MiB、JSON p50 +61 µs", "col3b": "上流のモデル ID をそのまま転送、カタログのずれなし",
+    "col3c": "connect / disconnect と .kestrel.bak でバイト単位に復元", "col3d": "テレメトリなし。127.0.0.1 で動作。",
+    "dlTitle": "すべてのプラットフォームに対応", "dlAndroid": "スマホ遮断 · 署名済み .apk",
+    "agentTitle": "エージェントにインストールさせる", "agentLead": "この一文を Claude Code・Codex・OpenCode に貼り付けてください。",
+    "agentPrompt": "github.com/wnzai/magpie-rust から Magpie-Rust をインストールし、リリースのチェックサムを検証して、上流とクライアントを私に確認し、kestrel init と kestrel up を実行、終了済みのクライアントを接続してから、課金リクエストを送らずに /healthz と kestrel doctor を確認してください。",
+    "startTitle": "1 分で動かす"
+  },
+  "ko": {
+    "cBreaker": "휴대폰 차단기", "cBreakerHint": "눌러 보세요. 새 요청은 로컬에서 HTTP 503, 진행 중인 턴은 끝까지 처리됩니다.",
+    "headline": "폭주하는 Claude Code / Codex / OpenCode 루프가 API 요금을 태우게 두지 마세요. Magpie의 군더더기를 전부 덜어내고 순수 Rust 단일 바이너리로 벼려 냈습니다. 마이크로초 단위 로컬 차단, OpenAI ↔ Anthropic 양방향 브리지, 명령 한 줄로 연결과 무손실 복원, 휴대폰 버튼 하나로 즉시 차단.",
+    "copyInstall": "복사", "copied": "복사됨", "copyPrompt": "프롬프트 복사",
+    "chip": "OpenAI ↔ Anthropic 양방향 브리지 지원",
+    "navWhy": "장점", "navDownload": "다운로드", "tryConsole": "라이브 콘솔 체험",
+    "consoleTitle": "게이트웨이의 모든 것을 하나의 콘솔에서",
+    "consoleLead": "클라이언트 연결, 프로토콜 브리지 전환, 작업 예산 소진, 루프 발생, 휴대폰 차단기를 직접 눌러 보세요. 모든 동작은 이 페이지 안에서만 시뮬레이션되며 컴퓨터에 연결하지 않습니다.",
+    "cClients": "원클릭 연결", "cBak": "연결할 때마다 .kestrel.bak 백업을 만들고, 해제하면 원본 바이트로 복원합니다.",
+    "cBridge": "프로토콜 브리지", "cPass": "그대로 전달", "cBudget": "작업 예산 · refactor-42",
+    "cSend": "요청 보내기", "cLoop": "루프 재현 ×4", "cPause": "휴대폰 차단: 일시 중지", "cResume": "재개", "cReset": "초기화",
+    "cRunning": "● 실행 중", "cPaused": "❚❚ 일시 중지",
+    "cLogOk": "업스트림으로 전달", "cLogBridged": "{from} → {to} 변환", "cLogBudget": "task_requests_exceeded · 로컬에서 차단",
+    "cLogDup": "duplicate_request · 루프를 로컬에서 차단", "cLogPaused": "일시 중지 · 로컬에서 차단, 업스트림 호출 없음",
+    "cLogPauseOn": "휴대폰 차단기 작동 · 진행 중인 턴은 끝까지 처리", "cLogResume": "재개 · 다시 전달",
+    "cLogWire": "{client} 연결 · .kestrel.bak 작성", "cLogUnwire": "{client} 해제 · 원본 바이트 복원",
+    "cLogNoClient": "연결된 클라이언트가 없습니다 · 먼저 하나를 켜세요", "cLogReset": "시뮬레이션 초기화",
+    "whyTitle": "개발자들이 갈아타는 이유",
+    "col1Tag": "문제", "col1Title": "직접 호출과 무거운 프록시",
+    "col1a": "루프에 빠진 에이전트가 누군가 알아챌 때까지 과금", "col1b": "클라이언트마다 고유 API에 묶임",
+    "col1c": "무거운 프록시는 카탈로그, 플러그인, 추가 서비스를 운영해야 함", "col1d": "직접 수정한 클라이언트 설정은 잃어버리기 쉬움",
+    "col2Tag": "원클릭 보호", "col2Title": "가드레일과 양방향 브리지",
+    "col2a": "작업별 요청 수·바이트 예산 (HTTP 400이 바꿀 플래그를 알려 줌)", "col2b": "중복 감지 기간으로 업스트림 도달 전에 루프 차단",
+    "col2c": "OpenAI ↔ Anthropic 양방향 브리지, 실패 시 차단, 키 분리", "col2d": "트레이와 휴대폰 차단기로 새 요청을 HTTP 503 일시 중지",
+    "col3Tag": "순수 Rust", "col3Title": "단일 바이너리, 손실 없음",
+    "col3a": "3.90 MiB 바이너리, 유휴 RAM 3.8 MiB, JSON p50 +61 µs", "col3b": "업스트림 모델 ID를 그대로 전달, 카탈로그 불일치 없음",
+    "col3c": "connect / disconnect와 .kestrel.bak 바이트 단위 복원", "col3d": "텔레메트리 없음. 127.0.0.1에서 실행.",
+    "dlTitle": "모든 플랫폼용 다운로드", "dlAndroid": "휴대폰 차단기 · 서명된 .apk",
+    "agentTitle": "에이전트에게 설치 맡기기", "agentLead": "이 문장을 Claude Code, Codex 또는 OpenCode에 붙여 넣으세요.",
+    "agentPrompt": "github.com/wnzai/magpie-rust에서 Magpie-Rust를 설치하고 릴리스 체크섬을 검증한 뒤, 업스트림과 클라이언트를 나에게 물어보고 kestrel init과 kestrel up을 실행해 종료된 클라이언트를 연결한 다음, 유료 요청 없이 /healthz와 kestrel doctor를 확인해 줘.",
+    "startTitle": "1분 만에 시작"
+  },
+  "es": {
+    "cBreaker": "CORTE MÓVIL", "cBreakerHint": "Púlsalo. Las nuevas solicitudes reciben HTTP 503 en local; los turnos en curso terminan.",
+    "headline": "Deja de permitir que un bucle de Claude Code, Codex u OpenCode queme tu factura de API. Tomamos Magpie, le quitamos todo lo sobrante y lo forjamos en Rust puro: bloqueo local en microsegundos, puente OpenAI ↔ Anthropic en ambos sentidos, conexión y restauración con un comando, y un botón en el móvil que lo corta en el acto.",
+    "copyInstall": "Copiar", "copied": "Copiado", "copyPrompt": "Copiar prompt",
+    "chip": "Ya llegan los puentes bidireccionales OpenAI ↔ Anthropic",
+    "navWhy": "Ventajas", "navDownload": "Descargar", "tryConsole": "Probar la consola",
+    "consoleTitle": "Toda la pasarela en una sola consola",
+    "consoleLead": "Conecta un cliente, cambia el puente de protocolo, agota un presupuesto, provoca un bucle o pulsa el corte desde el móvil. Todo ocurre dentro de esta página y nunca toca tu equipo.",
+    "cClients": "CONEXIÓN EN UN CLIC", "cBak": "Cada conexión guarda una copia .kestrel.bak. Al desconectar se restauran los bytes originales.",
+    "cBridge": "PUENTE DE PROTOCOLO", "cPass": "Paso directo", "cBudget": "PRESUPUESTO · refactor-42",
+    "cSend": "Enviar solicitud", "cLoop": "Simular bucle ×4", "cPause": "Corte móvil: pausar", "cResume": "Reanudar", "cReset": "Reiniciar",
+    "cRunning": "● En marcha", "cPaused": "❚❚ En pausa",
+    "cLogOk": "reenviada al upstream", "cLogBridged": "traducida {from} → {to}", "cLogBudget": "task_requests_exceeded · bloqueada en local",
+    "cLogDup": "duplicate_request · bucle bloqueado en local", "cLogPaused": "en pausa · bloqueada en local, sin llamar al upstream",
+    "cLogPauseOn": "corte móvil activado · los turnos en curso terminan", "cLogResume": "reanudado · reenviando de nuevo",
+    "cLogWire": "{client} conectado · .kestrel.bak guardado", "cLogUnwire": "{client} desconectado · bytes originales restaurados",
+    "cLogNoClient": "ningún cliente conectado · activa uno primero", "cLogReset": "simulación reiniciada",
+    "whyTitle": "Por qué se cambian los desarrolladores",
+    "col1Tag": "EL PROBLEMA", "col1Title": "Llamadas directas y proxies pesados",
+    "col1a": "Un agente en bucle factura hasta que alguien lo nota", "col1b": "Cada cliente queda atado a su API nativa",
+    "col1c": "Los proxies pesados traen catálogos, plugins y servicios que mantener", "col1d": "Las configuraciones editadas a mano se pierden con facilidad",
+    "col2Tag": "PROTECCIÓN EN UN CLIC", "col2Title": "Barreras y puentes bidireccionales",
+    "col2a": "Presupuestos de solicitudes y bytes por tarea (HTTP 400 indica la opción a cambiar)", "col2b": "Bloqueo de bucles por ventana de duplicados antes de llegar al upstream",
+    "col2c": "Puentes OpenAI ↔ Anthropic, cierre seguro y claves aisladas", "col2d": "Bandeja y corte móvil pausan nuevas solicitudes con HTTP 503",
+    "col3Tag": "RUST PURO", "col3Title": "Un binario, nada se pierde",
+    "col3a": "Binario de 3.90 MiB, 3.8 MiB de RAM en reposo, JSON p50 +61 µs", "col3b": "Reenvía los ID de modelo sin cambios, sin catálogo desfasado",
+    "col3c": "connect / disconnect con restauración exacta desde .kestrel.bak", "col3d": "Sin telemetría. Funciona en 127.0.0.1.",
+    "dlTitle": "Descarga para cada plataforma", "dlAndroid": "Corte móvil · .apk firmado",
+    "agentTitle": "Deja que tu agente lo instale", "agentLead": "Pega esta frase en Claude Code, Codex u OpenCode.",
+    "agentPrompt": "Instala Magpie-Rust desde github.com/wnzai/magpie-rust, verifica el checksum de la versión, pregúntame mi upstream y mi cliente, ejecuta kestrel init y kestrel up, conecta el cliente cerrado y luego comprueba /healthz y kestrel doctor sin hacer ninguna solicitud de pago.",
+    "startTitle": "En marcha en un minuto"
+  },
+  "de": {
+    "cBreaker": "HANDY-NOT-AUS", "cBreakerHint": "Drück ihn. Neue Anfragen bekommen lokal HTTP 503, laufende Turns laufen zu Ende.",
+    "headline": "Schluss damit, dass eine Claude-Code-, Codex- oder OpenCode-Schleife deine API-Rechnung verbrennt. Magpie, bis aufs Wesentliche entkernt und in reinem Rust geschmiedet: lokale Blockade in Mikrosekunden, OpenAI ↔ Anthropic in beide Richtungen, Anbinden und Zurücksetzen mit einem Befehl und ein Handy-Knopf, der sofort abschaltet.",
+    "copyInstall": "Kopieren", "copied": "Kopiert", "copyPrompt": "Prompt kopieren",
+    "chip": "Bidirektionale OpenAI ↔ Anthropic-Brücken sind da",
+    "navWhy": "Vorteile", "navDownload": "Download", "tryConsole": "Live-Konsole testen",
+    "consoleTitle": "Das ganze Gateway in einer Konsole",
+    "consoleLead": "Client anbinden, Protokollbrücke umschalten, Aufgabenbudget aufbrauchen, Schleife auslösen oder den Not-Aus am Handy drücken. Alles läuft nur auf dieser Seite und berührt deinen Rechner nicht.",
+    "cClients": "ANBINDUNG PER KLICK", "cBak": "Jede Anbindung legt eine .kestrel.bak an. Trennen stellt die Originalbytes wieder her.",
+    "cBridge": "PROTOKOLLBRÜCKE", "cPass": "Durchreichen", "cBudget": "AUFGABENBUDGET · refactor-42",
+    "cSend": "Anfrage senden", "cLoop": "Schleife simulieren ×4", "cPause": "Handy-Not-Aus: pausieren", "cResume": "Fortsetzen", "cReset": "Zurücksetzen",
+    "cRunning": "● Läuft", "cPaused": "❚❚ Pausiert",
+    "cLogOk": "an Upstream weitergeleitet", "cLogBridged": "übersetzt {from} → {to}", "cLogBudget": "task_requests_exceeded · lokal blockiert",
+    "cLogDup": "duplicate_request · Schleife lokal blockiert", "cLogPaused": "pausiert · lokal blockiert, Upstream nicht aufgerufen",
+    "cLogPauseOn": "Handy-Not-Aus aktiv · laufende Turns werden beendet", "cLogResume": "fortgesetzt · leitet wieder weiter",
+    "cLogWire": "{client} angebunden · .kestrel.bak geschrieben", "cLogUnwire": "{client} getrennt · Originalbytes wiederhergestellt",
+    "cLogNoClient": "kein Client angebunden · zuerst einen einschalten", "cLogReset": "Simulation zurückgesetzt",
+    "whyTitle": "Warum Entwickler wechseln",
+    "col1Tag": "DAS PROBLEM", "col1Title": "Direkte Aufrufe und schwere Proxys",
+    "col1a": "Ein Agent in der Schleife kostet Geld, bis es jemand merkt", "col1b": "Jeder Client hängt an seiner nativen API",
+    "col1c": "Schwere Proxys bringen Kataloge, Plugins und Dienste mit", "col1d": "Von Hand geänderte Client-Konfigurationen gehen leicht verloren",
+    "col2Tag": "SCHUTZ PER KLICK", "col2Title": "Leitplanken und Brücken in beide Richtungen",
+    "col2a": "Anfrage- und Byte-Budgets pro Aufgabe (HTTP 400 nennt die zu ändernde Option)", "col2b": "Schleifenschutz per Duplikatfenster, bevor der Upstream etwas sieht",
+    "col2c": "OpenAI ↔ Anthropic-Brücken, sicher geschlossen, getrennte Schlüssel", "col2d": "Tray und Handy-Not-Aus pausieren neue Anfragen mit HTTP 503",
+    "col3Tag": "REINES RUST", "col3Title": "Eine Binärdatei, nichts geht verloren",
+    "col3a": "3.90 MiB Binärdatei, 3.8 MiB RAM im Leerlauf, JSON p50 +61 µs", "col3b": "Reicht Upstream-Modell-IDs unverändert durch, kein Katalogdrift",
+    "col3c": "connect / disconnect mit bytegenauer Wiederherstellung aus .kestrel.bak", "col3d": "Keine Telemetrie. Läuft auf 127.0.0.1.",
+    "dlTitle": "Download für jede Plattform", "dlAndroid": "Handy-Not-Aus · signierte .apk",
+    "agentTitle": "Lass deinen Agenten installieren", "agentLead": "Füge diesen Satz in Claude Code, Codex oder OpenCode ein.",
+    "agentPrompt": "Installiere Magpie-Rust von github.com/wnzai/magpie-rust, prüfe die Release-Prüfsumme, frag mich nach Upstream und Client, führe kestrel init und kestrel up aus, binde den geschlossenen Client an und prüfe dann /healthz und kestrel doctor, ohne eine kostenpflichtige Anfrage zu senden.",
+    "startTitle": "In einer Minute startklar"
+  },
+  "fr": {
+    "cBreaker": "COUPE-CIRCUIT MOBILE", "cBreakerHint": "Appuyez. Les nouvelles requêtes reçoivent HTTP 503 en local ; les tours en cours se terminent.",
+    "headline": "Ne laissez plus une boucle de Claude Code, Codex ou OpenCode brûler votre facture d’API. Magpie, dégraissé jusqu’à l’os et forgé en Rust pur : blocage local en microsecondes, pont OpenAI ↔ Anthropic dans les deux sens, câblage et restauration en une commande, et un bouton sur le téléphone qui coupe tout sur-le-champ.",
+    "copyInstall": "Copier", "copied": "Copié", "copyPrompt": "Copier le prompt",
+    "chip": "Les ponts bidirectionnels OpenAI ↔ Anthropic sont arrivés",
+    "navWhy": "Avantages", "navDownload": "Télécharger", "tryConsole": "Essayer la console",
+    "consoleTitle": "Toute la passerelle dans une seule console",
+    "consoleLead": "Connectez un client, basculez le pont de protocole, épuisez un quota, déclenchez une boucle ou actionnez le coupe-circuit mobile. Tout se passe dans cette page, sans jamais toucher votre ordinateur.",
+    "cClients": "CONNEXION EN UN CLIC", "cBak": "Chaque connexion crée une sauvegarde .kestrel.bak. La déconnexion restaure les octets d’origine.",
+    "cBridge": "PONT DE PROTOCOLE", "cPass": "Transmission directe", "cBudget": "QUOTA DE TÂCHE · refactor-42",
+    "cSend": "Envoyer une requête", "cLoop": "Simuler une boucle ×4", "cPause": "Coupe-circuit : pause", "cResume": "Reprendre", "cReset": "Réinitialiser",
+    "cRunning": "● En marche", "cPaused": "❚❚ En pause",
+    "cLogOk": "transmise à l’upstream", "cLogBridged": "traduite {from} → {to}", "cLogBudget": "task_requests_exceeded · bloquée localement",
+    "cLogDup": "duplicate_request · boucle bloquée localement", "cLogPaused": "en pause · bloquée localement, upstream non appelé",
+    "cLogPauseOn": "coupe-circuit mobile activé · les tours en cours se terminent", "cLogResume": "reprise · transmission rétablie",
+    "cLogWire": "{client} connecté · .kestrel.bak écrit", "cLogUnwire": "{client} déconnecté · octets d’origine restaurés",
+    "cLogNoClient": "aucun client connecté · activez-en un d’abord", "cLogReset": "simulation réinitialisée",
+    "whyTitle": "Pourquoi les développeurs changent",
+    "col1Tag": "LE PROBLÈME", "col1Title": "Appels directs et proxys lourds",
+    "col1a": "Un agent en boucle facture jusqu’à ce que quelqu’un s’en aperçoive", "col1b": "Chaque client reste lié à son API native",
+    "col1c": "Les proxys lourds imposent catalogues, plugins et services à maintenir", "col1d": "Les configurations modifiées à la main se perdent facilement",
+    "col2Tag": "PROTECTION EN UN CLIC", "col2Title": "Garde-fous et ponts bidirectionnels",
+    "col2a": "Quotas de requêtes et d’octets par tâche (HTTP 400 indique l’option à changer)", "col2b": "Blocage des boucles par fenêtre de doublons avant l’upstream",
+    "col2c": "Ponts OpenAI ↔ Anthropic, fermeture sûre, clés isolées", "col2d": "Zone de notification et coupe-circuit mobile suspendent les requêtes en HTTP 503",
+    "col3Tag": "RUST PUR", "col3Title": "Un binaire, rien de perdu",
+    "col3a": "Binaire de 3.90 MiB, 3.8 MiB de RAM au repos, JSON p50 +61 µs", "col3b": "Transmet les ID de modèle tels quels, sans dérive de catalogue",
+    "col3c": "connect / disconnect avec restauration exacte depuis .kestrel.bak", "col3d": "Aucune télémétrie. Fonctionne sur 127.0.0.1.",
+    "dlTitle": "Téléchargement pour chaque plateforme", "dlAndroid": "Coupe-circuit mobile · .apk signé",
+    "agentTitle": "Laissez votre agent l’installer", "agentLead": "Collez cette phrase dans Claude Code, Codex ou OpenCode.",
+    "agentPrompt": "Installe Magpie-Rust depuis github.com/wnzai/magpie-rust, vérifie la somme de contrôle de la version, demande-moi mon upstream et mon client, lance kestrel init et kestrel up, connecte le client fermé puis vérifie /healthz et kestrel doctor sans faire de requête payante.",
+    "startTitle": "Opérationnel en une minute"
+  }
+};
+for (const [lang, extra] of Object.entries(heroStrings)) {
+  if (translations[lang]) Object.assign(translations[lang], extra);
+}
+const RELEASE_TAG_URL = "https://github.com/wnzai/magpie-rust/releases/tag/v0.6.0";
 const OS_ASSETS = {
   mac: {
-    url: "https://github.com/wnzai/kestrel/releases/download/v0.6.0/kestrel-desktop-macos-arm64.dmg",
+    url: "https://github.com/wnzai/magpie-rust/releases/download/v0.6.0/kestrel-desktop-macos-arm64.dmg",
     labelKey: "osDownloadMac",
     metaKey: "osMetaMac"
   },
   win: {
-    url: "https://github.com/wnzai/kestrel/releases/download/v0.6.0/kestrel-desktop-windows-x64.msi",
+    url: "https://github.com/wnzai/magpie-rust/releases/download/v0.6.0/kestrel-desktop-windows-x64.msi",
     labelKey: "osDownloadWin",
     metaKey: "osMetaWin"
   },
   linux: {
-    url: "https://github.com/wnzai/kestrel/releases/download/v0.6.0/kestrel-desktop-linux-x64.AppImage",
+    url: "https://github.com/wnzai/magpie-rust/releases/download/v0.6.0/kestrel-desktop-linux-x64.AppImage",
     labelKey: "osDownloadLinux",
     metaKey: "osMetaLinux"
   }
 };
+
+const CONSOLE_BUDGET = 8;
+const CLIENT_INFO = {
+  claude: { name: "Claude Code", proto: "anthropic", path: "POST /v1/messages" },
+  codex: { name: "OpenAI Codex", proto: "openai", path: "POST /v1/responses" },
+  opencode: { name: "OpenCode", proto: "openai", path: "POST /v1/chat/completions" }
+};
+const consoleState = { clients: { claude: true, codex: true, opencode: false }, bridge: "pass", used: 0, paused: false, next: 0, log: [] };
 
 const picker = document.getElementById("language");
 const url = new URL(location.href);
@@ -1577,20 +1846,20 @@ function setDeviceMode(mode) {
 function renderOsSelection() {
   const strings = translations[currentLang];
   const asset = OS_ASSETS[selectedOs] || OS_ASSETS.mac;
-  const dlBtn = document.getElementById("os-download-btn");
-  const meta = document.getElementById("os-meta-note");
-  const badge = document.getElementById("os-detected-badge");
-  if (dlBtn) {
+  for (const dlBtn of document.querySelectorAll("[data-dl-primary]")) {
     dlBtn.href = asset.url;
     dlBtn.textContent = strings[asset.labelKey];
   }
-  if (meta) meta.textContent = strings[asset.metaKey];
+  for (const meta of document.querySelectorAll("[data-dl-meta]")) meta.textContent = strings[asset.metaKey];
+  const badge = document.getElementById("os-detected-badge");
   if (badge) badge.textContent = strings.osDetected + " · v0.6.0";
   for (const btn of document.querySelectorAll("[data-os]")) {
     btn.setAttribute("aria-pressed", String(btn.dataset.os === selectedOs));
   }
+  for (const card of document.querySelectorAll("[data-dl]")) {
+    card.setAttribute("aria-current", String(card.dataset.dl === selectedOs));
+  }
 }
-
 function renderTrouble() {
   const strings = translations[currentLang];
   const map = {
@@ -1667,7 +1936,7 @@ function displayLanguage(lang) {
   currentLang = lang;
   const strings = translations[lang];
   document.documentElement.lang = picker.value = lang;
-  document.title = "Kestrel v0.6.0 · " + strings.headline;
+  document.title = "Magpie-Rust v0.6.0 · " + strings.headline;
   document.querySelector('meta[name="description"]').content = strings.intro;
   picker.setAttribute("aria-label", strings.language);
   for (const node of document.querySelectorAll("[data-i18n]")) {
@@ -1687,6 +1956,7 @@ function displayLanguage(lang) {
   renderOsSelection();
   renderTrouble();
   renderDemo();
+  renderConsole();
   try { localStorage.setItem(storageKey, lang); } catch { /* Storage may be disabled. */ }
 }
 
@@ -1807,12 +2077,137 @@ document.getElementById("demo-recover")?.addEventListener("click", () => {
 
 const copyButton = document.querySelector("#copy");
 copyButton?.addEventListener("click", async () => {
-  const command = "curl -fsSL https://raw.githubusercontent.com/wnzai/kestrel/v0.6.0/scripts/install.sh | sh -s -- v0.6.0";
+  const command = document.getElementById("install-cmd").textContent;
+  const label = copyButton.querySelector("[data-i18n]");
   try {
     await navigator.clipboard.writeText(command);
-    copyButton.firstChild.textContent = "✓ ";
-    setTimeout(() => { copyButton.firstChild.textContent = "⧉ "; }, 1800);
+    label.textContent = translations[currentLang].copied;
+    setTimeout(() => { label.textContent = translations[currentLang].copyInstall; }, 1800);
   } catch {
     location.hash = "install";
   }
+});
+
+// Gateway console (100% local in-memory simulation; zero network calls)
+function fill(text, vars) {
+  return String(text).replace(/[{](\w+)[}]/g, (_, k) => (vars && k in vars ? vars[k] : ""));
+}
+function consolePush(kind, code, path, key, vars) {
+  consoleState.log.unshift({ kind, code, path, key, vars });
+  consoleState.log.length = Math.min(consoleState.log.length, 7);
+}
+function pulse(blocked) {
+  for (const [id, stop] of [["c-track", false], ["c-track2", blocked]]) {
+    const el = document.getElementById(id);
+    if (!el) continue;
+    el.classList.remove("go", "blocked");
+    void el.offsetWidth;
+    if (stop) { el.style.width = "0"; continue; }
+    el.style.width = "";
+    if (blocked && id === "c-track") el.classList.add("blocked");
+    el.classList.add("go");
+  }
+}
+function activeClients() {
+  return Object.keys(consoleState.clients).filter((id) => consoleState.clients[id]);
+}
+function consoleRequest(repeat) {
+  const ids = activeClients();
+  if (!ids.length) { consolePush("gate", "WIRE", "—", "cLogNoClient"); return renderConsole(); }
+  const id = repeat ? ids[0] : ids[consoleState.next++ % ids.length];
+  const c = CLIENT_INFO[id];
+  if (consoleState.paused) { consolePush("block", "503", c.path, "cLogPaused"); pulse(true); return renderConsole(); }
+  if (repeat) { consolePush("block", "400", c.path, "cLogDup"); pulse(true); return renderConsole(); }
+  if (consoleState.used >= CONSOLE_BUDGET) { consolePush("block", "400", c.path, "cLogBudget"); pulse(true); return renderConsole(); }
+  consoleState.used += 1;
+  const b = consoleState.bridge;
+  if ((b === "o2a" && c.proto === "openai") || (b === "a2o" && c.proto === "anthropic")) {
+    const from = c.proto === "openai" ? "OpenAI" : "Anthropic";
+    const to = c.proto === "openai" ? "Anthropic" : "OpenAI";
+    consolePush("ok", "200", c.path.replace("/v1/", "/bridge/v1/"), "cLogBridged", { from, to });
+  } else {
+    consolePush("ok", "200", c.path, "cLogOk");
+  }
+  pulse(false);
+  renderConsole();
+}
+function renderConsole() {
+  const strings = translations[currentLang];
+  const state = document.getElementById("c-state");
+  if (!state) return;
+  state.textContent = consoleState.paused ? strings.cPaused : strings.cRunning;
+  state.classList.toggle("paused", consoleState.paused);
+  const breaker = document.getElementById("c-pause");
+  breaker.setAttribute("aria-pressed", String(consoleState.paused));
+  breaker.setAttribute("aria-label", consoleState.paused ? strings.cResume : strings.cPause);
+  document.getElementById("c-breaker-word").textContent = consoleState.paused ? "TRIPPED" : "ARMED";
+  for (const btn of document.querySelectorAll("[data-client]")) {
+    btn.setAttribute("aria-pressed", String(consoleState.clients[btn.dataset.client]));
+  }
+  for (const btn of document.querySelectorAll("[data-bridge]")) {
+    btn.setAttribute("aria-pressed", String(btn.dataset.bridge === consoleState.bridge));
+  }
+  const ids = activeClients();
+  document.getElementById("c-from").textContent = ids.length ? ids.join(" · ") : "—";
+  document.getElementById("c-mode").textContent = consoleState.paused ? "paused · 503" : consoleState.bridge === "pass" ? "pass-through" : consoleState.bridge === "o2a" ? "openai → anthropic" : "anthropic → openai";
+  const meter = document.getElementById("c-meter");
+  meter.textContent = "";
+  for (let i = 0; i < CONSOLE_BUDGET; i++) {
+    const seg = document.createElement("i");
+    if (i < consoleState.used) seg.className = consoleState.used >= CONSOLE_BUDGET ? "full" : consoleState.used >= 6 ? "warn" : "on";
+    meter.append(seg);
+  }
+  document.getElementById("c-budget").textContent = consoleState.used + " / " + CONSOLE_BUDGET;
+  const log = document.getElementById("c-log");
+  log.textContent = "";
+  for (const item of consoleState.log) {
+    const li = document.createElement("li");
+    const code = document.createElement("span");
+    code.className = "code " + item.kind;
+    code.textContent = item.code;
+    const path = document.createElement("code");
+    path.textContent = item.path;
+    const detail = document.createElement("span");
+    detail.className = "detail";
+    detail.textContent = fill(strings[item.key], item.vars);
+    li.append(code, path, detail);
+    log.append(li);
+  }
+}
+for (const btn of document.querySelectorAll("[data-client]")) {
+  btn.addEventListener("click", () => {
+    const id = btn.dataset.client;
+    consoleState.clients[id] = !consoleState.clients[id];
+    consolePush("gate", "WIRE", "kestrel " + (consoleState.clients[id] ? "connect " : "disconnect ") + id, consoleState.clients[id] ? "cLogWire" : "cLogUnwire", { client: CLIENT_INFO[id].name });
+    renderConsole();
+  });
+}
+for (const btn of document.querySelectorAll("[data-bridge]")) {
+  btn.addEventListener("click", () => { consoleState.bridge = btn.dataset.bridge; renderConsole(); });
+}
+document.getElementById("c-send")?.addEventListener("click", () => consoleRequest(false));
+document.getElementById("c-loop")?.addEventListener("click", () => {
+  consoleRequest(false);
+  if (!consoleState.paused) for (let i = 0; i < 3; i++) consoleRequest(true);
+});
+document.getElementById("c-pause")?.addEventListener("click", () => {
+  consoleState.paused = !consoleState.paused;
+  consolePush("gate", "GATE", consoleState.paused ? "paused 1" : "active 0", consoleState.paused ? "cLogPauseOn" : "cLogResume");
+  renderConsole();
+});
+document.getElementById("c-reset")?.addEventListener("click", () => {
+  Object.assign(consoleState, { clients: { claude: true, codex: true, opencode: false }, bridge: "pass", used: 0, paused: false, next: 0, log: [] });
+  consolePush("gate", "INIT", "127.0.0.1:8787", "cLogReset");
+  renderConsole();
+});
+consolePush("ok", "200", "POST /v1/messages", "cLogOk");
+renderConsole();
+
+document.getElementById("copy-agent")?.addEventListener("click", async (event) => {
+  const label = event.currentTarget.querySelector("[data-i18n]");
+  try {
+    await navigator.clipboard.writeText(document.getElementById("agent-text").textContent);
+    label.textContent = translations[currentLang].copied;
+    setTimeout(() => { label.textContent = translations[currentLang].copyPrompt; }, 1800);
+  } catch { /* Clipboard may be blocked; the text stays selectable. */ }
 });

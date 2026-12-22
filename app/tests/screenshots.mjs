@@ -52,7 +52,7 @@ async function shot({ name, mock, scheme, lang, tab, width = 1120, height = 780 
   await page.waitForSelector("main > *");
   const text = await page.evaluate(() => document.body.innerText);
   if (errors.length) failures.push(`${name}: ${errors.join("; ")}`);
-  if (name.startsWith("app-dashboard") && !/blocked|已拦截/.test(text)) failures.push(`${name}: no blocked row`);
+  if (name.startsWith("app-dashboard") && !/blocked|已拦截|拒否/.test(text)) failures.push(`${name}: no blocked row`);
   if (name.startsWith("app-dashboard") && !text.includes("refactor-42")) failures.push(`${name}: no task`);
   const file = join(out, `${name}.png`);
   await page.screenshot({ path: file, fullPage: true });
@@ -65,6 +65,7 @@ for (const scheme of ["light", "dark"]) {
 }
 for (const scheme of ["light", "dark"]) {
   await shot({ name: `app-dashboard-zh-${scheme}`, mock: runningMock, scheme, lang: "zh-CN" });
+  await shot({ name: `app-dashboard-ja-${scheme}`, mock: runningMock, scheme, lang: "ja" });
 }
 await shot({ name: "app-wizard-light", mock: firstRunMock, scheme: "light", lang: "en", height: 620 });
 await shot({ name: "app-connect-dark", mock: runningMock, scheme: "dark", lang: "en", tab: "setup", height: 620 });

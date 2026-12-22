@@ -5,7 +5,7 @@ edition = "2024"
 rust-version = "1.88"
 license = "MIT"
 description = "Local gateway for OpenAI-compatible APIs with request budgets and SSE checks"
-repository = "https://github.com/wnzai/kestrel"
+repository = "https://github.com/wnzai/magpie-rust"
 readme = "README.md"
 exclude = ["app/", "docs/screenshots/", "site/", "demo/"]
 

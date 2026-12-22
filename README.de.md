@@ -1,80 +1,73 @@
 <div align="center">
 
-<img src="assets/logo-mark.svg" width="72" alt="Kestrel" />
+<img src="assets/logo-mark.svg" width="96" alt="Magpie-Rust" />
 
-# Kestrel
+# Magpie-Rust
 
-**Ultraleichtes lokales Rust-Gateway für Claude Code, OpenAI Codex und OpenCode — die schlanke Einzelbinary-Alternative zu [Magpie](https://github.com/yetone/magpie).**
+### One Binary → Two Protocols → Zero Runaway Bills.
 
-`3.90 MiB` Einzelbinary · `3.8 MiB` Leerlauf-RAM · `+61 µs` JSON / `+91 µs` SSE p50 *(lokale v0.5.0-Mock-Referenz)* · Kein Modellkatalog-Drift · Keine Telemetrie
+**Schluss damit, dass eine Claude-Code-, Codex- oder OpenCode-Schleife deine API-Rechnung verbrennt.**<br/>
+Magpie, bis aufs Wesentliche entkernt und in reinem Rust geschmiedet: eine einzige 3.90-MiB-Binärdatei, die Schleifen lokal in Mikrosekunden blockiert, OpenAI ↔ Anthropic in beide Richtungen übersetzt, deine Clients mit einem Befehl anbindet und wiederherstellt und sofort stoppt, wenn du aufs Handy tippst.
 
-[**Offizielle Website**](https://wnzai.github.io/kestrel/) · [Mac (.dmg)](https://github.com/wnzai/kestrel/releases/download/v0.6.0/kestrel-desktop-macos-arm64.dmg) · [Windows (.msi)](https://github.com/wnzai/kestrel/releases/download/v0.6.0/kestrel-desktop-windows-x64.msi) · [Linux (.AppImage)](https://github.com/wnzai/kestrel/releases/download/v0.6.0/kestrel-desktop-linux-x64.AppImage) · [Android (.apk)](https://github.com/wnzai/kestrel/releases/download/v0.6.0/kestrel-android-v0.6.0-vc9-release.apk) · [Hinweise zu v0.6.0](docs/releases/v0.6.0.md) · [Pause-Demo (simuliert)](https://wnzai.github.io/kestrel/?lang=de#live-demo)
+[![GitHub Stars](https://img.shields.io/github/stars/wnzai/magpie-rust?style=for-the-badge&logo=github&color=E23D2B&labelColor=14110E)](https://github.com/wnzai/magpie-rust/stargazers) [![Release](https://img.shields.io/github/v/release/wnzai/magpie-rust?style=for-the-badge&color=F4EFE6&labelColor=14110E)](https://github.com/wnzai/magpie-rust/releases/tag/v0.6.0) [![CI](https://img.shields.io/github/actions/workflow/status/wnzai/magpie-rust/ci.yml?branch=main&style=for-the-badge&label=CI&labelColor=14110E)](https://github.com/wnzai/magpie-rust/actions/workflows/ci.yml) [![Pure Rust](https://img.shields.io/badge/pure-Rust-E23D2B?style=for-the-badge&logo=rust&labelColor=14110E)](Cargo.toml) [![License MIT](https://img.shields.io/badge/license-MIT-F4EFE6?style=for-the-badge&labelColor=14110E)](LICENSE)
 
-[![Release v0.6.0](https://img.shields.io/badge/release-v0.6.0-0969da?style=flat-square)](https://github.com/wnzai/kestrel/releases/tag/v0.6.0) [![CI](https://github.com/wnzai/kestrel/actions/workflows/ci.yml/badge.svg)](https://github.com/wnzai/kestrel/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-57606a?style=flat-square)](LICENSE) [![GitHub Stars](https://img.shields.io/github/stars/wnzai/kestrel?style=flat-square)](https://github.com/wnzai/kestrel/stargazers)
+**[🌐 Website](https://wnzai.github.io/magpie-rust/?lang=de)** · **[🕹️ Live-Konsole](https://wnzai.github.io/magpie-rust/?lang=de#live-demo)** · **[⬇️ macOS](https://github.com/wnzai/magpie-rust/releases/download/v0.6.0/kestrel-desktop-macos-arm64.dmg)** · **[⬇️ Windows](https://github.com/wnzai/magpie-rust/releases/download/v0.6.0/kestrel-desktop-windows-x64.msi)** · **[⬇️ Linux](https://github.com/wnzai/magpie-rust/releases/download/v0.6.0/kestrel-desktop-linux-x64.AppImage)** · **[⬇️ Android](https://github.com/wnzai/magpie-rust/releases/download/v0.6.0/kestrel-android-v0.6.0-vc9-release.apk)** · [Release Notes](docs/releases/v0.6.0.md)
 
 [English](README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Español](README.es.md) · **Deutsch** · [Français](README.fr.md)
 
+```sh
+curl -fsSL https://raw.githubusercontent.com/wnzai/magpie-rust/v0.6.0/scripts/install.sh | sh -s -- v0.6.0
+```
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/app-dashboard-dark.png" />
-  <img src="docs/screenshots/app-dashboard-light.png" alt="Echte Oberfläche von Kestrel Desktop v0.6.0 mit rückgängig machbarer Verbindung für Claude Code, Codex und OpenCode, Ausweichverlauf, Aufgaben-Budgets sowie weitergeleiteten und lokal blockierten Anfragen." width="960" />
+  <img src="docs/screenshots/app-dashboard-light.png" alt="Magpie-Rust Desktop v0.6.0, echte Oberfläche mit Mock-Statusdaten (kein kostenpflichtiger Live-Lauf): reversible Client-Anbindung, Failover-Verlauf, Aufgabenbudgets und lokal blockierte Anfragen." width="960" />
 </picture>
 
-<sub>Echte Oberfläche von Kestrel Desktop v0.6.0 (Hell &amp; Dunkel, gerendert mit lokalen Mock-Statusdaten — kein Live-Aufruf bezahlter Anbieter). Zeigt Connect/Disconnect für Claude Code, Codex und OpenCode, Aufgaben-Budgets sowie lokal blockierte Duplikat- und Limit-Anfragen.</sub>
+<sub>Magpie-Rust Desktop v0.6.0, echte Oberfläche mit Mock-Statusdaten (kein kostenpflichtiger Live-Lauf): reversible Client-Anbindung, Failover-Verlauf, Aufgabenbudgets und lokal blockierte Anfragen.</sub>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/showcase-dark.svg" />
+  <img src="assets/showcase-light.svg" alt="Architektur: Agenten → Magpie-Rust auf 127.0.0.1:8787 → Upstream, daneben der Handy-Not-Aus." width="960" />
+</picture>
 
 </div>
 
-### Highlights auf einen Blick
+### Warum das einschlägt
 
-Entwickelt für alle, die **Claude Code**, **OpenAI Codex** und **OpenCode** gegen eigene APIs oder Ausweichziele nutzen und lokale Schutzgrenzen ohne schweren Proxy-Stack brauchen:
+| 😵 Direkte Aufrufe / schwere Proxys | 🛡️ Schutz per Klick | 🦀 Eine Binärdatei in reinem Rust |
+| :--- | :--- | :--- |
+| Ein Agent in der Schleife kostet, bis es jemand merkt | **Anfrage- und Byte-Budgets pro Aufgabe, Schleifenschutz per Duplikatfenster (`HTTP 400`), bevor der Upstream etwas sieht** | `3.90 MiB` Binärdatei · `3.8 MiB` RAM im Leerlauf · JSON `+61 µs` / SSE `+91 µs` p50 |
+| Jeder Client hängt an seiner nativen API | **OpenAI ↔ Anthropic-Brücken (`/bridge/v1/*`), sicher geschlossen, getrennte Schlüssel, `503`-Failover nur mit Idempotenz** | Reicht Upstream-Modell-IDs und `/v1/models` unverändert durch: kein Katalog, der veraltet |
+| Drei Konfigurationen von Hand; schwere Stacks im Betrieb | **`kestrel connect` bindet Claude Code, Codex und OpenCode an; Tray + Handy-Not-Aus pausieren neue Anfragen (`HTTP 503`)** | Verlustfreie `.kestrel.bak`-Sicherung, bytegenaues `kestrel disconnect`, keine Telemetrie |
 
-- **Bidirektionale OpenAI ↔ Anthropic-Übersetzung:** Gleichprotokoll-Pfade laufen unverändert durch; explizite `/bridge/v1/*`-Routen übersetzen Anthropic Messages ↔ OpenAI Chat Completions sowie zustandslose OpenAI Responses → Anthropic Messages (JSON & SSE, fail-closed, strikte Schlüsselisolierung).
-- **Aufgaben-Budgets & Endlosschleifen-Schutz:** Begrenzt Anfragegrößen, Anfragen/Bytes pro `X-Kestrel-Task-Id` und identische Wiederholungen im Zeitfenster lokal (`HTTP 400`, `x-should-retry: false`), bevor Ausreißer Kontingent verbrennen.
-- **Sicheres idempotentes 503-Failover:** Geordneter Fallback und optionales protokollübergreifendes `503`-Failover nur mit getrennten Zielschlüsseln, `--shared-idempotency` und nicht-leerem `Idempotency-Key` — niemals nach Streambeginn.
-- **Ein-Klick-Verkabelung & Rückbau (`.kestrel.bak`):** Verbindet Claude Code, Codex und OpenCode über `127.0.0.1:8787`, sichert jede Datei als `.kestrel.bak` und stellt mit `kestrel disconnect` exakt die Originalbytes wieder her.
-- **Desktop-Tray + mobiler Remote-Not-Aus:** Tauri-2-Desktop-App mit Tray-Menü sowie LAN-HTTPS-PWA und offline signiertes Android-APK (`v0.6.0`), um neue Anfragen sofort lokal zu pausieren (`HTTP 503`), während laufende Durchläufe sauber abschließen.
+### Installation in einer Zeile
 
-### Architektur
-
-```mermaid
-flowchart LR
-    Clients["Claude Code / OpenAI Codex / OpenCode"] -->|"127.0.0.1:8787"| Gateway["Kestrel Lokales Gateway (127.0.0.1:8787: Budgets + Schleifenschutz + OpenAI ↔ Anthropic)"]
-    Gateway -->|"Weiterleitung / Bridge / Sicheres 503-Failover"| Upstream["Primäre / Backup-Upstream-APIs"]
-    Control["Desktop-Tray / Android Remote-Pause"] -.->|"Pause / Fortsetzen Gate"| Gateway
+```sh
+curl -fsSL https://raw.githubusercontent.com/wnzai/magpie-rust/v0.6.0/scripts/install.sh | sh -s -- v0.6.0
+kestrel init --upstream https://api.anthropic.com && kestrel up
+kestrel connect all && kestrel doctor      # undo: kestrel disconnect all && kestrel down
 ```
 
-### Kompakter Vergleich
+macOS arm64 / Linux x86_64. Das Skript prüft die `.sha256`, bevor es nach `~/.local/bin` installiert. Unter Windows das `.zip` aus den Releases nehmen.
 
-| Kriterium | 3 Client-Konfigs manuell pflegen | Schwerer Proxy / [Magpie](https://github.com/yetone/magpie) | Kestrel (lokales Rust-Gateway) |
-| --- | --- | --- | --- |
-| **Größe & Einzelbinary** | Keine (3 verstreute Konfigdateien) | Umfangreicher Proxy-Stack (Katalog, Plugins / MCP Hub, Zusatzdienste) | **Einzelnes Rust-Binary (`3.90 MiB`, `3.8 MiB` Leerlauf-RAM, `+61–91 µs` p50 im v0.5.0-Mock)** |
-| **Kein Modellkatalog-Drift** | Pro Client einzeln verwaltet | Eigener Modellkatalog / Klassifizierer kann veralten | **Kein Drift — leitet Upstream-Modell-IDs & `/v1/models` unverändert weiter** |
-| **OpenAI ↔ Anthropic-Bridge** | Nicht vorhanden (jeder Client an eigene API gebunden) | Katalogbasiertes Multi-Provider-Routing & Übersetzung | **Bidirektionales Messages ↔ Chat & zustandsloses Responses → Messages (`/bridge/v1/*`, fail-closed, isolierte Schlüssel)** |
-| **Aufgaben-Budgets & Anti-Loop** | Keine (Schleifen treffen direkt den Upstream) | Abhängig von Proxy-Plugins oder Zusatzkonfiguration | **Integrierte Anfrage-/Aufgabenlimits + Duplikatfenster-Blocker (`HTTP 400`, `x-should-retry: false`)** |
-| **Sicheres 503-Failover** | Manuell ändern & neu starten | Automatisches Routing / Retries laut Proxy-Regeln | **Geordneter Fallback & optionales Cross-Protocol-`503`-Failover nur mit `--shared-idempotency` + `Idempotency-Key`** |
-| **Reversible `.kestrel.bak`-Anbindung** | 3 Dateien von Hand ändern; Einstellungen leicht verloren | Manuelle oder proxy-spezifische Einrichtung | **1-Klick-`connect` / `disconnect` mit `.kestrel.bak`-Backup & bytegenauer Wiederherstellung + `kestrel doctor`** |
-| **Desktop-Tray & Android-Not-Aus** | CLI-Prozesse manuell stoppen | Web-Dashboard / Proxy-Oberfläche | **Tauri-2-Desktop + Tray + LAN-HTTPS-PWA & signiertes Android-APK für Remote-Pause** |
+### 🤖 Oder lass deinen KI-Agenten ran
 
-### Kürzester Weg zum Ausprobieren
+> Installiere Magpie-Rust von github.com/wnzai/magpie-rust, prüfe die Release-Prüfsumme, frag mich nach Upstream und Client, führe `kestrel init` und `kestrel up` aus, binde den geschlossenen Client an und prüfe dann `/healthz` und `kestrel doctor`, ohne eine kostenpflichtige Anfrage zu senden.
 
-1. **Desktop-App (v0.6.0):** Lade [macOS arm64 (.dmg)](https://github.com/wnzai/kestrel/releases/download/v0.6.0/kestrel-desktop-macos-arm64.dmg), [Windows x64 (.msi)](https://github.com/wnzai/kestrel/releases/download/v0.6.0/kestrel-desktop-windows-x64.msi) oder [Linux x64 (.AppImage)](https://github.com/wnzai/kestrel/releases/download/v0.6.0/kestrel-desktop-linux-x64.AppImage) herunter (unsignierte Installer; prüfe `SHA256SUMS.txt` unter [Releases](https://github.com/wnzai/kestrel/releases/tag/v0.6.0)). Öffne Kestrel Desktop, prüfe `Running on 127.0.0.1:8787` und klicke **Connect** für Claude Code, Codex oder OpenCode (**Disconnect** stellt den Originalzustand wieder her).
-2. **CLI (macOS arm64 / Linux x86_64):**
-   ```sh
-   curl -fsSL https://raw.githubusercontent.com/wnzai/kestrel/v0.6.0/scripts/install.sh | sh -s -- v0.6.0
-   kestrel init --upstream http://127.0.0.1:8080 && kestrel up
-   kestrel connect codex && kestrel doctor   # rückgängig: kestrel disconnect codex && kestrel down
-   ```
-   *(Bei eigenem Codex-Anbieter `codex --profile kestrel` zusammen mit `OPENAI_API_KEY` nutzen.)*
-3. **Ein Satz für die Einrichtung per KI-Agent:**
-   > Installiere Kestrel von github.com/wnzai/kestrel, prüfe die Prüfsumme, frage nach Upstream und Client, führe init und up aus, verbinde den geschlossenen Client und prüfe healthz und status ohne kostenpflichtige Aufrufe.
+### Downloads (v0.6.0)
+
+| macOS | Windows | Linux | Android-Not-Aus |
+| :---: | :---: | :---: | :---: |
+| [`.dmg` arm64](https://github.com/wnzai/magpie-rust/releases/download/v0.6.0/kestrel-desktop-macos-arm64.dmg) | [`.msi`](https://github.com/wnzai/magpie-rust/releases/download/v0.6.0/kestrel-desktop-windows-x64.msi) · [`.exe`](https://github.com/wnzai/magpie-rust/releases/download/v0.6.0/kestrel-desktop-windows-x64.exe) | [`.AppImage`](https://github.com/wnzai/magpie-rust/releases/download/v0.6.0/kestrel-desktop-linux-x64.AppImage) · [`.deb`](https://github.com/wnzai/magpie-rust/releases/download/v0.6.0/kestrel-desktop-linux-x64.deb) | [`.apk`](https://github.com/wnzai/magpie-rust/releases/download/v0.6.0/kestrel-android-v0.6.0-vc9-release.apk) |
+| [CLI `.tar.gz`](https://github.com/wnzai/magpie-rust/releases/download/v0.6.0/macos-arm64.tar.gz) | [CLI `.zip`](https://github.com/wnzai/magpie-rust/releases/download/v0.6.0/windows-x86_64.zip) | [CLI `.tar.gz`](https://github.com/wnzai/magpie-rust/releases/download/v0.6.0/linux-x86_64.tar.gz) | [`SHA256SUMS.txt`](https://github.com/wnzai/magpie-rust/releases/download/v0.6.0/SHA256SUMS.txt) |
 
 > [!NOTE]
-> **Simulierte Pause-Demo vs. echte Anfragen:** Die [interaktive Pause-/Fortsetzen-Demo auf der Website](https://wnzai.github.io/kestrel/?lang=de#live-demo) (ebenso die Mock-Statusdaten im Screenshot oben) läuft rein simuliert — es besteht keine Verbindung zu deinem Rechner und es wird kein Netzwerkverkehr ausgelöst. Sobald `kestrel` lokal auf `127.0.0.1:8787` läuft, werden **erlaubte Anfragen** mit dem API-Schlüssel deines Clients (`x-api-key` oder `Authorization`) an dein konfiguriertes Ziel weitergeleitet, während **Anfragen über Limit, Duplikate oder bei aktiver Pause** lokal ohne Upstream-Aufruf abgewiesen werden.
-
-[Website](https://wnzai.github.io/kestrel/?lang=de) · [Schnellstart](#start) · [Kestrel Desktop](#desktop) · [Fehlerbehebung](#help) · [Messwerte](#performance) · [Versionen](https://github.com/wnzai/kestrel/releases) · [Diskussionen](https://github.com/wnzai/kestrel/discussions) · [Änderungsprotokoll](CHANGELOG.md) · [Mitwirken](CONTRIBUTING.md) · [Sicherheit](SECURITY.md)
+> **Ehrliches Kleingedrucktes:** Die Website-Konsole und die Screenshots nutzen simulierte bzw. Mock-Daten und greifen nie auf deinen Rechner zu. Die Overhead-Werte sind die lokale Mock-Basis von v0.5.0. CLI-Binärdatei, Konfigurationsordner und Sicherungsendung behalten aus Kompatibilitätsgründen den Namen `kestrel`.
 
 ## Warum weniger Funktionen als bei [Magpie](https://github.com/yetone/magpie)?
 
-Kestrel reicht Modellnamen und /v1/models unverändert durch. Ein eigener, potenziell veralteter Katalog, Plugin-Marktplatz, MCP Hub und automatische Klassifizierung entfallen. Eine API genügt, bei Bedarf lassen sich Protokolle trennen.
+Magpie-Rust reicht Modellnamen und /v1/models unverändert durch. Ein eigener, potenziell veralteter Katalog, Plugin-Marktplatz, MCP Hub und automatische Klassifizierung entfallen. Eine API genügt, bei Bedarf lassen sich Protokolle trennen.
 
 Desktop und CLI verwenden dieselbe Einrichtung. Schließe zuerst die Clients. Pro Datei entstehen eine Sicherung .kestrel.bak und eine Markierung .kestrel.json. Beim Trennen wird das Original bytegenau wiederhergestellt oder die neue Datei entfernt. Spätere Änderungen musst du manuell zusammenführen. doctor prüft Port, TCP-Latenz und Clientkonfiguration. --home DIR isoliert den Test.
 
@@ -102,7 +95,7 @@ Wechsel in Reihenfolge nur bei Verbindungsfehler, Zeitüberschreitung, HTTP 429/
 
 
 - **Budgets** — Begrenzt die Größe des Anfragekörpers sowie Gesamtbytes und Anfragen pro X-Kestrel-Task-Id. HTTP 400 nennt in error.message die anzupassende Option und liefert reason, estimate und limit.
-- **Duplikaterkennung** — Stimmen Methode, Pfad, Abfrage, Zugangsdaten, Aufgabe und Inhalt überein, blockiert Kestrel weitere Anfragen über dem Limit im Zeitfenster vor der Weiterleitung (duplicate_request).
+- **Duplikaterkennung** — Stimmen Methode, Pfad, Abfrage, Zugangsdaten, Aufgabe und Inhalt überein, blockiert Magpie-Rust weitere Anfragen über dem Limit im Zeitfenster vor der Weiterleitung (duplicate_request).
 - **JSON / SSE** — Die Bytereihenfolge bleibt bei JSON und SSE erhalten. Ein Abschluss mit tool_calls ohne Tool-Deltas oder ein Verbindungsabbruch beendet den Stream mit einem Fehler. Laufende Streams werden nie erneut gestartet.
 
 > Budgets zählen Anfragen und Bytes des Anfragekörpers. Ausgabebytes und gemeldete Tokens dienen nur der Statistik. Schätzwerte geben weder Kosten noch Einsparungen an. Beim Neustart wird der Speicher geleert. Maximal 4096 Aufgaben und 4096 aktive Hashwerte. Keine integrierte Authentifizierung oder Lastverteilung.
@@ -118,7 +111,7 @@ Wechsel in Reihenfolge nur bei Verbindungsfehler, Zeitüberschreitung, HTTP 429/
 Linux x86_64 · macOS arm64 — Das Skript prüft die neueste Version anhand von .sha256 und installiert sie in ~/.local/bin.
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/wnzai/kestrel/main/scripts/install.sh | sh
+curl -fsSL https://raw.githubusercontent.com/wnzai/magpie-rust/main/scripts/install.sh | sh
 kestrel --version
 ```
 
@@ -126,7 +119,7 @@ Füge bei Bedarf `~/.local/bin` mit der angezeigten Zeile `export PATH=...` hinz
 
 Windows x86_64 — Lade ZIP und .sha256 herunter und prüfe die Datei mit Get-FileHash. [Bereitstellung](docs/deployment.md#install-a-github-release)
 
-Mit stabilem Rust und Cargo aus dem Quellcode bauen — `cargo install --locked --git https://github.com/wnzai/kestrel`
+Mit stabilem Rust und Cargo aus dem Quellcode bauen — `cargo install --locked --git https://github.com/wnzai/magpie-rust`
 
 ### 2. Einrichten und starten
 
@@ -139,7 +132,7 @@ kestrel serve
 
 `http://127.0.0.1:8787` · `curl http://127.0.0.1:8787/healthz` — GET /healthz meldet 200 ok, wenn das Gateway läuft. Zielserver und Zugangsdaten werden nicht geprüft.
 
-Kestrel reicht Modellnamen und /v1/models unverändert durch. Ein eigener, potenziell veralteter Katalog, Plugin-Marktplatz, MCP Hub und automatische Klassifizierung entfallen. Eine API genügt, bei Bedarf lassen sich Protokolle trennen.
+Magpie-Rust reicht Modellnamen und /v1/models unverändert durch. Ein eigener, potenziell veralteter Katalog, Plugin-Marktplatz, MCP Hub und automatische Klassifizierung entfallen. Eine API genügt, bei Bedarf lassen sich Protokolle trennen.
 
 
 
@@ -172,7 +165,7 @@ model = "gpt-5.5"
 model_provider = "kestrel"
 
 [model_providers.kestrel]
-name = "Kestrel"
+name = "Magpie-Rust"
 base_url = "http://127.0.0.1:8787/v1"
 env_key = "OPENAI_API_KEY"
 wire_api = "responses"
@@ -193,7 +186,7 @@ Alternativ kannst du `provider.kestrel` in die `opencode.json` des Projekts übe
   "provider": {
     "kestrel": {
       "npm": "@ai-sdk/openai-compatible",
-      "name": "Kestrel",
+      "name": "Magpie-Rust",
       "options": { "baseURL": "http://127.0.0.1:8787/v1", "apiKey": "{env:OPENAI_API_KEY}" },
       "models": { "gpt-5.5": { "name": "gpt-5.5" } }
     }
@@ -221,7 +214,7 @@ Wähle mit `kestrel init --model <name>` ein am Ziel verfügbares Modell für Co
 Compose bindet nur an die Loopback-Adresse des Hosts (127.0.0.1:8787). Wähle ein vom Container erreichbares Ziel. Richte vor externem Zugriff Authentifizierung und TLS ein.
 
 ```sh
-git clone https://github.com/wnzai/kestrel.git && cd kestrel
+git clone https://github.com/wnzai/magpie-rust.git && cd kestrel
 KESTREL_UPSTREAM=https://api.anthropic.com docker compose up --build
 curl --fail http://127.0.0.1:8787/healthz
 ```
@@ -230,16 +223,16 @@ curl --fail http://127.0.0.1:8787/healthz
 
 <a id="desktop"></a>
 
-## Kestrel Desktop
+## Magpie-Rust Desktop
 
 [`app/`](app/) — Die Tauri-2-App startet und stoppt dieselbe kestrel-Binärdatei und schreibt die Konfiguration wie kestrel init. Du kannst Clientbefehle kopieren, Budgets und Zeitfenster ändern. Die Übersicht ruft jede Sekunde über GET /kestrel/status Aufgabenbudgets, Erreichbarkeit, p50/p99-Latenz und letzte Anfragen ab. Blockierte Anfragen erscheinen rot mit Begründung. Das Design folgt dem System, die Kopfzeile bietet acht Sprachen.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/app-dashboard-dark.png" />
-  <img src="docs/screenshots/app-dashboard-light.png" alt="Kestrel Desktop · Übersicht" width="900" />
+  <img src="docs/screenshots/app-dashboard-light.png" alt="Magpie-Rust Desktop · Übersicht" width="900" />
 </picture>
 
-[Kestrel Desktop v0.6.0](https://github.com/wnzai/kestrel/releases/tag/v0.6.0) · macOS arm64 (`.dmg`) · Windows x64 (`.msi`, `.exe`) · Linux x64 (`.AppImage`, `.deb`)
+[Magpie-Rust Desktop v0.6.0](https://github.com/wnzai/magpie-rust/releases/tag/v0.6.0) · macOS arm64 (`.dmg`) · Windows x64 (`.msi`, `.exe`) · Linux x64 (`.AppImage`, `.deb`)
 
 Die Installationspakete sind nicht signiert. macOS Gatekeeper und Windows SmartScreen können Warnungen anzeigen.
 
@@ -268,30 +261,30 @@ Client und `Host` müssen Loopback-Adressen verwenden, sonst folgt `403` zum Sch
 
 ## Fehlerbehebung
 
-Bei 429 vermuten Clients eine Ratenbegrenzung, wiederholen Anfragen oder verbergen den Grund. Deshalb antwortet Kestrel bei Ablehnung mit 400. `x-should-retry: false` · HTTP 400 / 502
+Bei 429 vermuten Clients eine Ratenbegrenzung, wiederholen Anfragen oder verbergen den Grund. Deshalb antwortet Magpie-Rust bei Ablehnung mit 400. `x-should-retry: false` · HTTP 400 / 502
 
 | stderr / HTTP | Ursache und Lösung |
 | --- | --- |
 | `kestrel: no upstream configured. Run kestrel init --upstream <URL> ...` | Konfiguration fehlt. `kestrel init --upstream <URL>` · `KESTREL_UPSTREAM` |
 | `kestrel: 127.0.0.1:8787 is already in use, probably by another kestrel ...` | Port belegt. Beende den anderen Prozess oder ändere Port und Client-URL. `--listen 127.0.0.1:<port>` |
 | `drop the trailing /v1: clients already send /v1/... paths` | Entferne das abschließende `/v1`. `--upstream` |
-| `upstream_unreachable` · stderr → `502 Kestrel: could not connect to the upstream ...` | Starte den Zielserver oder korrigiere die URL. Für weitere Versuche `--upstream` · `--retries 2 --max-attempts 3` |
-| `400 Kestrel: request body is N bytes, over the per-request limit of 1048576 ...` | Kürze den Verlauf oder erhöhe das Limit (erste Claude-Code-Anfrage ≈ 90 KB). `--max-request-bytes` ≤ 64 MiB |
-| `400 Kestrel: this task already used its 32 requests ...` / `... over its limit of ...` | Budget verbraucht. Verwende eine neue ID oder erhöhe die Limits. `X-Kestrel-Task-Id` · `--max-task-requests` / `--max-task-input-bytes` |
-| `400 Kestrel: identical request #4 inside the duplicate window ...` | Vier identische Anfragen in 2 s. Prüfe die Wiederholungsschleife, erhöhe das Limit oder deaktiviere die Prüfung. `--max-identical-requests` / `--duplicate-window-ms 0` |
-| `400 Kestrel: X-Kestrel-Task-Id must be sent once, as 1-64 characters ...` | Prüfe Wert und Anzahl der Header. `X-Kestrel-Task-Id` · 1–64 · `A-Za-z0-9._-` |
+| `upstream_unreachable` · stderr → `502 Magpie-Rust: could not connect to the upstream ...` | Starte den Zielserver oder korrigiere die URL. Für weitere Versuche `--upstream` · `--retries 2 --max-attempts 3` |
+| `400 Magpie-Rust: request body is N bytes, over the per-request limit of 1048576 ...` | Kürze den Verlauf oder erhöhe das Limit (erste Claude-Code-Anfrage ≈ 90 KB). `--max-request-bytes` ≤ 64 MiB |
+| `400 Magpie-Rust: this task already used its 32 requests ...` / `... over its limit of ...` | Budget verbraucht. Verwende eine neue ID oder erhöhe die Limits. `X-Kestrel-Task-Id` · `--max-task-requests` / `--max-task-input-bytes` |
+| `400 Magpie-Rust: identical request #4 inside the duplicate window ...` | Vier identische Anfragen in 2 s. Prüfe die Wiederholungsschleife, erhöhe das Limit oder deaktiviere die Prüfung. `--max-identical-requests` / `--duplicate-window-ms 0` |
+| `400 Magpie-Rust: X-Kestrel-Task-Id must be sent once, as 1-64 characters ...` | Prüfe Wert und Anzahl der Header. `X-Kestrel-Task-Id` · 1–64 · `A-Za-z0-9._-` |
 
 <a id="performance"></a>
 
 ## Messwerte
 
-Apple M5 mit sofort antwortendem lokalem Testserver, ohne Modelllaufzeit. Die Grafik zeigt den Ablauf schematisch. Median aus drei Läufen im Release-Modus, direkt oder über Kestrel zum Testserver im selben Prozess. Pro SSE-Ereignis ein eigener Chunk.
+Apple M5 mit sofort antwortendem lokalem Testserver, ohne Modelllaufzeit. Die Grafik zeigt den Ablauf schematisch. Median aus drei Läufen im Release-Modus, direkt oder über Magpie-Rust zum Testserver im selben Prozess. Pro SSE-Ereignis ein eigener Chunk.
 
 Apple M5 (10 Kerne) · macOS 26.5 · 4 KiB + `x-api-key` · 22 × Anthropic SSE
 
 **v0.4.x · 2026-12-22** · [v0.6.0 ↗](docs/releases/v0.6.0.md#local-verification)
 
-| API | p50 Direkt | p50 Kestrel | p99 Direkt | p99 Kestrel | Durchsatz (Direkt) | Durchsatz (Kestrel) |
+| API | p50 Direkt | p50 Magpie-Rust | p99 Direkt | p99 Magpie-Rust | Durchsatz (Direkt) | Durchsatz (Magpie-Rust) |
 | --- | --- | --- | --- | --- | --- | --- |
 | JSON | 35 µs | 87 µs (+51 µs) | 67 µs | 108 µs (+41 µs) | 39,300 req/s | 15,300 req/s |
 | SSE | 201 µs | 285 µs (+82 µs) | 258 µs | 329 µs (+69 µs) | 23,000 req/s | 7,400 req/s |

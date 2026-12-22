@@ -1,76 +1,69 @@
 <div align="center">
 
-<img src="assets/logo-mark.svg" width="72" alt="Kestrel" />
+<img src="assets/logo-mark.svg" width="96" alt="Magpie-Rust" />
 
-# Kestrel
+# Magpie-Rust
 
-**Claude Code·OpenAI Codex·OpenCode 전용 초경량 로컬 Rust 게이트웨이 — [Magpie](https://github.com/yetone/magpie)의 경량 단일 바이너리 대안.**
+### One Binary → Two Protocols → Zero Runaway Bills.
 
-`3.90 MiB` 단일 바이너리 · 유휴 RAM `3.8 MiB` · JSON `+61 µs` / SSE `+91 µs` p50 *(v0.5.0 로컬 mock 실측 기준)* · 모델 목록 드리프트 제로 · 텔레메트리 없음
+**폭주하는 Claude Code / Codex / OpenCode 루프가 API 요금을 태우게 두지 마세요.**<br/>
+Magpie의 군더더기를 전부 덜어내고 순수 Rust로 3.90 MiB 단일 바이너리를 벼려 냈습니다. 루프를 마이크로초 단위로 로컬 차단하고, OpenAI ↔ Anthropic을 양방향으로 브리지하고, 명령 한 줄로 연결과 무손실 복원을 하고, 휴대폰 버튼 하나로 즉시 멈춥니다.
 
-[**공식 웹사이트**](https://wnzai.github.io/kestrel/) · [Mac (.dmg)](https://github.com/wnzai/kestrel/releases/download/v0.6.0/kestrel-desktop-macos-arm64.dmg) · [Windows (.msi)](https://github.com/wnzai/kestrel/releases/download/v0.6.0/kestrel-desktop-windows-x64.msi) · [Linux (.AppImage)](https://github.com/wnzai/kestrel/releases/download/v0.6.0/kestrel-desktop-linux-x64.AppImage) · [Android (.apk)](https://github.com/wnzai/kestrel/releases/download/v0.6.0/kestrel-android-v0.6.0-vc9-release.apk) · [v0.6.0 릴리스 노트](docs/releases/v0.6.0.md) · [일시정지 데모(시뮬레이션)](https://wnzai.github.io/kestrel/?lang=ko#live-demo)
+[![GitHub Stars](https://img.shields.io/github/stars/wnzai/magpie-rust?style=for-the-badge&logo=github&color=E23D2B&labelColor=14110E)](https://github.com/wnzai/magpie-rust/stargazers) [![Release](https://img.shields.io/github/v/release/wnzai/magpie-rust?style=for-the-badge&color=F4EFE6&labelColor=14110E)](https://github.com/wnzai/magpie-rust/releases/tag/v0.6.0) [![CI](https://img.shields.io/github/actions/workflow/status/wnzai/magpie-rust/ci.yml?branch=main&style=for-the-badge&label=CI&labelColor=14110E)](https://github.com/wnzai/magpie-rust/actions/workflows/ci.yml) [![Pure Rust](https://img.shields.io/badge/pure-Rust-E23D2B?style=for-the-badge&logo=rust&labelColor=14110E)](Cargo.toml) [![License MIT](https://img.shields.io/badge/license-MIT-F4EFE6?style=for-the-badge&labelColor=14110E)](LICENSE)
 
-[![Release v0.6.0](https://img.shields.io/badge/release-v0.6.0-0969da?style=flat-square)](https://github.com/wnzai/kestrel/releases/tag/v0.6.0) [![CI](https://github.com/wnzai/kestrel/actions/workflows/ci.yml/badge.svg)](https://github.com/wnzai/kestrel/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-57606a?style=flat-square)](LICENSE) [![GitHub Stars](https://img.shields.io/github/stars/wnzai/kestrel?style=flat-square)](https://github.com/wnzai/kestrel/stargazers)
+**[🌐 웹사이트](https://wnzai.github.io/magpie-rust/?lang=ko)** · **[🕹️ 라이브 콘솔](https://wnzai.github.io/magpie-rust/?lang=ko#live-demo)** · **[⬇️ macOS](https://github.com/wnzai/magpie-rust/releases/download/v0.6.0/kestrel-desktop-macos-arm64.dmg)** · **[⬇️ Windows](https://github.com/wnzai/magpie-rust/releases/download/v0.6.0/kestrel-desktop-windows-x64.msi)** · **[⬇️ Linux](https://github.com/wnzai/magpie-rust/releases/download/v0.6.0/kestrel-desktop-linux-x64.AppImage)** · **[⬇️ Android](https://github.com/wnzai/magpie-rust/releases/download/v0.6.0/kestrel-android-v0.6.0-vc9-release.apk)** · [릴리스 노트](docs/releases/v0.6.0.md)
 
 [English](README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [日本語](README.ja.md) · **한국어** · [Español](README.es.md) · [Deutsch](README.de.md) · [Français](README.fr.md)
 
+```sh
+curl -fsSL https://raw.githubusercontent.com/wnzai/magpie-rust/v0.6.0/scripts/install.sh | sh -s -- v0.6.0
+```
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/app-dashboard-dark.png" />
-  <img src="docs/screenshots/app-dashboard-light.png" alt="Kestrel Desktop v0.6.0 실제 화면: Claude Code, Codex, OpenCode의 복원 가능한 연결/해제, 장애 조치 기록, 작업별 예산, 전달 및 로컬 차단 요청 표시." width="960" />
+  <img src="docs/screenshots/app-dashboard-light.png" alt="Magpie-Rust Desktop v0.6.0 실제 화면 (모의 상태 데이터로 렌더링, 실제 유료 호출 아님): 되돌릴 수 있는 클라이언트 연결, 장애 조치 기록, 작업별 예산, 로컬에서 차단된 요청." width="960" />
 </picture>
 
-<sub>Kestrel Desktop v0.6.0 실제 UI 캡처(라이트/다크 지원, 로컬 mock 상태 데이터로 렌더링 — 유료 업스트림 실호출 아님). Claude Code, Codex, OpenCode 연결/해제, 작업별 예산, 중복·한도 초과 요청의 로컬 차단을 한 화면에 보여줍니다.</sub>
+<sub>Magpie-Rust Desktop v0.6.0 실제 화면 (모의 상태 데이터로 렌더링, 실제 유료 호출 아님): 되돌릴 수 있는 클라이언트 연결, 장애 조치 기록, 작업별 예산, 로컬에서 차단된 요청.</sub>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/showcase-dark.svg" />
+  <img src="assets/showcase-light.svg" alt="구조: 에이전트 → 127.0.0.1:8787의 Magpie-Rust → 업스트림, 옆에는 휴대폰 차단기." width="960" />
+</picture>
 
 </div>
 
-### 핵심 하이라이트
+### 무엇이 다른가
 
-자체 업스트림 API나 백업 엔드포인트로 **Claude Code**, **OpenAI Codex**, **OpenCode**를 함께 쓰면서 무거운 프록시 없이 로컬 보호 장치를 두고 싶은 개발자를 위해 설계되었습니다.
+| 😵 직접 호출 / 무거운 프록시 | 🛡️ Magpie-Rust 원클릭 보호 | 🦀 순수 Rust 단일 바이너리 |
+| :--- | :--- | :--- |
+| 루프에 빠진 에이전트가 누군가 알아챌 때까지 과금 | **작업별 요청 수·바이트 예산과 중복 감지로 루프 차단 (`HTTP 400`), 업스트림은 받지도 않음** | `3.90 MiB` 바이너리 · 유휴 RAM `3.8 MiB` · JSON `+61 µs` / SSE `+91 µs` p50 |
+| 클라이언트마다 고유 API에 묶임 | **OpenAI ↔ Anthropic 양방향 브리지 (`/bridge/v1/*`), 실패 시 차단, 키 분리, 멱등성으로 보호하는 `503` 장애 조치** | 업스트림 모델 ID와 `/v1/models`를 그대로 전달. 어긋날 카탈로그가 없음 |
+| 설정 파일 3개 수동 편집, 무거운 스택 운영 | **`kestrel connect`로 Claude Code, Codex, OpenCode 연결; 트레이 + 휴대폰 차단기로 새 요청을 `HTTP 503` 중지** | 무손실 `.kestrel.bak` 백업, `kestrel disconnect` 바이트 단위 복원, 텔레메트리 없음 |
 
-- **OpenAI ↔ Anthropic 양방향 프로토콜 변환:** 동일 프로토콜 경로는 원본 그대로 통과시키고, 명시적 `/bridge/v1/*` 경로로 Anthropic Messages ↔ OpenAI Chat Completions 및 무상태 OpenAI Responses → Anthropic Messages를 변환합니다(JSON·SSE, fail-closed, 자격 증명 완전 격리).
-- **작업별 예산 및 무한 루프 중복 차단:** 요청 본문 바이트 상한, `X-Kestrel-Task-Id`별 요청 수·바이트 한도, 중복 차단 창으로 폭주 루프를 로컬에서 즉시 차단합니다(`HTTP 400`, `x-should-retry: false`).
-- **안전한 멱등 503 자동 장애 조치:** 독립 대상 API 키, `--shared-idempotency`, 비어 있지 않은 `Idempotency-Key`가 모두 있을 때만 순차 백업 및 크로스 프로토콜 `503` 전환을 수행하며 스트림 시작 후에는 절대 재시도하지 않습니다.
-- **원클릭 무손실 연결/복원(`.kestrel.bak`):** Claude Code·Codex·OpenCode를 `127.0.0.1:8787`로 통합 연결하고 `.kestrel.bak`으로 자동 백업하며 `kestrel disconnect`로 바이트 단위 원복이 가능합니다.
-- **데스크톱 트레이 + 모바일 원격 차단기:** Tauri 2 데스크톱·트레이와 LAN HTTPS PWA 및 오프라인 정식 서명 Android APK(`v0.6.0`)로 진행 중인 요청은 유지한 채 새 요청만 로컬에서 일시정지(`HTTP 503`)합니다.
+### 한 줄로 설치
 
-### 아키텍처
-
-```mermaid
-flowchart LR
-    Clients["Claude Code / OpenAI Codex / OpenCode"] -->|"127.0.0.1:8787"| Gateway["Kestrel 로컬 게이트웨이 (127.0.0.1:8787: 작업별 예산 + 중복 차단 + 양방향 프로토콜 변환)"]
-    Gateway -->|"전달 / 브리지 / 안전한 503 장애 조치"| Upstream["주 / 백업 업스트림 API"]
-    Control["데스크톱 트레이 / Android 원격 일시정지"] -.->|"일시정지 / 재개 게이트"| Gateway
+```sh
+curl -fsSL https://raw.githubusercontent.com/wnzai/magpie-rust/v0.6.0/scripts/install.sh | sh -s -- v0.6.0
+kestrel init --upstream https://api.anthropic.com && kestrel up
+kestrel connect all && kestrel doctor      # undo: kestrel disconnect all && kestrel down
 ```
 
-### 한눈에 비교하기
+macOS arm64 / Linux x86_64 지원. 스크립트가 `.sha256`을 검증한 뒤 `~/.local/bin`에 설치합니다. Windows는 Releases의 `.zip`을 받으세요.
 
-| 비교 항목 | 3개 클라이언트 설정 수동 편집 | 무거운 프록시 / [Magpie](https://github.com/yetone/magpie) | Kestrel (로컬 Rust 게이트웨이) |
-| --- | --- | --- | --- |
-| **크기 및 단일 바이너리** | 없음 (설정 파일 3곳 분산) | 다기능 프록시 스택 (모델 카탈로그, 플러그인 / MCP Hub 등) | **단일 Rust 바이너리 (`3.90 MiB`, 유휴 RAM `3.8 MiB`, v0.5.0 mock `+61–91 µs` p50)** |
-| **모델 목록 드리프트** | 클라이언트별 개별 관리 | 별도 모델 카탈로그·분류기 동기화 지연 가능 | **드리프트 제로 — 업스트림 모델 ID와 `/v1/models` 원형 전달** |
-| **OpenAI ↔ Anthropic 양방향 브리지** | 미지원 (각 클라이언트 고유 API 고정) | 카탈로그 기반 다중 공급자 라우팅 및 변환 | **무상태 양방향 Messages ↔ Chat 및 Responses → Messages (`/bridge/v1/*`, fail-closed, 키 격리)** |
-| **작업별 예산 및 루프 차단** | 없음 (무한 루프가 업스트림 직접 호출) | 프록시 플러그인 또는 별도 구성 의존 | **요청/작업별 바이트·횟수 상한 + 중복 창 차단 기본 내장 (`HTTP 400`)** |
-| **안전한 503 장애 조치** | 수동 편집 후 재시작 | 프록시 정책 기반 자동 라우팅/재시도 | **독립 키 + `--shared-idempotency` + `Idempotency-Key` 조건의 안전한 순차/크로스 프로토콜 `503` 전환** |
-| **복원 가능한 `.kestrel.bak` 연결** | 3개 파일 수동 수정, 기존 설정 분실 위험 | 수동 또는 프록시 전용 클라이언트 설정 | **원클릭 `connect` / `disconnect` (`.kestrel.bak` 자동 백업 및 바이트 단위 복원) + `kestrel doctor`** |
-| **데스크톱 트레이 + Android 원격 차단** | CLI 프로세스 수동 종료 | 웹 대시보드 / 프록시 UI | **Tauri 2 데스크톱 + 트레이 + LAN HTTPS PWA 및 정식 서명 Android APK 원격 일시정지** |
+### 🤖 AI 에이전트에게 맡기기
 
-### 가장 빠른 체험 경로
+> github.com/wnzai/magpie-rust에서 Magpie-Rust를 설치하고 릴리스 체크섬을 검증한 뒤, 업스트림과 클라이언트를 나에게 물어보고 `kestrel init`과 `kestrel up`을 실행해 종료된 클라이언트를 연결한 다음, 유료 요청 없이 `/healthz`와 `kestrel doctor`를 확인해 줘.
 
-1. **데스크톱 앱(v0.6.0):** [macOS arm64 (.dmg)](https://github.com/wnzai/kestrel/releases/download/v0.6.0/kestrel-desktop-macos-arm64.dmg), [Windows x64 (.msi)](https://github.com/wnzai/kestrel/releases/download/v0.6.0/kestrel-desktop-windows-x64.msi), [Linux x64 (.AppImage)](https://github.com/wnzai/kestrel/releases/download/v0.6.0/kestrel-desktop-linux-x64.AppImage)를 내려받으세요(미서명 설치 파일이므로 [Releases](https://github.com/wnzai/kestrel/releases/tag/v0.6.0)의 `SHA256SUMS.txt`를 검증하세요). 앱에서 `Running on 127.0.0.1:8787`을 확인한 뒤 Claude Code, Codex, OpenCode의 **Connect**를 누르세요(**Disconnect**로 언제든 복원).
-2. **CLI(macOS arm64 / Linux x86_64):**
-   ```sh
-   curl -fsSL https://raw.githubusercontent.com/wnzai/kestrel/v0.6.0/scripts/install.sh | sh -s -- v0.6.0
-   kestrel init --upstream http://127.0.0.1:8080 && kestrel up
-   kestrel connect codex && kestrel doctor   # 복원: kestrel disconnect codex && kestrel down
-   ```
-   *(Codex에 이미 사용자 지정 공급자가 있으면 `OPENAI_API_KEY`와 함께 `codex --profile kestrel`을 사용하세요.)*
-3. **AI 에이전트에게 한 문장으로 설치 요청:**
-   > github.com/wnzai/kestrel 에서 Kestrel을 설치하고 체크섬을 대조한 뒤 내 업스트림과 클라이언트를 물어보고 init과 up을 실행하고 종료된 클라이언트를 연결한 후 유료 API 없이 healthz와 status로 확인해 줘.
+### 다운로드 (v0.6.0)
+
+| macOS | Windows | Linux | Android 차단기 |
+| :---: | :---: | :---: | :---: |
+| [`.dmg` arm64](https://github.com/wnzai/magpie-rust/releases/download/v0.6.0/kestrel-desktop-macos-arm64.dmg) | [`.msi`](https://github.com/wnzai/magpie-rust/releases/download/v0.6.0/kestrel-desktop-windows-x64.msi) · [`.exe`](https://github.com/wnzai/magpie-rust/releases/download/v0.6.0/kestrel-desktop-windows-x64.exe) | [`.AppImage`](https://github.com/wnzai/magpie-rust/releases/download/v0.6.0/kestrel-desktop-linux-x64.AppImage) · [`.deb`](https://github.com/wnzai/magpie-rust/releases/download/v0.6.0/kestrel-desktop-linux-x64.deb) | [`.apk`](https://github.com/wnzai/magpie-rust/releases/download/v0.6.0/kestrel-android-v0.6.0-vc9-release.apk) |
+| [CLI `.tar.gz`](https://github.com/wnzai/magpie-rust/releases/download/v0.6.0/macos-arm64.tar.gz) | [CLI `.zip`](https://github.com/wnzai/magpie-rust/releases/download/v0.6.0/windows-x86_64.zip) | [CLI `.tar.gz`](https://github.com/wnzai/magpie-rust/releases/download/v0.6.0/linux-x86_64.tar.gz) | [`SHA256SUMS.txt`](https://github.com/wnzai/magpie-rust/releases/download/v0.6.0/SHA256SUMS.txt) |
 
 > [!NOTE]
-> **일시정지 시뮬레이션과 실제 요청 구분:** [웹사이트의 일시정지/재개 인터랙티브 데모](https://wnzai.github.io/kestrel/?lang=ko#live-demo)(및 위 데스크톱 스크린샷의 mock 상태 데이터)는 순수 시뮬레이션으로, 내 컴퓨터에 연결하거나 외부 요청을 보내지 않습니다. 로컬 `127.0.0.1:8787`에서 `kestrel`을 실행하면 **허용된 실제 요청**은 클라이언트의 API 키(`x-api-key` 또는 `Authorization`) 그대로 설정한 업스트림에 전달되고, **예산 초과·중복·일시정지 중 요청**은 업스트림을 호출하지 않고 로컬에서 거부됩니다.
-
-[웹사이트](https://wnzai.github.io/kestrel/?lang=ko) · [빠른 시작](#start) · [Kestrel Desktop](#desktop) · [문제 해결](#help) · [성능 측정](#performance) · [릴리스](https://github.com/wnzai/kestrel/releases) · [토론](https://github.com/wnzai/kestrel/discussions) · [변경 이력](CHANGELOG.md) · [기여 안내](CONTRIBUTING.md) · [보안 정책](SECURITY.md)
+> **솔직한 안내:** 웹사이트 콘솔과 위 스크린샷은 시뮬레이션 또는 모의 데이터이며 컴퓨터에 연결하지 않습니다. 오버헤드 수치는 v0.5.0 로컬 모의 기준입니다. 호환성을 위해 CLI 바이너리, 설정 디렉터리, 백업 확장자는 `kestrel` 이름을 유지합니다.
 
 ## [Magpie](https://github.com/yetone/magpie)보다 범위를 좁힌 이유
 
@@ -118,7 +111,7 @@ kestrel serve --anthropic-upstream http://127.0.0.1:8081 --openai-upstream http:
 Linux x86_64 · macOS arm64 — 최신 릴리스를 .sha256으로 검증하고 ~/.local/bin에 설치합니다.
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/wnzai/kestrel/main/scripts/install.sh | sh
+curl -fsSL https://raw.githubusercontent.com/wnzai/magpie-rust/main/scripts/install.sh | sh
 kestrel --version
 ```
 
@@ -126,7 +119,7 @@ kestrel --version
 
 Windows x86_64 — ZIP과 .sha256을 내려받아 Get-FileHash로 검증하세요. [배포 안내](docs/deployment.md#install-a-github-release)
 
-안정 버전 Rust와 Cargo로 소스 빌드 — `cargo install --locked --git https://github.com/wnzai/kestrel`
+안정 버전 Rust와 Cargo로 소스 빌드 — `cargo install --locked --git https://github.com/wnzai/magpie-rust`
 
 ### 2. 설정 및 시작
 
@@ -172,7 +165,7 @@ model = "gpt-5.5"
 model_provider = "kestrel"
 
 [model_providers.kestrel]
-name = "Kestrel"
+name = "Magpie-Rust"
 base_url = "http://127.0.0.1:8787/v1"
 env_key = "OPENAI_API_KEY"
 wire_api = "responses"
@@ -193,7 +186,7 @@ OPENCODE_CONFIG=~/.config/kestrel/opencode.json opencode
   "provider": {
     "kestrel": {
       "npm": "@ai-sdk/openai-compatible",
-      "name": "Kestrel",
+      "name": "Magpie-Rust",
       "options": { "baseURL": "http://127.0.0.1:8787/v1", "apiKey": "{env:OPENAI_API_KEY}" },
       "models": { "gpt-5.5": { "name": "gpt-5.5" } }
     }
@@ -221,7 +214,7 @@ Codex와 OpenCode에는 `kestrel init --model <name>`으로 업스트림이 지�
 Compose는 호스트 루프백(127.0.0.1:8787)에만 포트를 엽니다. 컨테이너에서 연결 가능한 업스트림을 지정하세요. 외부 공개 전에는 인증과 TLS를 추가하세요.
 
 ```sh
-git clone https://github.com/wnzai/kestrel.git && cd kestrel
+git clone https://github.com/wnzai/magpie-rust.git && cd kestrel
 KESTREL_UPSTREAM=https://api.anthropic.com docker compose up --build
 curl --fail http://127.0.0.1:8787/healthz
 ```
@@ -230,16 +223,16 @@ curl --fail http://127.0.0.1:8787/healthz
 
 <a id="desktop"></a>
 
-## Kestrel Desktop
+## Magpie-Rust Desktop
 
 [`app/`](app/) — Tauri 2에서 같은 kestrel 실행 파일을 시작하거나 중지하고 kestrel init과 같은 설정을 저장합니다. 연결 명령을 복사하고 한도와 중복 감지 기간을 조정할 수 있습니다. 대시보드는 매초 GET /kestrel/status로 작업별 한도, 연결 상태, p50/p99 지연 시간과 최근 요청을 확인합니다. 차단된 요청은 사유와 함께 빨간색으로 표시합니다. 시스템 테마를 따르며 상단에서 8개 언어를 선택할 수 있습니다.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/app-dashboard-dark.png" />
-  <img src="docs/screenshots/app-dashboard-light.png" alt="Kestrel Desktop · 대시보드" width="900" />
+  <img src="docs/screenshots/app-dashboard-light.png" alt="Magpie-Rust Desktop · 대시보드" width="900" />
 </picture>
 
-[Kestrel Desktop v0.6.0](https://github.com/wnzai/kestrel/releases/tag/v0.6.0) · macOS arm64 (`.dmg`) · Windows x64 (`.msi`, `.exe`) · Linux x64 (`.AppImage`, `.deb`)
+[Magpie-Rust Desktop v0.6.0](https://github.com/wnzai/magpie-rust/releases/tag/v0.6.0) · macOS arm64 (`.dmg`) · Windows x64 (`.msi`, `.exe`) · Linux x64 (`.AppImage`, `.deb`)
 
 설치 파일에 서명이 없어 macOS Gatekeeper와 Windows SmartScreen에서 경고가 표시될 수 있습니다.
 
@@ -275,11 +268,11 @@ cd app && npm ci && npx tauri build
 | `kestrel: no upstream configured. Run kestrel init --upstream <URL> ...` | 설정이 없습니다. `kestrel init --upstream <URL>` · `KESTREL_UPSTREAM` |
 | `kestrel: 127.0.0.1:8787 is already in use, probably by another kestrel ...` | 포트가 사용 중입니다. 기존 프로세스를 중지하거나 포트와 클라이언트 URL을 변경하세요. `--listen 127.0.0.1:<port>` |
 | `drop the trailing /v1: clients already send /v1/... paths` | 끝의 `/v1`을 제거하세요. `--upstream` |
-| `upstream_unreachable` · stderr → `502 Kestrel: could not connect to the upstream ...` | 업스트림을 시작하거나 URL을 수정하세요. 재시도 예시 `--upstream` · `--retries 2 --max-attempts 3` |
-| `400 Kestrel: request body is N bytes, over the per-request limit of 1048576 ...` | 대화를 요약하거나 한도를 늘리세요(Claude Code 첫 요청만 약 90 KB). `--max-request-bytes` ≤ 64 MiB |
-| `400 Kestrel: this task already used its 32 requests ...` / `... over its limit of ...` | 작업 한도를 소진했습니다. 새 ID를 쓰거나 한도를 늘리세요. `X-Kestrel-Task-Id` · `--max-task-requests` / `--max-task-input-bytes` |
-| `400 Kestrel: identical request #4 inside the duplicate window ...` | 2초 안에 같은 본문이 4번 전송됐습니다. 재시도 루프를 점검하고 한도를 높이거나 검사를 끄세요. `--max-identical-requests` / `--duplicate-window-ms 0` |
-| `400 Kestrel: X-Kestrel-Task-Id must be sent once, as 1-64 characters ...` | 헤더 값과 중복 여부를 확인하세요. `X-Kestrel-Task-Id` · 1–64 · `A-Za-z0-9._-` |
+| `upstream_unreachable` · stderr → `502 Magpie-Rust: could not connect to the upstream ...` | 업스트림을 시작하거나 URL을 수정하세요. 재시도 예시 `--upstream` · `--retries 2 --max-attempts 3` |
+| `400 Magpie-Rust: request body is N bytes, over the per-request limit of 1048576 ...` | 대화를 요약하거나 한도를 늘리세요(Claude Code 첫 요청만 약 90 KB). `--max-request-bytes` ≤ 64 MiB |
+| `400 Magpie-Rust: this task already used its 32 requests ...` / `... over its limit of ...` | 작업 한도를 소진했습니다. 새 ID를 쓰거나 한도를 늘리세요. `X-Kestrel-Task-Id` · `--max-task-requests` / `--max-task-input-bytes` |
+| `400 Magpie-Rust: identical request #4 inside the duplicate window ...` | 2초 안에 같은 본문이 4번 전송됐습니다. 재시도 루프를 점검하고 한도를 높이거나 검사를 끄세요. `--max-identical-requests` / `--duplicate-window-ms 0` |
+| `400 Magpie-Rust: X-Kestrel-Task-Id must be sent once, as 1-64 characters ...` | 헤더 값과 중복 여부를 확인하세요. `X-Kestrel-Task-Id` · 1–64 · `A-Za-z0-9._-` |
 
 <a id="performance"></a>
 
@@ -291,7 +284,7 @@ Apple M5 (10코어) · macOS 26.5 · 4 KiB + `x-api-key` · 22 × Anthropic SSE
 
 **v0.4.x · 2026-12-22** · [v0.6.0 ↗](docs/releases/v0.6.0.md#local-verification)
 
-| API | p50 직접 연결 | p50 Kestrel | p99 직접 연결 | p99 Kestrel | 처리량 (직접 연결) | 처리량 (Kestrel) |
+| API | p50 직접 연결 | p50 Magpie-Rust | p99 직접 연결 | p99 Magpie-Rust | 처리량 (직접 연결) | 처리량 (Magpie-Rust) |
 | --- | --- | --- | --- | --- | --- | --- |
 | JSON | 35 µs | 87 µs (+51 µs) | 67 µs | 108 µs (+41 µs) | 39,300 req/s | 15,300 req/s |
 | SSE | 201 µs | 285 µs (+82 µs) | 258 µs | 329 µs (+69 µs) | 23,000 req/s | 7,400 req/s |

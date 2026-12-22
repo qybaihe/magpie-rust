@@ -10,13 +10,13 @@
 <meta name="theme-color" content="#FBF7F1" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0F1620" media="(prefers-color-scheme: dark)">
 <meta name="color-scheme" content="dark light">
-<meta property="og:title" content="Kestrel v0.6.0 · Ultra-light Rust gateway for Claude Code, OpenAI Codex &amp; OpenCode">
+<meta property="og:title" content="Magpie-Rust v0.6.0 · Ultra-light Rust gateway for Claude Code, OpenAI Codex &amp; OpenCode">
 <meta property="og:description" content="Lightweight single-binary alternative to Magpie: OpenAI ↔ Anthropic bridges, per-task budgets, anti-loop blocking, safe idempotent 503 failover, reversible .kestrel.bak wiring, and remote phone pause.">
-<meta property="og:image" content="https://wnzai.github.io/kestrel/social-preview.png?v=051-2">
+<meta property="og:image" content="https://wnzai.github.io/magpie-rust/social-preview.png?v=051-2">
 <meta property="og:image:width" content="1280">
 <meta property="og:image:height" content="640">
 <meta name="twitter:card" content="summary_large_image">
-<title>Kestrel v0.6.0 · Ultra-light local Rust gateway for Claude Code, OpenAI Codex &amp; OpenCode</title>
+<title>Magpie-Rust v0.6.0 · Ultra-light local Rust gateway for Claude Code, OpenAI Codex &amp; OpenCode</title>
 <style>
 :root {
   --bg: #0F1620; --panel: #17212C; --panel-soft: #121B25; --line: #2C3A49; --text: #F5E6CF; --muted: #A9B4BF;
@@ -55,13 +55,6 @@ pre { background: var(--panel); border: 1px solid var(--line); border-radius: 10
 .skip:focus { left: .5rem; }
 .wrap { width: min(70rem, 100% - 2rem); margin-inline: auto; }
 
-header.top {
-  position: sticky; top: 0; z-index: 10;
-  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem 1.25rem;
-  padding: .8rem 1rem; border-bottom: 1px solid var(--line); border-radius: 0 0 18px 18px;
-  background: color-mix(in srgb, var(--bg) 86%, transparent);
-  backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
-}
 .brand { display: inline-flex; align-items: center; gap: .55rem; font-weight: 700; font-size: 1.1rem; color: var(--text); text-decoration: none; }
 .brand img { display: block; border-radius: 7px; }
 header nav { display: flex; flex-wrap: wrap; gap: .35rem 1rem; }
@@ -69,7 +62,6 @@ header nav a { color: var(--muted); text-decoration: none; font-size: .92rem; pa
 header nav a:hover { color: var(--amber); }
 select { font: inherit; font-size: .9rem; color: var(--text); background: var(--panel); min-height: 2.5rem; padding: .35rem .65rem; border-radius: .6rem; border: 1px solid var(--line); cursor: pointer; }
 
-.hero { padding: clamp(1.5rem, 4vw, 3rem) 0 1.75rem; }
 .hero-head { text-align: center; max-width: 52rem; margin: 0 auto 1.25rem; }
 .eyebrow { font: 600 .8rem var(--mono); letter-spacing: .1em; color: var(--muted); margin: 0; }
 h1 { font-size: clamp(1.85rem, 4.4vw, 3.1rem); letter-spacing: -.035em; line-height: 1.15; margin: .45rem auto .8rem; text-wrap: balance; }
@@ -293,7 +285,7 @@ footer p { margin: .25rem 0; }
 @media (max-width: 56rem) {
   .steps-grid { grid-template-columns: 1fr; }
   .demo-shell { grid-template-columns: 1fr; }
-  header.top { position: static; border-radius: 0; padding: .7rem 0; }
+  header.top { position: static; }
   header.top nav { order: 3; width: 100%; gap: .25rem .85rem; }
   .numbers { grid-template-columns: repeat(2, 1fr); }
   .numbers .card { padding: 1rem; }
@@ -317,58 +309,365 @@ footer p { margin: .25rem 0; }
   section { padding-block: 2rem; }
   header select { max-width: 48%; }
 }
+/* ---- industrial console redesign ---- */
+:root { --ink: #14110E; --paper: #F4EFE6; --rule: #D9D0C1; --hot: #E23D2B; --hot-deep: #B42318; --amber2: #E0882F; --ok: #1F8A4C; --slab: #14110E; --slab-text: #F4EFE6; --mono: "SF Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+@media (prefers-color-scheme: dark) {
+  :root { --ink: #F4EFE6; --paper: #14110E; --rule: #2C2823; --slab: #1E1A16; }
+}
+body { background:
+  radial-gradient(1200px 500px at 80% -10%, color-mix(in srgb, var(--hot) 14%, transparent), transparent 60%),
+  var(--bg); }
+header.top { position: sticky; top: 0; z-index: 10; border-bottom: 1px solid var(--line); background: color-mix(in srgb, var(--bg) 84%, transparent); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); }
+.top-inner { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem 1.1rem; padding: .6rem 0; }
+.brand { font-size: 1rem; letter-spacing: -.02em; }
+.top-actions { margin-left: auto; display: flex; align-items: center; gap: .55rem; }
+.gh { display: inline-flex; align-items: center; gap: .4rem; min-height: 2.4rem; padding: .3rem .8rem; border-radius: 8px; border: 1px solid var(--line); color: var(--text); text-decoration: none; font-weight: 650; font-size: .88rem; }
+
+.hero { display: grid; gap: 2rem; padding: clamp(1.6rem, 4vw, 3rem) 0 1.5rem; }
+.overline { font: 650 .78rem/1 var(--mono); letter-spacing: .14em; color: var(--muted); margin: 0 0 .8rem; display: flex; align-items: center; gap: .6rem; }
+.overline i { font-style: normal; opacity: .5; }
+.led { width: .55rem; height: .55rem; border-radius: 50%; background: var(--ok); box-shadow: 0 0 0 4px color-mix(in srgb, var(--ok) 25%, transparent); }
+.hero h1 { font-size: clamp(3.4rem, 9vw, 6.6rem); letter-spacing: -.055em; line-height: .9; margin: 0; font-weight: 780; }
+.hero h1 span { color: var(--hot); }
+.tagline { margin: 1rem 0 .3rem; font-size: clamp(1.15rem, 2.4vw, 1.7rem); letter-spacing: -.03em; font-weight: 650; }
+.tagline b { font-weight: 750; }
+.tagline .hot { color: var(--hot); }
+.hero .lead { max-width: 46rem; margin: .5rem 0 1.2rem; font-size: 1.05rem; }
+.install-bar { display: flex; align-items: center; gap: .6rem; width: min(44rem, 100%); padding: .4rem .4rem .4rem .9rem; background: var(--slab); color: var(--slab-text); border-radius: 10px; }
+.install-bar .prompt { font-family: var(--mono); font-weight: 700; color: var(--hot); }
+.install-bar code { flex: 1; background: none; border: 0; padding: 0; color: inherit; overflow-x: auto; white-space: nowrap; font-size: .82rem; }
+.copy-btn { appearance: none; border: 0; background: var(--hot); color: #fff; font: 700 .84rem/1 var(--mono); letter-spacing: .04em; border-radius: 7px; min-height: 2.4rem; padding: 0 .9rem; cursor: pointer; white-space: nowrap; }
+.cta-row { margin-top: 1rem; }
+.btn.ghost { background: transparent; }
+.btn.warn { color: var(--hot-deep); border-color: color-mix(in srgb, var(--hot) 55%, var(--line)); }
+@media (prefers-color-scheme: dark) { .btn.warn { color: #FF8A7A; } }
+.readout { display: grid; grid-template-columns: repeat(4, max-content); gap: 1.4rem; margin: 1.4rem 0 0; }
+.readout div { border-top: 2px solid var(--ink); padding-top: .35rem; }
+.readout dt { font: 600 .7rem var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.readout dd { margin: .1rem 0 0; font: 700 1.55rem/1.1 var(--mono); letter-spacing: -.03em; }
+.readout small { font-size: .7rem; margin-left: .15rem; color: var(--muted); }
+.fine { margin: .6rem 0 0; font-size: .8rem; color: var(--muted); }
+
+/* console */
+.console { background: var(--slab); color: var(--slab-text); border: 1px solid #ffffff14; border-radius: 16px; padding: .8rem 1rem .8rem; box-shadow: 0 30px 70px #0005; }
+.console-bar { display: flex; align-items: center; gap: .7rem; padding-bottom: .7rem; border-bottom: 1px solid #ffffff1f; }
+.console-title { font: 700 .82rem var(--mono); letter-spacing: .08em; }
+.sim-tag { font: 700 .66rem var(--mono); letter-spacing: .1em; color: #14110E; background: var(--amber2); border-radius: 4px; padding: .12rem .4rem; }
+.state-pill { margin-left: auto; font: 700 .8rem var(--mono); color: #4ADE80; }
+.state-pill.paused { color: #F87171; }
+
+.lane { display: grid; grid-template-columns: auto 1fr auto 1fr auto; align-items: center; gap: .6rem; padding: .9rem .2rem; }
+.node { border: 1px solid #ffffff2e; border-radius: 8px; padding: .4rem .6rem; min-width: 6.5rem; }
+.node b { display: block; font: 700 .72rem var(--mono); letter-spacing: .1em; }
+.node small { font: .72rem var(--mono); color: #ffffffa6; }
+.node.core { border-color: var(--hot); background: #E23D2B14; }
+.wire { position: relative; height: 4px; background: #ffffff1f; border-radius: 2px; overflow: hidden; }
+.track { position: absolute; inset: 0 auto 0 0; width: 0; background: #4ADE80; }
+.track.blocked { background: #F87171; }
+.track.go { animation: sweep .55s ease-out; }
+@keyframes sweep { from { width: 0; } to { width: 100%; } }
+@media (prefers-reduced-motion: reduce) { .track.go { animation: none; width: 100%; } }
+
+.console-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: .8rem; }
+.panel { border: 1px solid #ffffff1f; border-radius: 12px; padding: .9rem; }
+.c-label { display: flex; justify-content: space-between; font: 700 .7rem var(--mono); letter-spacing: .1em; color: #ffffffa6; margin: .7rem 0 .4rem; }
+.c-label:first-child { margin-top: 0; }
+.clients { list-style: none; padding: 0; margin: 0; display: grid; gap: .35rem; }
+.clients li { display: flex; align-items: center; justify-content: space-between; gap: .5rem; padding: .35rem .55rem; border: 1px solid #ffffff1f; border-radius: 8px; }
+.clients b { display: block; font-size: .88rem; }
+.clients small { font: .7rem var(--mono); color: #ffffff8c; }
+.toggle { position: relative; width: 2.4rem; height: 1.35rem; border-radius: 999px; border: 0; background: #ffffff2e; padding: 0; cursor: pointer; }
+.toggle::after { content: ""; position: absolute; top: .15rem; left: .15rem; width: 1.05rem; height: 1.05rem; border-radius: 50%; background: #fff; transition: transform .12s ease; }
+.toggle[aria-pressed="true"] { background: #1F8A4C; }
+.toggle[aria-pressed="true"]::after { transform: translateX(.95rem); }
+.c-hint { margin: .4rem 0 0; font-size: .78rem; color: #ffffff8c; }
+.bridge { display: flex; flex-wrap: wrap; gap: .35rem; }
+.seg { appearance: none; border: 1px solid #ffffff2e; background: transparent; color: #ffffffb3; border-radius: 7px; padding: .4rem .6rem; font: 650 .8rem var(--mono); cursor: pointer; }
+.seg[aria-pressed="true"] { background: var(--slab-text); color: #14110E; border-color: var(--slab-text); }
+.mono { font-family: var(--mono); }
+.meter.segmented { display: grid; grid-template-columns: repeat(8, 1fr); gap: 4px; height: 16px; }
+.meter.segmented i { display: block; background: #ffffff26; border: 1px solid #ffffff1f; border-radius: 2px; }
+.meter.segmented i.on { background: #4ADE80; }
+.meter.segmented i.warn { background: var(--amber2); }
+.meter.segmented i.full { background: #F87171; }
+
+.breaker { appearance: none; display: grid; place-items: center; width: 100%; height: 9.5rem; border-radius: 14px; border: 1px solid #ffffff2e; background: radial-gradient(circle at 50% 40%, #2a221c, #0d0b09 75%); cursor: pointer; }
+.breaker-cap { display: grid; place-items: center; width: 7.2rem; height: 7.2rem; border-radius: 50%; background: radial-gradient(circle at 50% 38%, #ff5a45, var(--hot-deep) 70%); box-shadow: 0 8px 0 #5c120c, 0 14px 24px #000a, inset 0 -6px 10px #0005; transition: transform .08s ease, box-shadow .08s ease; }
+.breaker-word { font: 800 .95rem var(--mono); letter-spacing: .14em; color: #fff; }
+.breaker:active .breaker-cap, .breaker[aria-pressed="true"] .breaker-cap { transform: translateY(6px); box-shadow: 0 2px 0 #5c120c, 0 6px 14px #000a, inset 0 -3px 8px #0006; }
+.breaker[aria-pressed="true"] .breaker-cap { background: radial-gradient(circle at 50% 38%, #6b6b6b, #2e2e2e 72%); box-shadow: 0 2px 0 #111, inset 0 -4px 8px #0008; }
+.breaker-panel .c-actions { margin-top: .8rem; }
+
+.c-log { list-style: none; padding: 0; margin: .8rem 0 0; display: grid; gap: .3rem; max-height: 13rem; overflow: auto; }
+.c-log li { display: grid; grid-template-columns: 5.2rem auto 1fr; align-items: center; gap: .55rem; padding: .4rem .6rem; border-radius: 7px; background: #ffffff0d; font-size: .84rem; }
+.c-log .code { font: 800 .74rem var(--mono); padding: .1rem .35rem; border-radius: 4px; text-align: center; }
+.c-log .ok { background: #14532d; color: #86EFAC; }
+.c-log .block { background: #7f1d1d; color: #FECACA; }
+.c-log .gate { background: #78350f; color: #FDE68A; }
+.c-log .detail { color: #ffffffa6; }
+.console code, .agent-box code { background: none; border: 0; padding: 0; color: inherit; font-size: .8rem; }
+.console .btn { background: transparent; color: var(--slab-text); border-color: #ffffff3d; }
+.console .btn:hover { border-color: var(--hot); }
+.console .btn.warn { color: #FF8A7A; border-color: #E23D2B99; }
+.console .btn.ghost { color: #ffffffa6; }
+.c-foot { margin: .6rem 0 0; font-size: .75rem; color: #ffffff73; }
+
+.section-head { max-width: 52rem; margin: 0 0 1.5rem; }
+.section-lead { color: var(--muted); margin: 0; }
+.showcase { padding-block: 1rem 0; }
+.showcase img { width: 100%; height: auto; display: block; border: 1px solid var(--line); border-radius: 14px; }
+
+.cols3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+.col { padding: 1.4rem 1.3rem; background: var(--panel); border-right: 1px solid var(--line); }
+.col:last-child { border-right: 0; }
+.col-tag { font: 750 .72rem var(--mono); letter-spacing: .12em; }
+.col h3 { margin: .5rem 0 .8rem; font-size: 1.25rem; letter-spacing: -.03em; }
+.col ul { margin: 0; padding: 0; list-style: none; display: grid; gap: .6rem; }
+.col li { font-size: .92rem; color: var(--muted); padding-left: 1.2rem; position: relative; }
+.col li::before { position: absolute; left: 0; font-weight: 800; }
+.pain { background: color-mix(in srgb, var(--hot) 7%, var(--panel)); }
+.pain .col-tag { color: var(--hot); } .pain li::before { content: "✕"; color: var(--hot); }
+.guard .col-tag { color: var(--amber2); } .guard li::before { content: "→"; color: var(--amber2); } .guard li { color: var(--text); font-weight: 550; }
+.rust { background: var(--slab); color: var(--slab-text); }
+.rust .col-tag { color: #4ADE80; } .rust h3 { color: var(--slab-text); } .rust li { color: #ffffffc2; } .rust li::before { content: "✓"; color: #4ADE80; }
+
+.dl-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .7rem; }
+.dl { display: grid; gap: .15rem; padding: 1rem 1.05rem; border-radius: 12px; border: 1px solid var(--line); background: var(--panel); color: var(--text); text-decoration: none; }
+.dl:hover { border-color: var(--hot); }
+.dl svg { margin-bottom: .3rem; }
+.dl b { font-size: 1.05rem; } .dl span { color: var(--muted); font-size: .82rem; }
+.dl[aria-current="true"] { border-color: var(--hot); box-shadow: inset 3px 0 0 var(--hot); }
+.caption { text-align: center; }
+
+.agent-card { display: grid; grid-template-columns: minmax(0, .7fr) minmax(0, 1.3fr); gap: 1.4rem; align-items: center; border: 1px solid var(--line); border-left: 4px solid var(--hot); border-radius: 14px; background: var(--panel); padding: clamp(1.1rem, 3vw, 1.8rem); }
+.agent-box { background: var(--slab); color: var(--slab-text); border-radius: 10px; padding: 1rem 1.05rem; display: grid; gap: .7rem; justify-items: start; }
+.agent-box p { margin: 0; font-size: .92rem; }
+
+@media (max-width: 68rem) {
+  .console-grid, .agent-card { grid-template-columns: 1fr; }
+  .cols3 { grid-template-columns: 1fr; }
+  .col { border-right: 0; border-bottom: 1px solid var(--line); }
+  .dl-grid { grid-template-columns: repeat(2, 1fr); }
+  .readout { grid-template-columns: repeat(2, max-content); }
+  .lane { grid-template-columns: 1fr; }
+  .wire { height: 18px; }
+}
+@media (max-width: 42rem) {
+  .install-bar { flex-wrap: wrap; }
+  .install-bar code { flex-basis: 100%; }
+  .c-log li { grid-template-columns: auto 1fr; }
+  .c-log .detail { grid-column: 1 / -1; }
+  .top-actions { margin-left: 0; }
+}
 </style>
-</head>
 <body>
 <a class="skip" href="#main"><span data-i18n="skip">Skip to content</span></a>
-<header class="wrap top">
-  <a class="brand" href="./"><img src="logo-mark.svg" width="32" height="32" alt=""> Kestrel</a>
-  <nav>
-    <a href="#start"><span data-i18n="navStart">Get started</span></a>
-    <a href="#live-demo"><span data-i18n="navDemo">Demo</span></a>
-    <a href="#desktop">Desktop</a>
-    <a href="#install"><span data-i18n="install">Install</span></a>
-    <a href="#cli">CLI</a>
-  </nav>
-  <select id="language" aria-label="Language">
-    <option value="en" lang="en">English</option>
-    <option value="zh-CN" lang="zh-CN">简体中文</option>
-    <option value="zh-TW" lang="zh-TW">繁體中文</option>
-    <option value="ja" lang="ja">日本語</option>
-    <option value="ko" lang="ko">한국어</option>
-    <option value="es" lang="es">Español</option>
-    <option value="de" lang="de">Deutsch</option>
-    <option value="fr" lang="fr">Français</option>
-  </select>
+<header class="top">
+  <div class="wrap top-inner">
+    <a class="brand" href="./"><img src="logo-mark.svg" width="30" height="30" alt=""> Magpie-Rust</a>
+    <nav>
+      <a href="#live-demo"><span data-i18n="navDemo">Demo</span></a>
+      <a href="#why"><span data-i18n="navWhy">Why</span></a>
+      <a href="#download"><span data-i18n="navDownload">Download</span></a>
+      <a href="#install"><span data-i18n="install">Install</span></a>
+      <a href="#cli">CLI</a>
+    </nav>
+    <div class="top-actions">
+      <a class="gh" href="https://github.com/wnzai/magpie-rust" aria-label="GitHub"><svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><span>GitHub</span></a>
+      <select id="language" aria-label="Language">
+        <option value="en" lang="en">English</option>
+        <option value="zh-CN" lang="zh-CN">简体中文</option>
+        <option value="zh-TW" lang="zh-TW">繁體中文</option>
+        <option value="ja" lang="ja">日本語</option>
+        <option value="ko" lang="ko">한국어</option>
+        <option value="es" lang="es">Español</option>
+        <option value="de" lang="de">Deutsch</option>
+        <option value="fr" lang="fr">Français</option>
+      </select>
+    </div>
+  </div>
 </header>
 
-<main id="main" class="wrap">
-  <div class="hero" id="start">
-    <div class="hero-head">
-      <p class="eyebrow">KESTREL / 0.6.0 · RUST SINGLE BINARY · MIT</p>
-      <h1><span data-i18n="headline">Ultra-light Rust gateway for Claude Code, OpenAI Codex &amp; OpenCode.</span></h1>
-      <p class="lead"><span data-i18n="intro">Lightweight single-binary Rust alternative to Magpie: OpenAI ↔ Anthropic bridges, per-task budgets, anti-loop blocking, safe idempotent 503 failover, reversible .kestrel.bak wiring, and remote phone pause.</span></p>
-      <p class="hero-stats">
-        <span>3.90 MiB</span> · <span>3.8 MiB RAM</span> · <span>+61 / +91 µs p50</span> · <a href="#verified" data-i18n="statsNote">v0.5.0 local mock ↗</a>
-      </p>
+<main id="main">
+  <section class="hero wrap" id="top">
+    <div class="hero-copy">
+      <p class="overline"><span class="led"></span>MAGPIE-RUST <i>//</i> v0.6.0 <i>//</i> LOCAL GATEWAY <i>//</i> MIT</p>
+      <h1>Magpie<span>-</span>Rust</h1>
+      <p class="tagline"><b>One binary.</b> <b>Two protocols.</b> <b class="hot">Zero runaway bills.</b></p>
+      <p class="lead"><span data-i18n="headline">Stop letting a looping Claude Code, Codex or OpenCode session drain your API bill. Magpie, stripped to the bone and forged in pure Rust: local blocking in microseconds, OpenAI ↔ Anthropic bridging both ways, one command to wire and restore, and a phone button that kills it on the spot.</span></p>
+      <div class="install-bar" role="group" aria-label="Install">
+        <span class="prompt" aria-hidden="true">$</span>
+        <code id="install-cmd">curl -fsSL https://raw.githubusercontent.com/wnzai/magpie-rust/v0.6.0/scripts/install.sh | sh -s -- v0.6.0</code>
+        <button type="button" id="copy" class="copy-btn"><span data-i18n="copyInstall">Copy</span></button>
+      </div>
+      <div class="cta-row">
+        <a class="btn primary" data-dl-primary href="https://github.com/wnzai/magpie-rust/releases/download/v0.6.0/kestrel-desktop-macos-arm64.dmg">Download Desktop v0.6.0</a>
+        <a class="btn" href="#download"><span data-i18n="navDownload">Download</span> · macOS / Windows / Linux / Android</a>
+        <a class="btn ghost" href="https://github.com/wnzai/magpie-rust">★ GitHub</a>
+      </div>
+      <p class="meta-note" data-dl-meta></p>
+      <dl class="readout" aria-label="v0.5.0 local mock baseline">
+        <div><dt data-i18n="binary">Binary</dt><dd>3.90<small>MiB</small></dd></div>
+        <div><dt>RAM · <span data-i18n="idle">idle</span></dt><dd>3.8<small>MiB</small></dd></div>
+        <div><dt>JSON p50</dt><dd>+61<small>µs</small></dd></div>
+        <div><dt>SSE p50</dt><dd>+91<small>µs</small></dd></div>
+      </dl>
+      <p class="fine"><a href="#verified" data-i18n="statsNote">v0.5.0 local mock baseline ↗</a></p>
     </div>
 
-    <ul class="hero-pills" aria-label="Key capabilities">
-      <li data-i18n="pillBridge">OpenAI ↔ Anthropic bidirectional bridges</li>
-      <li data-i18n="pillBudget">Per-task budgets &amp; anti-loop blocking</li>
-      <li data-i18n="pillFailover">Safe idempotent 503 failover</li>
-      <li data-i18n="pillWiring">1-click reversible wiring (.kestrel.bak)</li>
-      <li data-i18n="pillControl">Desktop tray + phone remote pause</li>
-    </ul>
+    <!-- INTERACTIVE GATEWAY CONSOLE (local simulation only, zero network calls) -->
+    <div class="console" id="live-demo" aria-labelledby="demo-heading">
+      <div class="console-bar">
+        <span class="console-title" id="demo-heading">MAGPIE-RUST · 127.0.0.1:8787</span>
+        <span class="sim-tag" data-i18n="demoTag">SIMULATED</span>
+        <span class="state-pill" id="c-state">● Running</span>
+      </div>
 
+      <div class="lane" id="c-lane" aria-hidden="true">
+        <div class="node"><b>AGENT</b><small id="c-from">claude · codex</small></div>
+        <div class="wire"><div class="track" id="c-track"></div></div>
+        <div class="node core"><b>GATE</b><small id="c-mode">pass-through</small></div>
+        <div class="wire"><div class="track" id="c-track2"></div></div>
+        <div class="node"><b>UPSTREAM</b><small id="c-to">api</small></div>
+      </div>
+
+      <div class="console-grid">
+        <div class="panel">
+          <p class="c-label" data-i18n="cClients">ONE-CLICK WIRING</p>
+          <ul class="clients">
+            <li><span><b>Claude Code</b><small>/v1/messages</small></span><button type="button" class="toggle" data-client="claude" aria-pressed="true" aria-label="Claude Code"></button></li>
+            <li><span><b>OpenAI Codex</b><small>/v1/responses</small></span><button type="button" class="toggle" data-client="codex" aria-pressed="true" aria-label="OpenAI Codex"></button></li>
+            <li><span><b>OpenCode</b><small>/v1/chat/completions</small></span><button type="button" class="toggle" data-client="opencode" aria-pressed="false" aria-label="OpenCode"></button></li>
+          </ul>
+          <p class="c-hint" data-i18n="cBak">Each connect writes a .kestrel.bak backup. Disconnect restores the original bytes.</p>
+          <p class="c-label" data-i18n="cBridge">PROTOCOL BRIDGE</p>
+          <div class="bridge" role="group">
+            <button type="button" class="seg" data-bridge="pass" aria-pressed="true" data-i18n="cPass">Pass-through</button>
+            <button type="button" class="seg" data-bridge="o2a" aria-pressed="false">OpenAI → Anthropic</button>
+            <button type="button" class="seg" data-bridge="a2o" aria-pressed="false">Anthropic → OpenAI</button>
+          </div>
+          <p class="c-label"><span data-i18n="cBudget">TASK BUDGET · refactor-42</span> <span class="mono" id="c-budget">0 / 8</span></p>
+          <div class="meter segmented" id="c-meter" aria-hidden="true"></div>
+        </div>
+
+        <div class="panel breaker-panel">
+          <p class="c-label"><span data-i18n="cBreaker">PHONE BREAKER</span></p>
+          <button type="button" class="breaker" id="c-pause" aria-pressed="false">
+            <span class="breaker-cap"><span class="breaker-word" id="c-breaker-word">ARMED</span></span>
+          </button>
+          <p class="c-hint" data-i18n="cBreakerHint">Press it. New requests get HTTP 503 locally; in-flight turns finish.</p>
+          <div class="c-actions">
+            <button type="button" class="btn" id="c-send" data-i18n="cSend">Send request</button>
+            <button type="button" class="btn warn" id="c-loop" data-i18n="cLoop">Simulate loop ×4</button>
+            <button type="button" class="btn ghost" id="c-reset" data-i18n="cReset">Reset</button>
+          </div>
+        </div>
+      </div>
+
+      <ol class="c-log" id="c-log" aria-live="polite"></ol>
+      <p class="c-foot"><span data-i18n="demoBadge">INTERACTIVE DEMO · SIMULATED ONLY · NO LOCAL CONNECTION</span> · <span data-i18n="simFootnote">Real behavior: Pause leaves admitted in-flight work running and blocks new requests locally with HTTP 503. Resume restores forwarding immediately.</span></p>
+    </div>
+  </section>
+
+  <section class="wrap showcase" aria-label="Architecture">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="showcase-dark.svg">
+      <img src="showcase-light.svg" width="1200" height="600" alt="Without a gateway, agents loop and hit the upstream directly. With Magpie-Rust, one local binary bridges OpenAI and Anthropic, caps task budgets, blocks loops and can be paused from a phone.">
+    </picture>
+  </section>
+
+  <!-- THREE ADVANTAGE CARDS -->
+  <section id="why" class="wrap">
+    <div class="section-head">
+      <h2 data-i18n="whyTitle">Why developers switch</h2>
+    </div>
+    <div class="cols3">
+      <article class="col pain">
+        <span class="col-tag" data-i18n="col1Tag">THE PROBLEM</span>
+        <h3 data-i18n="col1Title">Direct calls and heavy proxies</h3>
+        <ul>
+          <li data-i18n="col1a">A looping agent bills you until someone notices</li>
+          <li data-i18n="col1b">Each client is locked to its native API</li>
+          <li data-i18n="col1c">Proxy stacks bring catalogs, plugins and services to run</li>
+          <li data-i18n="col1d">Hand-edited client configs are easy to lose</li>
+        </ul>
+      </article>
+      <article class="col guard">
+        <span class="col-tag" data-i18n="col2Tag">ONE-CLICK GUARD</span>
+        <h3 data-i18n="col2Title">Guardrails and two-way bridges</h3>
+        <ul>
+          <li data-i18n="col2a">Per-task request and byte budgets (HTTP 400 with the flag to change)</li>
+          <li data-i18n="col2b">Duplicate-window loop blocking before the upstream sees it</li>
+          <li data-i18n="col2c">OpenAI ↔ Anthropic bridges, fail-closed, isolated keys</li>
+          <li data-i18n="col2d">Tray and phone breaker pause new requests with HTTP 503</li>
+        </ul>
+      </article>
+      <article class="col rust">
+        <span class="col-tag" data-i18n="col3Tag">PURE RUST</span>
+        <h3 data-i18n="col3Title">One binary, nothing lost</h3>
+        <ul>
+          <li data-i18n="col3a">3.90 MiB binary, 3.8 MiB idle RAM, +61 µs JSON p50</li>
+          <li data-i18n="col3b">Forwards upstream model IDs unchanged, no catalog drift</li>
+          <li data-i18n="col3c">connect / disconnect with .kestrel.bak byte-exact restore</li>
+          <li data-i18n="col3d">No telemetry. Runs on 127.0.0.1.</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <!-- DOWNLOAD CARDS -->
+  <section id="download" class="wrap">
+    <div class="section-head">
+      <h2 data-i18n="dlTitle">Download for every platform</h2>
+      <p class="section-lead" data-i18n="artifacts">The installers are unsigned. macOS Gatekeeper and Windows SmartScreen may show warnings.</p>
+    </div>
+    <div class="dl-grid">
+      <a class="dl" data-dl="mac" href="https://github.com/wnzai/magpie-rust/releases/download/v0.6.0/kestrel-desktop-macos-arm64.dmg">
+        <svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9-.1 0-2.7-1-2.7-4.1zM13.9 5c.7-.9 1.2-2 1-3.2-1 0-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.1 1.2.1 2.3-.6 3.1-1.5z"/></svg>
+        <b>macOS</b><span>Apple Silicon · .dmg</span>
+      </a>
+      <a class="dl" data-dl="win" href="https://github.com/wnzai/magpie-rust/releases/download/v0.6.0/kestrel-desktop-windows-x64.msi">
+        <svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 5.5 10.4 4.5v7H3zm0 13 7.4 1v-7H3zm8.4 1.2L21 21v-8.5h-9.6zm0-15.4v7.2H21V3z"/></svg>
+        <b>Windows</b><span>x64 · .msi / .exe</span>
+      </a>
+      <a class="dl" data-dl="linux" href="https://github.com/wnzai/magpie-rust/releases/download/v0.6.0/kestrel-desktop-linux-x64.AppImage">
+        <svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2c-2 0-3.3 1.7-3.3 4.3 0 1.4.4 2.3-.4 3.6-1 1.6-2.8 3.8-2.8 6.6 0 .8.2 1.4.4 1.9-.8.4-1.6 1-1.4 1.8.3 1 2.3.9 3.9 1.6 1.3.6 2.4.4 2.8-.4h1.6c.4.8 1.5 1 2.8.4 1.6-.7 3.6-.6 3.9-1.6.2-.8-.6-1.4-1.4-1.8.2-.5.4-1.1.4-1.9 0-2.8-1.8-5-2.8-6.6-.8-1.3-.4-2.2-.4-3.6C15.3 3.7 14 2 12 2zm-1.3 3.4c.5 0 .8.6.8 1.2s-.2.9-.5 1c-.3-.2-.7-.3-1-.3 0-1 .2-1.9.7-1.9zm2.6 0c.5 0 .8.8.8 1.8l-1 .4c-.1-.2-.3-.4-.3-.9 0-.7.2-1.3.5-1.3z"/></svg>
+        <b>Linux</b><span>x64 · .AppImage / .deb</span>
+      </a>
+      <a class="dl" data-dl="android" href="https://github.com/wnzai/magpie-rust/releases/download/v0.6.0/kestrel-android-v0.6.0-vc9-release.apk">
+        <svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.6 9.5 19.4 6.4a.4.4 0 0 0-.7-.4l-1.8 3.1A11 11 0 0 0 12 8a11 11 0 0 0-4.9 1.1L5.3 6a.4.4 0 1 0-.7.4l1.8 3.1A10 10 0 0 0 1 18h22a10 10 0 0 0-5.4-8.5zM7 15.3a1 1 0 1 1 0-2 1 1 0 0 1 0 2zm10 0a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/></svg>
+        <b>Android</b><span data-i18n="dlAndroid">Phone breaker · signed .apk</span>
+      </a>
+    </div>
+    <p class="caption"><a href="https://github.com/wnzai/magpie-rust/releases/tag/v0.6.0">SHA256SUMS.txt · v0.6.0 ↗</a></p>
+  </section>
+
+  <!-- AI AGENT ONE-LINER -->
+  <section id="agent" class="wrap">
+    <div class="agent-card">
+      <div>
+        <span class="col-tag">🤖 AI AGENT</span>
+        <h2 data-i18n="agentTitle">Let your agent install it</h2>
+        <p class="section-lead" data-i18n="agentLead">Paste this sentence into Claude Code, Codex or OpenCode.</p>
+      </div>
+      <div class="agent-box">
+        <p id="agent-text" data-i18n="agentPrompt">Install Magpie-Rust from github.com/wnzai/magpie-rust, verify the release checksum, ask me for my upstream and client, run kestrel init and kestrel up, connect the closed client, then check /healthz and kestrel doctor without making a paid request.</p>
+        <button type="button" class="copy-btn" id="copy-agent"><span aria-hidden="true">⧉ </span><span data-i18n="copyPrompt">Copy prompt</span></button>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+  <section id="start">
+    <div class="section-head">
+      <h2 data-i18n="startTitle">Get running in a minute</h2>
+    </div>
     <div class="mode-switch-wrap">
       <div class="mode-switch" role="tablist" aria-label="Device setup">
         <button class="mode-btn" id="tab-phone" role="tab" aria-selected="false" aria-controls="panel-phone" data-mode="phone"><span data-i18n="tabPhone">Phone · Pair</span></button>
         <button class="mode-btn" id="tab-desktop" role="tab" aria-selected="true" aria-controls="panel-desktop" data-mode="desktop"><span data-i18n="tabDesktop">Desktop · Install</span></button>
       </div>
     </div>
-
-    <!-- PHONE FIRST-SCREEN PANEL -->
     <div class="onboard-card" id="panel-phone" role="tabpanel" aria-labelledby="tab-phone" hidden>
       <div class="onboard-top">
         <div>
@@ -411,7 +710,7 @@ footer p { margin: .25rem 0; }
 
       <div class="fallback-box">
         <div>
-          <h3 data-i18n="noPcTitle">No computer with Kestrel yet?</h3>
+          <h3 data-i18n="noPcTitle">No computer with Magpie-Rust yet?</h3>
           <p data-i18n="noPcBody">Try the safe Pause &amp; Resume demo below right now, or save the desktop download link to open on macOS, Windows or Linux.</p>
         </div>
         <div class="cta-row" style="margin:0">
@@ -424,7 +723,7 @@ footer p { margin: .25rem 0; }
       <div class="test-pkg-note">
         <span class="badge warn" data-i18n="androidTestBadge">Android APK · Release-signed</span>
         <span data-i18n="androidTestNote">Offline release-signed APK (not a Play Store listing). Verify its .sha256 and pinned certificate fingerprint before sideloading, or use the LAN PWA.</span>
-        <a href="https://github.com/wnzai/kestrel/releases/download/v0.6.0/kestrel-android-v0.6.0-vc9-release.apk" data-i18n="androidTestLink">Download Android APK ↗</a>
+        <a href="https://github.com/wnzai/magpie-rust/releases/download/v0.6.0/kestrel-android-v0.6.0-vc9-release.apk" data-i18n="androidTestLink">Download Android APK ↗</a>
       </div>
     </div>
 
@@ -433,7 +732,7 @@ footer p { margin: .25rem 0; }
       <div class="onboard-top">
         <div>
           <h2 data-i18n="desktopStartTitle">Install for your system, then confirm it is running</h2>
-          <p class="onboard-sub" data-i18n="desktopStartSub">Pick your OS to download Kestrel Desktop v0.6.0 or use the CLI. Verify the gateway locally before connecting clients.</p>
+          <p class="onboard-sub" data-i18n="desktopStartSub">Pick your OS to download Magpie-Rust Desktop v0.6.0 or use the CLI. Verify the gateway locally before connecting clients.</p>
         </div>
         <span class="badge" id="os-detected-badge">v0.6.0</span>
       </div>
@@ -445,18 +744,17 @@ footer p { margin: .25rem 0; }
       </div>
 
       <div class="cta-row">
-        <a class="btn primary" id="os-download-btn" href="https://github.com/wnzai/kestrel/releases/download/v0.6.0/kestrel-desktop-macos-arm64.dmg">Download Desktop v0.6.0</a>
-        <button class="btn" type="button" id="copy">⧉ <span data-i18n="copyInstall">Copy install command</span></button>
+        <a class="btn primary" id="os-download-btn" data-dl-primary href="https://github.com/wnzai/magpie-rust/releases/download/v0.6.0/kestrel-desktop-macos-arm64.dmg">Download Desktop v0.6.0</a>
         <a class="btn subtle" href="#live-demo" data-i18n="tryDemoCta">Try Pause &amp; Resume demo</a>
-        <a class="btn subtle" href="https://github.com/wnzai/kestrel">GitHub ↗</a>
+        <a class="btn subtle" href="https://github.com/wnzai/magpie-rust">GitHub ↗</a>
       </div>
-      <p class="meta-note" id="os-meta-note"></p>
+      <p class="meta-note" id="os-meta-note" data-dl-meta></p>
 
       <div class="steps-grid">
         <div class="step-item">
           <span class="step-num">1</span>
           <h3 data-i18n="verifyStep1Title">Desktop window &amp; tray</h3>
-          <p data-i18n="verifyStep1Body">After opening Kestrel Desktop, confirm the top badge shows Running on 127.0.0.1:8787. Closing the window keeps the tray menu active.</p>
+          <p data-i18n="verifyStep1Body">After opening Magpie-Rust Desktop, confirm the top badge shows Running on 127.0.0.1:8787. Closing the window keeps the tray menu active.</p>
         </div>
         <div class="step-item">
           <span class="step-num">2</span>
@@ -470,67 +768,10 @@ footer p { margin: .25rem 0; }
         </div>
       </div>
     </div>
-  </div>
-
-  <!-- INTERACTIVE PAUSE & RESUME DEMO -->
-  <section id="live-demo" aria-labelledby="demo-heading">
-    <div class="demo-head">
-      <h2 id="demo-heading" data-i18n="demoTitle">See Pause &amp; Resume in action</h2>
-      <span class="badge demo" data-i18n="demoBadge">INTERACTIVE DEMO · SIMULATED ONLY · NO LOCAL CONNECTION</span>
-    </div>
-    <p class="demo-lead" data-i18n="demoLead">Try Kestrel’s actual Companion control surface below. All state is simulated inside this page — it never connects to your computer or sends network requests.</p>
-
-    <div class="demo-shell">
-      <div class="companion-sim" aria-label="Simulated Companion UI">
-        <div class="sim-top">
-          <span class="sim-brand"><img src="logo-mark.svg" width="24" height="24" alt="" style="border-radius:6px"> Kestrel</span>
-          <span class="badge demo" data-i18n="demoTag">DEMO</span>
-        </div>
-        <p class="sim-eyebrow" data-i18n="simLabel">GATEWAY · LAN (SIMULATED)</p>
-        <p class="sim-state is-active" id="sim-state" aria-live="polite">Connected</p>
-
-        <div class="sim-metrics">
-          <div class="sim-row"><span data-i18n="simRoute">Last upstream</span><b>mock.local</b></div>
-          <div class="sim-row"><span data-i18n="simGate">Gate file</span><b id="sim-gate">active 0</b></div>
-          <div class="sim-row"><span data-i18n="simRecent">Recent requests</span><b id="sim-requests">20</b></div>
-          <div class="sim-row"><span data-i18n="simBlocked">Paused blocks</span><b id="sim-blocked">0</b></div>
-        </div>
-
-        <div class="sim-actions">
-          <button class="btn primary" type="button" id="demo-pause" aria-pressed="false"><span data-i18n="demoPause">Pause</span></button>
-          <button class="btn" type="button" id="demo-resume" aria-pressed="true" disabled><span data-i18n="demoResume">Resume</span></button>
-        </div>
-        <div class="sim-secondary">
-          <button class="btn subtle" type="button" id="demo-send"><span data-i18n="demoSend">Send sample request</span></button>
-          <button class="btn subtle" type="button" id="demo-error"><span data-i18n="demoSimError">Simulate control error</span></button>
-        </div>
-
-        <div class="sim-alert" id="sim-alert" role="alert" hidden>
-          <p id="sim-alert-text"></p>
-          <button class="btn" type="button" id="demo-recover"><span data-i18n="demoRecover">Reset gate to active 0</span></button>
-        </div>
-      </div>
-
-      <div class="sim-log-card">
-        <div class="sim-log-head">
-          <h3 data-i18n="simLogTitle">Simulated gateway result</h3>
-          <span class="badge" data-i18n="simLogBadge">127.0.0.1:8787 (mock)</span>
-        </div>
-        <ul class="sim-feed" id="sim-feed" aria-live="polite"></ul>
-        <p class="sim-footnote" data-i18n="simFootnote">Real behavior: Pause leaves admitted in-flight work running and blocks new requests locally with HTTP 503. Resume restores forwarding immediately.</p>
-      </div>
-    </div>
   </section>
 
-  <div class="heroart">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="hero-dark.webp">
-      <img src="hero-light.webp" width="1440" height="810" alt="Claude Code · Codex · OpenCode → Kestrel → API">
-    </picture>
-  </div>
-
   <section id="desktop">
-    <h2>Kestrel Desktop</h2>
+    <h2>Magpie-Rust Desktop</h2>
     <figure class="demo">
       <img src="desktop-demo.gif" width="1060" height="768" alt="Claude Code + Codex · HTTP 503 → 200 → 400">
       <figcaption class="caption" data-i18n="mock">Recorded with a local mock server</figcaption>
@@ -545,73 +786,11 @@ footer p { margin: .25rem 0; }
       <div>
         <p>macOS arm64 (.dmg) · Windows x64 (.msi, .exe) · Linux x64 (.AppImage, .deb)</p>
         <p><span data-i18n="artifacts">The installers are unsigned. macOS Gatekeeper and Windows SmartScreen may show warnings.</span></p>
-        <a class="btn" href="https://github.com/wnzai/kestrel/releases/tag/v0.6.0">Kestrel Desktop v0.6.0 ↗</a>
+        <a class="btn" href="https://github.com/wnzai/magpie-rust/releases/tag/v0.6.0">Magpie-Rust Desktop v0.6.0 ↗</a>
       </div>
-      <a href="app-wizard-light.png"><img src="app-wizard-light.png" data-alt="wizardTitle" alt="Set up Kestrel"></a>
+      <a href="app-wizard-light.png"><img src="app-wizard-light.png" data-alt="wizardTitle" alt="Set up Magpie-Rust"></a>
     </div>
   </section>
-
-  <section id="compare">
-    <h2 data-i18n="compareTitle">How Kestrel compares</h2>
-    <div class="numbers">
-      <div class="card"><strong>3.90 MiB</strong><span data-i18n="binary">Binary</span></div>
-      <div class="card"><strong>+91 µs</strong><span>SSE · p50</span></div>
-      <div class="card"><strong>+61 µs</strong><span>JSON · p50</span></div>
-      <div class="card"><strong>3.8 MiB</strong><span>RAM · <span data-i18n="idle">idle</span></span></div>
-    </div>
-    <p class="caption">macOS arm64 · v0.5.0 mock · 5.6 MiB <span data-i18n="loaded">after load</span> · <a href="https://github.com/wnzai/kestrel/blob/main/docs/releases/v0.6.0.md">v0.6.0 ↗</a></p>
-    <div class="scroll">
-      <table>
-        <thead>
-          <tr>
-            <th scope="col" data-i18n="cmpDim">Capability</th>
-            <th scope="col" data-i18n="cmpManual">Manual 3-client configs</th>
-            <th scope="col" data-i18n="cmpHeavy">Heavy proxy / Magpie</th>
-            <th scope="col" data-i18n="cmpKestrel">Kestrel (local Rust gateway)</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td data-i18n="cmpRow1Dim">Footprint &amp; binary</td>
-            <td data-i18n="cmpRow1Manual">None (3 separate config files)</td>
-            <td data-i18n="cmpRow1Heavy">Full-featured proxy stack (catalog, plugins / MCP Hub)</td>
-            <td data-i18n="cmpRow1Kestrel">Single Rust binary (3.90 MiB, 3.8 MiB idle RAM, +61–91 µs p50 mock)</td>
-          </tr>
-          <tr>
-            <td data-i18n="cmpRow2Dim">Model catalog drift</td>
-            <td data-i18n="cmpRow2Manual">Managed per client</td>
-            <td data-i18n="cmpRow2Heavy">Separate model catalog / classifier can drift</td>
-            <td data-i18n="cmpRow2Kestrel">Zero drift — forwards upstream model IDs &amp; /v1/models unchanged</td>
-          </tr>
-          <tr>
-            <td data-i18n="cmpRow3Dim">OpenAI ↔ Anthropic bridge</td>
-            <td data-i18n="cmpRow3Manual">None (locked to native API)</td>
-            <td data-i18n="cmpRow3Heavy">Catalog-driven multi-provider translation</td>
-            <td data-i18n="cmpRow3Kestrel">Bidirectional Messages ↔ Chat &amp; stateless Responses → Messages (fail-closed, isolated keys)</td>
-          </tr>
-          <tr>
-            <td data-i18n="cmpRow4Dim">Task budgets &amp; anti-loop</td>
-            <td data-i18n="cmpRow4Manual">None (loops hit upstream directly)</td>
-            <td data-i18n="cmpRow4Heavy">Depends on proxy plugins or extra setup</td>
-            <td data-i18n="cmpRow4Kestrel">Built-in request/task caps + duplicate-window blocker (HTTP 400)</td>
-          </tr>
-          <tr>
-            <td data-i18n="cmpRow5Dim">Reversible .kestrel.bak wiring</td>
-            <td data-i18n="cmpRow5Manual">Hand-edit 3 files; easy to lose settings</td>
-            <td data-i18n="cmpRow5Heavy">Manual or proxy-specific client setup</td>
-            <td data-i18n="cmpRow5Kestrel">1-click connect/disconnect with .kestrel.bak backup &amp; byte-exact restore</td>
-          </tr>
-          <tr>
-            <td data-i18n="cmpRow6Dim">Tray &amp; remote kill-switch</td>
-            <td data-i18n="cmpRow6Manual">Stop CLI processes manually</td>
-            <td data-i18n="cmpRow6Heavy">Web dashboard / proxy UI</td>
-            <td data-i18n="cmpRow6Kestrel">Tauri 2 Desktop + tray + LAN HTTPS PWA &amp; signed Android APK pause</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-  </section>
-
   <section id="features">
     <h2><span data-i18n="features">Features</span></h2>
     <div class="grid">
@@ -654,20 +833,20 @@ footer p { margin: .25rem 0; }
       <div>
         <h3>Linux x86_64 · macOS arm64</h3>
         <p><span data-i18n="installer">The installer checks v0.6.0 against .sha256 and installs it in ~/.local/bin.</span></p>
-        <pre><code>curl -fsSL https://raw.githubusercontent.com/wnzai/kestrel/v0.6.0/scripts/install.sh | sh -s -- v0.6.0
+        <pre><code>curl -fsSL https://raw.githubusercontent.com/wnzai/magpie-rust/v0.6.0/scripts/install.sh | sh -s -- v0.6.0
 kestrel init --upstream https://api.anthropic.com
 kestrel serve
 export ANTHROPIC_BASE_URL=http://127.0.0.1:8787
 claude</code></pre>
-        <a class="readme" href="https://github.com/wnzai/kestrel/blob/main/README.md"><span data-i18n="tabSetup">Connect clients</span> · Claude Code / Codex / OpenCode</a>
+        <a class="readme" href="https://github.com/wnzai/magpie-rust/blob/main/README.md"><span data-i18n="tabSetup">Connect clients</span> · Claude Code / Codex / OpenCode</a>
       </div>
       <div>
         <h3>Windows x86_64</h3>
-        <p><a href="https://github.com/wnzai/kestrel/releases/tag/v0.6.0"><span data-i18n="release">Releases</span></a> · <span data-i18n="windows">Download the ZIP and .sha256, then verify with Get-FileHash.</span></p>
+        <p><a href="https://github.com/wnzai/magpie-rust/releases/tag/v0.6.0"><span data-i18n="release">Releases</span></a> · <span data-i18n="windows">Download the ZIP and .sha256, then verify with Get-FileHash.</span></p>
         <h3><span data-i18n="source">Build from source with stable Rust and Cargo</span></h3>
         <pre><code>cargo build --release --locked
 ./target/release/kestrel --version</code></pre>
-        <p><a href="https://github.com/wnzai/kestrel/blob/main/docs/deployment.md"><span data-i18n="guide">Deployment</span></a> · <a href="https://github.com/wnzai/kestrel/blob/main/docs/support-matrix.md"><span data-i18n="platforms">Supported platforms</span></a></p>
+        <p><a href="https://github.com/wnzai/magpie-rust/blob/main/docs/deployment.md"><span data-i18n="guide">Deployment</span></a> · <a href="https://github.com/wnzai/magpie-rust/blob/main/docs/support-matrix.md"><span data-i18n="platforms">Supported platforms</span></a></p>
       </div>
     </div>
     <pre><code>kestrel up
@@ -688,7 +867,7 @@ curl --fail http://127.0.0.1:8787/healthz</code></pre>
 
   <section id="cli">
     <h2>CLI · <span data-i18n="focus">Why a smaller scope than Magpie?</span></h2>
-    <p><span data-i18n="scope">Kestrel forwards model names and /v1/models unchanged. It maintains no catalog that could drift, plugin marketplace, MCP Hub or automatic classifier. One API is enough by default. Override routes by protocol only when needed.</span></p>
+    <p><span data-i18n="scope">Magpie-Rust forwards model names and /v1/models unchanged. It maintains no catalog that could drift, plugin marketplace, MCP Hub or automatic classifier. One API is enough by default. Override routes by protocol only when needed.</span></p>
     <pre><code>kestrel connect all
 kestrel doctor
 kestrel disconnect all</code></pre>
@@ -719,14 +898,14 @@ kestrel serve --max-task-requests 16 --duplicate-window-ms 2000</code></pre>
 
   <section id="companion" class="card" style="display:flex;align-items:center;justify-content:space-around;gap:2rem;flex-wrap:wrap">
     <div style="max-width:29rem">
-      <h2>Kestrel Companion · v0.6.0</h2>
+      <h2>Magpie-Rust Companion · v0.6.0</h2>
       <p style="margin-bottom:.75rem" data-i18n="companion">Bidirectional Chat ↔ Messages and stateless Responses bridges, SSE checks, safe 503 failover, tray controls and a LAN companion. Offline mode keeps the interface only.</p>
       <p style="margin-bottom:.85rem"><span class="badge warn" data-i18n="androidTestBadge">Android APK · Release-signed</span></p>
       <p style="margin-bottom:.85rem" data-i18n="androidTestNote">Offline release-signed APK (not a Play Store listing). Verify its .sha256 and pinned certificate fingerprint before sideloading, or use the LAN PWA.</p>
-      <p><a href="https://github.com/wnzai/kestrel/blob/main/docs/releases/v0.6.0.md">HTTPS · QR · PWA →</a> · <a href="https://github.com/wnzai/kestrel/releases/download/v0.6.0/kestrel-android-v0.6.0-vc9-release.apk" data-i18n="androidTestLink">Download Android APK ↗</a></p>
+      <p><a href="https://github.com/wnzai/magpie-rust/blob/main/docs/releases/v0.6.0.md">HTTPS · QR · PWA →</a> · <a href="https://github.com/wnzai/magpie-rust/releases/download/v0.6.0/kestrel-android-v0.6.0-vc9-release.apk" data-i18n="androidTestLink">Download Android APK ↗</a></p>
     </div>
     <picture><source media="(prefers-color-scheme: dark)" srcset="phone-dark.png">
-      <img src="phone-light.png" width="234" height="506" style="border-radius:20px" alt="Kestrel Companion · mock.local">
+      <img src="phone-light.png" width="234" height="506" style="border-radius:20px" alt="Magpie-Rust Companion · mock.local">
     </picture>
   </section>
 
@@ -734,14 +913,14 @@ kestrel serve --max-task-requests 16 --duplicate-window-ms 2000</code></pre>
     <h2><span data-i18n="architecture">Architecture</span></h2>
     <div class="flow">
       <span>Claude Code / OpenAI Codex / OpenCode</span> <b>→</b>
-      <span data-i18n="archGateway">Kestrel (127.0.0.1:8787 · Budgets + Anti-loop + OpenAI ↔ Anthropic)</span> <b>→</b>
+      <span data-i18n="archGateway">Magpie-Rust (127.0.0.1:8787 · Budgets + Anti-loop + OpenAI ↔ Anthropic)</span> <b>→</b>
       <span data-i18n="archUpstream">Primary / Backup Upstream APIs</span>
     </div>
     <div class="flow-side">
       <span data-i18n="archControl">Desktop Tray / Android Companion (LAN HTTPS)</span> <b>⇢</b>
       <code data-i18n="archGate">Pause / Resume Gate (kestrel.gate · HTTP 503)</code>
     </div>
-    <p>JSON / SSE → Kestrel → CLI · response_usage → stderr · <a href="https://github.com/wnzai/kestrel/blob/main/docs/architecture.md"><span data-i18n="architecture">Architecture</span></a></p>
+    <p>JSON / SSE → Magpie-Rust → CLI · response_usage → stderr · <a href="https://github.com/wnzai/magpie-rust/blob/main/docs/architecture.md"><span data-i18n="architecture">Architecture</span></a></p>
     <p><span data-i18n="limits">Memory resets on restart. Maximum 4096 tasks and 4096 active digests. No built-in client authentication or load balancing.</span></p>
   </section>
 
@@ -766,12 +945,13 @@ kestrel serve --max-task-requests 16 --duplicate-window-ms 2000</code></pre>
       <p><span data-i18n="benchmark">Apple M5, local mock with immediate replies. Model time excluded. The diagram illustrates the request path.</span></p>
       <pre><code>cargo run --release --locked --example overhead -- target/release/kestrel</code></pre>
       <p><span data-i18n="tests">Local tests replay real client requests without a model or internet once dependencies are installed.</span> <code>tests/clients.rs</code></p>
-      <p>macOS arm64 · cargo fmt --check · Clippy · cargo build --release · <a href="https://github.com/wnzai/kestrel/blob/main/demo/index.html"><span data-i18n="offline">Offline demo</span></a></p>
+      <p>macOS arm64 · cargo fmt --check · Clippy · cargo build --release · <a href="https://github.com/wnzai/magpie-rust/blob/main/demo/index.html"><span data-i18n="offline">Offline demo</span></a></p>
     </div>
   </section>
+</div>
 </main>
 <footer class="wrap">
-  <p><a href="https://github.com/wnzai/kestrel">GitHub</a> · <a class="readme" href="https://github.com/wnzai/kestrel/blob/main/README.md">README</a> · <a href="https://github.com/wnzai/kestrel/blob/main/LICENSE">MIT</a></p>
+  <p><a href="https://github.com/wnzai/magpie-rust">GitHub</a> · <a class="readme" href="https://github.com/wnzai/magpie-rust/blob/main/README.md">README</a> · <a href="https://github.com/wnzai/magpie-rust/blob/main/LICENSE">MIT</a></p>
   <p><span data-i18n="footer">No external fonts, scripts or trackers.</span></p>
 </footer>
 <script src="languages.js"></script>
