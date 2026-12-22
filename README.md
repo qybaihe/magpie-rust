@@ -6,7 +6,7 @@
 
 [**v0.5.0**](docs/releases/v0.5.0.md) · Messages → Chat bridge, tray controls and a LAN companion with optional controls. Offline mode keeps the interface only.
 
-The optional `/bridge/v1/messages` adapter maps Messages to Chat. It streams the first tool and buffers later parallel tools until finish. The native Android APK opens offline. Paste the single-use QR link to pair. Enable controls explicitly on both the gateway and companion. Offline mode caches the interface only.
+The optional `/bridge/v1/messages` adapter maps Messages to Chat. It streams the first tool and buffers later parallel tools until finish. The [native Android debug APK](https://github.com/wunianze666-netizen/kestrel/actions/runs/50990848074) opens offline. Paste the single-use QR link to pair. Enable controls explicitly on both the gateway and companion. Offline mode caches the interface only.
 
 ### Hover → Route → Guard.
 

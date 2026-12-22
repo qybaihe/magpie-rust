@@ -26,9 +26,9 @@
     <text y="512"><tspan x="108" fill="#FF7B72">400</tspan><tspan x="168" fill="#D5DCE3">duplicate_request</tspan><tspan x="480" fill="#A9B4BF">x-should-retry: false</tspan></text>
   </g>
   <g font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="22">
-    <text x="80" y="590" fill="#EE8A4E" font-weight="700">+51 µs<tspan fill="#A9B4BF" font-weight="400"> p50 JSON</tspan></text>
-    <text x="330" y="590" fill="#EE8A4E" font-weight="700">+82 µs<tspan fill="#A9B4BF" font-weight="400"> p50 SSE</tspan></text>
-    <text x="570" y="590" fill="#EE8A4E" font-weight="700">3.6–5.8 MiB<tspan fill="#A9B4BF" font-weight="400"> RSS</tspan></text>
+    <text x="80" y="590" fill="#EE8A4E" font-weight="700">+61 µs<tspan fill="#A9B4BF" font-weight="400"> p50 JSON</tspan></text>
+    <text x="330" y="590" fill="#EE8A4E" font-weight="700">+91 µs<tspan fill="#A9B4BF" font-weight="400"> p50 SSE</tspan></text>
+    <text x="570" y="590" fill="#EE8A4E" font-weight="700">3.8–5.6 MiB<tspan fill="#A9B4BF" font-weight="400"> RSS</tspan></text>
     <text x="1200" y="590" fill="#A9B4BF" text-anchor="end">single Rust binary · MIT</text>
   </g>
 </svg>

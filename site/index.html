@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Connect Claude Code, Codex and OpenCode. Route Messages to Chat and pause requests from the tray or a paired phone.">
+<meta name="description" content="Stop editing three configs. Route Claude Code, Codex and OpenCode through one local gateway. Allowed requests go to your chosen provider.">
 <link rel="icon" href="favicon.ico" sizes="16x16 32x32">
 <link rel="icon" href="logo-mark-180.png" type="image/png">
 <link rel="apple-touch-icon" href="logo-mark-180.png">
@@ -12,7 +12,7 @@
 <meta name="color-scheme" content="dark light">
 <meta property="og:title" content="Kestrel v0.5.0 · Local Rust AI gateway">
 <meta property="og:description" content="Budget guardrails, duplicate blocking and SSE checks for Claude Code, Codex and OpenCode, on 127.0.0.1.">
-<meta property="og:image" content="https://wunianze666-netizen.github.io/kestrel/social-preview.png">
+<meta property="og:image" content="https://wunianze666-netizen.github.io/kestrel/social-preview.png?v=050">
 <meta property="og:image:width" content="1280">
 <meta property="og:image:height" content="640">
 <meta name="twitter:card" content="summary_large_image">
@@ -122,7 +122,7 @@ h2 {font-size:clamp(1.8rem,3.4vw,2.8rem);letter-spacing:-.04em;line-height:1.18}
 .numbers span {color:var(--muted);font-size:.86rem}
 #compare td,#compare th {width:50%;padding:1rem;overflow-wrap:anywhere}
 #compare td+td,#compare th+th {background:var(--panel)}
-@media(max-width:60rem){header.top nav{display:none}.numbers{grid-template-columns:repeat(2,1fr)}.numbers .card{padding:1rem}}
+@media(max-width:60rem){header.top{position:static}header.top nav{order:3;width:100%;gap:.25rem .8rem}.numbers{grid-template-columns:repeat(2,1fr)}.numbers .card{padding:1rem}}
 @media(max-width:35rem){header.top{padding:.6rem 0;gap:.25rem}.hero .lead{font-size:1rem}.heroart img,.demo img{border-radius:12px}.cta .btn{font-size:.85rem}section{padding-block:2rem}.wrap{overflow-wrap:anywhere}header select{max-width:45%}}
 </style>
 </head>
@@ -152,7 +152,7 @@ h2 {font-size:clamp(1.8rem,3.4vw,2.8rem);letter-spacing:-.04em;line-height:1.18}
     <div>
       <p class="eyebrow">KESTREL  /  0.5.0  ·  RUST  ·  MIT</p>
       <h1><span data-i18n="headline">Hover → Route → Guard.</span></h1>
-      <p class="lead"><span data-i18n="intro">Connect Claude Code, Codex and OpenCode. Route Messages to Chat and pause requests from the tray or a paired phone.</span></p>
+      <p class="lead"><span data-i18n="intro">Stop editing three configs. Route Claude Code, Codex and OpenCode through one local gateway. Allowed requests go to your chosen provider.</span></p>
       <div class="cta">
         <button class="btn primary" id="copy">⧉ <span data-i18n="copyInstall">Copy install command</span></button>
         <a class="btn" href="https://github.com/wunianze666-netizen/kestrel/releases/tag/v0.5.0"><span data-i18n="download">Download</span> Desktop v0.5.0 ↗</a>
@@ -297,7 +297,8 @@ kestrel serve --max-task-requests 16 --duplicate-window-ms 2000</code></pre>
   </section>
   <section id="companion" class="card" style="display:flex;align-items:center;justify-content:space-around;gap:2rem;flex-wrap:wrap">
     <div style="max-width:29rem"><h2>Kestrel · v0.5.0</h2>
-      <p data-i18n="companion">Messages → Chat bridge, tray controls and a read-only LAN companion. Offline mode keeps the interface only.</p>
+      <a href="https://github.com/wunianze666-netizen/kestrel/actions/runs/50990848074">PWA · Android debug APK ↗</a>
+      <p data-i18n="companion">Messages → Chat bridge, tray controls and a LAN companion with optional controls. Offline mode keeps the interface only.</p>
       <a href="https://github.com/wunianze666-netizen/kestrel/blob/main/docs/releases/v0.5.0.md">HTTPS · QR · PWA →</a> · <a href="https://github.com/wunianze666-netizen/kestrel/actions/runs/50990848074">Android APK ↗</a>
     </div>
     <picture><source media="(prefers-color-scheme: dark)" srcset="phone-dark.png">

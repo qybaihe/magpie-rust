@@ -6,7 +6,7 @@
 
 [**v0.5.0**](docs/releases/v0.5.0.md) · Messages → Chat 转换、托盘控制和支持可选控制的局域网手机端。离线仅保留界面。
 
-可选的 `/bridge/v1/messages` 将 Messages 转为 Chat。首个工具实时输出，后续并行工具在收到结束原因后依次输出。Android 原生 APK 可离线启动，粘贴一次性二维码链接配对。远程控制需在网关和手机服务两端显式启用。
+可选的 `/bridge/v1/messages` 将 Messages 转为 Chat。首个工具实时输出，后续并行工具在收到结束原因后依次输出。[Android 原生调试版 APK](https://github.com/wunianze666-netizen/kestrel/actions/runs/50990848074) 可离线启动，粘贴一次性二维码链接配对。远程控制需在网关和手机服务两端显式启用。
 
 ### 悬停 · 分流 · 护航。
 
