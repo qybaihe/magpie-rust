@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/icon.png" width="88" alt="Kestrel" />
+<img src="assets/logo-mark.svg" width="72" alt="Kestrel" />
 
 # Kestrel
 

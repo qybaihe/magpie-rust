@@ -1,93 +1,183 @@
-"""Writes assets/hero.svg and assets/hero-dark.svg from one layout.
+"""Writes restrained light/dark hero SVGs (assets/hero.svg and assets/hero-dark.svg)
+showing a real Kestrel Desktop dashboard excerpt: current upstream, client wiring,
+task budgets, and Pause/Stop control.
 
 Run: python3 scripts/brand/hero.py
-Numbers are from the overhead benchmark in README.md (examples/overhead.rs).
 """
 import pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 MARK = (ROOT / "assets/logo-mark.svg").read_text()
 MARK_BODY = MARK[MARK.index("<rect"):MARK.rindex("</svg>")]
-MARK_BODY = "\n".join(l for l in MARK_BODY.splitlines() if "<!--" not in l)
+MARK_BODY = "\n".join(line for line in MARK_BODY.splitlines() if "<!--" not in line)
 
 THEMES = {
-    "hero.svg": dict(bg="#FBF7F1", panel="#FFFFFF", line="#E4DACB", text="#1C2733", muted="#55606B",
-                     accent="#C4521F", ok="#1A7F37", err="#B42318", flow="#7E93A8", chip="#F3EBDF"),
-    "hero-dark.svg": dict(bg="#0F1620", panel="#17212C", line="#2C3A49", text="#F5E6CF", muted="#A9B4BF",
-                          accent="#EE8A4E", ok="#3FB950", err="#FF7B72", flow="#7E93A8", chip="#1F2B38"),
+    "hero.svg": dict(
+        bg="#FBF7F1",
+        panel="#FFFFFF",
+        soft="#F4EFE6",
+        line="#E4DACB",
+        text="#1C2733",
+        muted="#55606B",
+        accent="#C4521F",
+        accent_text="#FFFFFF",
+        ok="#1A7F37",
+        ok_bg="#ECF8EF",
+        ok_line="#B4DFBF",
+        warn="#B87A14",
+        err="#B42318",
+        err_bg="#FDECEC",
+        track="#E9E2D7",
+    ),
+    "hero-dark.svg": dict(
+        bg="#0F1620",
+        panel="#17212C",
+        soft="#121B25",
+        line="#2C3A49",
+        text="#F5E6CF",
+        muted="#A9B4BF",
+        accent="#EE8A4E",
+        accent_text="#0F1620",
+        ok="#3FB950",
+        ok_bg="#13261A",
+        ok_line="#285838",
+        warn="#D49B35",
+        err="#FF7B72",
+        err_bg="#2B1618",
+        track="#23303E",
+    ),
 }
+
 FONT = "ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif"
 MONO = "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
-CLIENTS = [("Claude Code", "Anthropic Messages · x-api-key"),
-           ("Codex", "OpenAI Responses · Bearer"),
-           ("OpenCode", "Chat Completions · Bearer")]
-STATS = [("+51 µs", "p50 added · JSON"), ("+82 µs", "p50 added · SSE"),
-         ("15.3k / 7.4k", "req/s JSON / SSE"), ("3.6–5.8 MiB", "resident memory")]
 
 
-def svg(t):
-    out = [f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 530" width="1200" height="530" role="img" aria-labelledby="title desc">
-  <title id="title">Kestrel: Claude Code, Codex and OpenCode pass through Kestrel on 127.0.0.1 before reaching the upstream API</title>
-  <desc id="desc">Three client boxes on the left flow into the Kestrel gateway in the middle, which checks request budget, task budget, duplicates and SSE streams, then forwards to one upstream on the right. Over-budget requests are stopped with HTTP 400 and a message naming the flag to change. Measured overhead on an Apple M5 with a local mock upstream: p50 added latency 51 microseconds for JSON and 82 for SSE, throughput 15.3 thousand and 7.4 thousand requests per second, memory 3.6 to 5.8 MiB.</desc>
-  <defs>
-    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M0 0 L10 5 L0 10 Z" fill="{t['flow']}"/>
-    </marker>
-    <marker id="stop" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
-      <path d="M0 0 L10 5 L0 10 Z" fill="{t['err']}"/>
-    </marker>
-  </defs>
-  <rect width="1200" height="530" rx="24" fill="{t['bg']}"/>
-  <g font-family="{FONT}">
-    <text x="60" y="74" font-size="34" font-weight="700" fill="{t['text']}">Hover over every request before it reaches the model.</text>
-    <text x="60" y="108" font-size="18" fill="{t['muted']}">Local Rust gateway · budgets · duplicate blocking · SSE checks · listens on 127.0.0.1:8787</text>
-''']
-    # clients
-    for i, (name, api) in enumerate(CLIENTS):
-        y = 160 + i * 92
-        out.append(f'''    <rect x="60" y="{y}" width="296" height="68" rx="12" fill="{t['panel']}" stroke="{t['line']}"/>
-    <text x="82" y="{y + 30}" font-size="20" font-weight="600" fill="{t['text']}">{name}</text>
-    <text x="82" y="{y + 52}" font-size="12.5" font-family="{MONO}" fill="{t['muted']}">{api}</text>
-    <path d="M356 {y + 34} C 392 {y + 34}, 392 284, 418 284" fill="none" stroke="{t['flow']}" stroke-width="2.5" marker-end="url(#arrow)"/>''')
-    # gateway
-    out.append(f'''    <rect x="424" y="150" width="352" height="268" rx="18" fill="{t['panel']}" stroke="{t['accent']}" stroke-width="2.5"/>
-    <g transform="translate(446 170) scale(0.8125)">
+def render(t):
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 810" width="1440" height="810" role="img" aria-labelledby="title desc">
+  <title id="title">Kestrel Desktop v0.5.1 dashboard excerpt</title>
+  <desc id="desc">Real Kestrel Desktop interface excerpt showing current upstream status, reversible Claude Code, Codex and OpenCode wiring, per-task budgets, blocked duplicate and over-budget requests, and the Stop/Pause gateway button.</desc>
+  <rect width="1440" height="810" fill="{t['bg']}"/>
+
+  <!-- Outer Desktop window frame -->
+  <rect x="56" y="44" width="1328" height="722" rx="20" fill="{t['panel']}" stroke="{t['line']}" stroke-width="1.5"/>
+
+  <!-- Top bar -->
+  <g transform="translate(88 68) scale(0.5625)">
 {MARK_BODY}
-    </g>
-    <text x="510" y="198" font-size="26" font-weight="700" fill="{t['accent']}">kestrel</text>
-    <text x="510" y="220" font-size="13.5" font-family="{MONO}" fill="{t['muted']}">127.0.0.1:8787</text>''')
-    checks = ["request bytes ≤ --max-request-bytes", "task budget per X-Kestrel-Task-Id",
-              "identical requests in 2 s window", "SSE tool calls and disconnects"]
-    for i, c in enumerate(checks):
-        y = 262 + i * 34
-        out.append(f'''    <path d="M450 {y - 5} l5 5 l10 -11" fill="none" stroke="{t['ok']}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-    <text x="476" y="{y}" font-size="15.5" fill="{t['text']}">{c}</text>''')
-    # upstream + rejection
-    out.append(f'''    <path d="M776 250 L 868 250" fill="none" stroke="{t['flow']}" stroke-width="2.5" marker-end="url(#arrow)"/>
-    <text x="792" y="238" font-size="13" font-family="{MONO}" fill="{t['muted']}">forward</text>
-    <rect x="874" y="200" width="286" height="100" rx="12" fill="{t['panel']}" stroke="{t['line']}"/>
-    <text x="894" y="236" font-size="20" font-weight="600" fill="{t['text']}">Upstream API</text>
-    <text x="894" y="260" font-size="13.5" font-family="{MONO}" fill="{t['muted']}">one --upstream URL</text>
-    <text x="894" y="282" font-size="13.5" font-family="{MONO}" fill="{t['muted']}">JSON or SSE, bytes unchanged</text>
-    <path d="M776 366 L 868 366" fill="none" stroke="{t['err']}" stroke-width="2.5" stroke-dasharray="6 5" marker-end="url(#stop)"/>
-    <text x="792" y="356" font-size="13" font-family="{MONO}" fill="{t['err']}">stop</text>
-    <rect x="874" y="322" width="286" height="88" rx="12" fill="{t['panel']}" stroke="{t['err']}"/>
-    <text x="894" y="352" font-size="14.5" font-weight="700" font-family="{MONO}" fill="{t['err']}">400 · x-should-retry: false</text>
-    <text x="894" y="376" font-size="13.5" fill="{t['text']}">"over the per-request limit.</text>
-    <text x="894" y="396" font-size="13.5" fill="{t['text']}">Raise --max-request-bytes"</text>''')
-    # stats
-    for i, (num, label) in enumerate(STATS):
-        x = 60 + i * 272
-        out.append(f'''    <rect x="{x}" y="444" width="252" height="62" rx="10" fill="{t['chip']}"/>
-    <text x="{x + 18}" y="472" font-size="22" font-weight="700" fill="{t['accent']}">{num}</text>
-    <text x="{x + 18}" y="494" font-size="13.5" fill="{t['muted']}">{label}</text>''')
-    out.append(f'''    <text x="1160" y="434" font-size="12" text-anchor="end" fill="{t['muted']}">measured: Apple M5, local mock upstream, release build</text>
+  </g>
+  <g font-family="{FONT}">
+    <text x="138" y="93" font-size="22" font-weight="700" fill="{t['text']}">Kestrel Desktop</text>
+    <rect x="330" y="68" width="116" height="36" rx="8" fill="{t['soft']}" stroke="{t['line']}" stroke-width="1"/>
+    <text x="388" y="91" font-size="16" font-weight="600" text-anchor="middle" fill="{t['text']}">Dashboard</text>
+    <text x="478" y="91" font-size="16" fill="{t['muted']}">Connect clients</text>
+    <text x="632" y="91" font-size="16" fill="{t['muted']}">Settings</text>
+
+    <rect x="860" y="68" width="268" height="36" rx="18" fill="{t['ok_bg']}" stroke="{t['ok_line']}" stroke-width="1.5"/>
+    <text x="994" y="91" font-size="15" font-weight="600" text-anchor="middle" fill="{t['ok']}" font-family="{MONO}">Running on 127.0.0.1:8787</text>
+
+    <rect x="1144" y="67" width="142" height="38" rx="10" fill="{t['accent']}"/>
+    <text x="1215" y="91" font-size="16" font-weight="700" text-anchor="middle" fill="{t['accent_text']}">Stop gateway</text>
+
+    <rect x="1298" y="68" width="58" height="36" rx="8" fill="{t['soft']}" stroke="{t['line']}" stroke-width="1"/>
+    <text x="1327" y="91" font-size="14" font-weight="600" text-anchor="middle" fill="{t['muted']}">EN</text>
+  </g>
+  <line x1="56" y1="124" x2="1384" y2="124" stroke="{t['line']}" stroke-width="1"/>
+
+  <!-- Row 1: Upstream + Latency + Uptime -->
+  <g font-family="{FONT}">
+    <rect x="88" y="148" width="440" height="126" rx="14" fill="{t['soft']}" stroke="{t['line']}" stroke-width="1"/>
+    <text x="112" y="178" font-size="13" font-weight="600" fill="{t['muted']}" letter-spacing="0.8">UPSTREAM</text>
+    <text x="112" y="212" font-size="24" font-weight="700" fill="{t['ok']}">Reachable</text>
+    <text x="112" y="240" font-size="16" fill="{t['text']}" font-family="{MONO}">https://api.anthropic.com/</text>
+    <text x="112" y="262" font-size="14" fill="{t['muted']}">connect 18.4 ms · failover ready</text>
+
+    <rect x="548" y="148" width="390" height="126" rx="14" fill="{t['soft']}" stroke="{t['line']}" stroke-width="1"/>
+    <text x="572" y="178" font-size="13" font-weight="600" fill="{t['muted']}" letter-spacing="0.8">REVERSIBLE CLIENT WIRING</text>
+    <text x="572" y="210" font-size="16" font-weight="600" fill="{t['text']}">Claude Code <tspan fill="{t['ok']}" font-weight="500">Connected</tspan></text>
+    <text x="572" y="236" font-size="16" font-weight="600" fill="{t['text']}">Codex <tspan fill="{t['ok']}" font-weight="500">Connected</tspan></text>
+    <text x="572" y="262" font-size="16" font-weight="600" fill="{t['text']}">OpenCode <tspan fill="{t['muted']}" font-weight="400">Not connected · one-click Connect</tspan></text>
+
+    <rect x="958" y="148" width="394" height="126" rx="14" fill="{t['soft']}" stroke="{t['line']}" stroke-width="1"/>
+    <text x="982" y="178" font-size="13" font-weight="600" fill="{t['muted']}" letter-spacing="0.8">GATEWAY CONTROL</text>
+    <text x="982" y="212" font-size="22" font-weight="700" fill="{t['text']}">Active · Pause anytime</text>
+    <text x="982" y="240" font-size="15" fill="{t['muted']}" font-family="{MONO}">kestrel 0.5.1 · 127.0.0.1:8787</text>
+    <text x="982" y="262" font-size="14" fill="{t['muted']}">Desktop tray or paired LAN phone</text>
+  </g>
+
+  <!-- Row 2: Task budgets -->
+  <rect x="88" y="298" width="1264" height="196" rx="14" fill="{t['soft']}" stroke="{t['line']}" stroke-width="1"/>
+  <g font-family="{FONT}">
+    <text x="112" y="330" font-size="18" font-weight="700" fill="{t['text']}">Task budgets</text>
+    <text x="1328" y="330" font-size="14" text-anchor="end" fill="{t['muted']}">Local mock status data · per-task request &amp; input-byte caps</text>
+
+    <!-- Card 1 -->
+    <rect x="112" y="350" width="392" height="122" rx="12" fill="{t['panel']}" stroke="{t['line']}" stroke-width="1"/>
+    <text x="132" y="380" font-size="17" font-weight="700" fill="{t['text']}" font-family="{MONO}">refactor-42</text>
+    <text x="484" y="380" font-size="14" text-anchor="end" fill="{t['muted']}" font-family="{MONO}">29 / 32 · 3 left</text>
+    <rect x="132" y="394" width="352" height="8" rx="4" fill="{t['track']}"/>
+    <rect x="132" y="394" width="318" height="8" rx="4" fill="{t['warn']}"/>
+    <text x="132" y="432" font-size="14" fill="{t['muted']}" font-family="{MONO}">input bytes: 3.0 MiB / 8.0 MiB</text>
+    <rect x="132" y="444" width="352" height="6" rx="3" fill="{t['track']}"/>
+    <rect x="132" y="444" width="132" height="6" rx="3" fill="{t['muted']}"/>
+
+    <!-- Card 2 -->
+    <rect x="524" y="350" width="392" height="122" rx="12" fill="{t['panel']}" stroke="{t['line']}" stroke-width="1"/>
+    <text x="544" y="380" font-size="17" font-weight="700" fill="{t['text']}" font-family="{MONO}">docs-pass</text>
+    <text x="896" y="380" font-size="14" text-anchor="end" fill="{t['muted']}" font-family="{MONO}">9 / 32 · 23 left</text>
+    <rect x="544" y="394" width="352" height="8" rx="4" fill="{t['track']}"/>
+    <rect x="544" y="394" width="99" height="8" rx="4" fill="{t['ok']}"/>
+    <text x="544" y="432" font-size="14" fill="{t['muted']}" font-family="{MONO}">input bytes: 898 KiB / 8.0 MiB</text>
+    <rect x="544" y="444" width="352" height="6" rx="3" fill="{t['track']}"/>
+    <rect x="544" y="444" width="42" height="6" rx="3" fill="{t['muted']}"/>
+
+    <!-- Card 3 -->
+    <rect x="936" y="350" width="392" height="122" rx="12" fill="{t['panel']}" stroke="{t['line']}" stroke-width="1"/>
+    <text x="956" y="380" font-size="17" font-weight="700" fill="{t['text']}" font-family="{MONO}">loop-test</text>
+    <text x="1308" y="380" font-size="14" text-anchor="end" fill="{t['err']}" font-family="{MONO}">32 / 32 · 0 left</text>
+    <rect x="956" y="394" width="352" height="8" rx="4" fill="{t['track']}"/>
+    <rect x="956" y="394" width="352" height="8" rx="4" fill="{t['err']}"/>
+    <text x="956" y="432" font-size="14" fill="{t['muted']}" font-family="{MONO}">input bytes: 2.0 MiB / 8.0 MiB</text>
+    <rect x="956" y="444" width="352" height="6" rx="3" fill="{t['track']}"/>
+    <rect x="956" y="444" width="88" height="6" rx="3" fill="{t['muted']}"/>
+  </g>
+
+  <!-- Row 3: Recent requests -->
+  <rect x="88" y="518" width="1264" height="218" rx="14" fill="{t['soft']}" stroke="{t['line']}" stroke-width="1"/>
+  <g font-family="{FONT}">
+    <text x="112" y="550" font-size="18" font-weight="700" fill="{t['text']}">Recent requests</text>
+  </g>
+  <g font-family="{MONO}" font-size="15">
+    <text x="112" y="582" fill="{t['muted']}">TIME</text>
+    <text x="236" y="582" fill="{t['muted']}">PATH</text>
+    <text x="580" y="582" fill="{t['muted']}">STATUS</text>
+    <text x="720" y="582" fill="{t['muted']}">DURATION</text>
+    <text x="890" y="582" fill="{t['muted']}">RESULT</text>
+    <line x1="112" y1="594" x2="1328" y2="594" stroke="{t['line']}" stroke-width="1"/>
+
+    <text x="112" y="624" fill="{t['text']}">09:29:59</text>
+    <text x="236" y="624" fill="{t['text']}">POST /v1/messages</text>
+    <text x="580" y="624" fill="{t['ok']}" font-weight="700">200</text>
+    <text x="720" y="624" fill="{t['muted']}">2310 ms</text>
+    <text x="890" y="624" fill="{t['text']}">forwarded</text>
+
+    <rect x="104" y="638" width="1232" height="38" rx="8" fill="{t['err_bg']}"/>
+    <text x="112" y="662" fill="{t['err']}">09:29:57</text>
+    <text x="236" y="662" fill="{t['err']}">POST /v1/messages</text>
+    <text x="580" y="662" fill="{t['err']}" font-weight="700">400</text>
+    <text x="720" y="662" fill="{t['err']}">180 µs</text>
+    <text x="890" y="662" fill="{t['err']}" font-weight="700">blocked: duplicate_request</text>
+
+    <rect x="104" y="684" width="1232" height="38" rx="8" fill="{t['err_bg']}"/>
+    <text x="112" y="708" fill="{t['err']}">09:29:55</text>
+    <text x="236" y="708" fill="{t['err']}">POST /v1/chat/completions</text>
+    <text x="580" y="708" fill="{t['err']}" font-weight="700">400</text>
+    <text x="720" y="708" fill="{t['err']}">210 µs</text>
+    <text x="890" y="708" fill="{t['err']}" font-weight="700">blocked: task_requests_exceeded</text>
   </g>
 </svg>
-''')
-    return "\n".join(out)
+'''
 
 
 for name, theme in THEMES.items():
-    (ROOT / "assets" / name).write_text(svg(theme))
+    (ROOT / "assets" / name).write_text(render(theme))
     print("wrote assets/" + name)

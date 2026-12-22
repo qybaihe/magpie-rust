@@ -10,9 +10,9 @@
 <meta name="theme-color" content="#FBF7F1" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0F1620" media="(prefers-color-scheme: dark)">
 <meta name="color-scheme" content="dark light">
-<meta property="og:title" content="Kestrel v0.5.1 · Local Rust AI gateway">
-<meta property="og:description" content="Budget guardrails, duplicate blocking and SSE checks for Claude Code, Codex and OpenCode, on 127.0.0.1.">
-<meta property="og:image" content="https://wunianze666-netizen.github.io/kestrel/social-preview.png?v=051">
+<meta property="og:title" content="Kestrel v0.5.1 · One local gateway for Claude Code, Codex &amp; OpenCode">
+<meta property="og:description" content="Per-task budgets, duplicate blocking, reversible client wiring and local pause controls on 127.0.0.1:8787.">
+<meta property="og:image" content="https://wunianze666-netizen.github.io/kestrel/social-preview.png?v=051-2">
 <meta property="og:image:width" content="1280">
 <meta property="og:image:height" content="640">
 <meta name="twitter:card" content="summary_large_image">
@@ -39,7 +39,7 @@ html { scroll-behavior: smooth; scroll-padding-top: 5.5rem; }
 }
 body {
   margin: 0;
-  background: radial-gradient(ellipse 65% 36rem at 50% 0, color-mix(in srgb, var(--amber) 9%, transparent), transparent), var(--bg);
+  background: var(--bg);
   color: var(--text);
   font: 100%/1.6 system-ui, -apple-system, "Segoe UI", sans-serif;
   overflow-wrap: anywhere;
@@ -71,8 +71,8 @@ select { font: inherit; font-size: .9rem; color: var(--text); background: var(--
 
 .hero { padding: clamp(1.5rem, 4vw, 3rem) 0 1.75rem; }
 .hero-head { text-align: center; max-width: 46rem; margin: 0 auto 1.5rem; }
-.eyebrow { font: 600 .8rem var(--mono); letter-spacing: .12em; color: var(--amber); margin: 0; }
-h1 { font-size: clamp(2rem, 5.2vw, 3.8rem); letter-spacing: -.045em; line-height: 1.12; margin: .35rem auto .75rem; text-wrap: balance; }
+.eyebrow { font: 600 .8rem var(--mono); letter-spacing: .1em; color: var(--muted); margin: 0; }
+h1 { font-size: clamp(1.85rem, 4.4vw, 3.1rem); letter-spacing: -.035em; line-height: 1.15; margin: .45rem auto .8rem; text-wrap: balance; }
 .lead { font-size: clamp(1rem, 1.8vw, 1.15rem); color: var(--muted); margin: 0 auto; max-width: 40rem; text-wrap: balance; }
 
 .mode-switch {
@@ -113,7 +113,7 @@ h1 { font-size: clamp(2rem, 5.2vw, 3.8rem); letter-spacing: -.045em; line-height
 .step-num {
   display: inline-flex; align-items: center; justify-content: center;
   width: 1.65rem; height: 1.65rem; border-radius: 999px; margin-bottom: .5rem;
-  background: color-mix(in srgb, var(--amber) 16%, transparent); color: var(--amber);
+  background: var(--panel); border: 1px solid var(--line); color: var(--muted);
   font: 700 .82rem var(--mono);
 }
 .step-item h3 { font-size: .98rem; margin: 0 0 .3rem; }
@@ -126,8 +126,8 @@ h1 { font-size: clamp(2rem, 5.2vw, 3.8rem); letter-spacing: -.045em; line-height
   font: 600 .88rem/1.2 system-ui, sans-serif; cursor: pointer;
 }
 .pill-btn[aria-pressed="true"] {
-  border-color: var(--amber); color: var(--text);
-  background: color-mix(in srgb, var(--amber) 14%, var(--panel));
+  border-color: var(--text); color: var(--text);
+  background: var(--panel);
 }
 
 .cta-row { display: flex; flex-wrap: wrap; gap: .65rem; align-items: center; margin: .85rem 0; }
@@ -320,7 +320,7 @@ footer p { margin: .25rem 0; }
   <div class="hero" id="start">
     <div class="hero-head">
       <p class="eyebrow">KESTREL / 0.5.1 · RUST · MIT</p>
-      <h1><span data-i18n="headline">Hover → Route → Guard.</span></h1>
+      <h1><span data-i18n="headline">One local gateway for Claude Code, Codex &amp; OpenCode.</span></h1>
       <p class="lead"><span data-i18n="intro">Stop editing three configs. Route Claude Code, Codex and OpenCode through one local gateway. Allowed requests go to your chosen provider.</span></p>
     </div>
 

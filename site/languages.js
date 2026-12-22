@@ -7,7 +7,7 @@ const translations = {
     "privacy": "Privacy and limits",
     "verified": "Benchmarks",
     "release": "Releases",
-    "headline": "Hover → Route → Guard.",
+    "headline": "One local gateway for Claude Code, Codex & OpenCode.",
     "copyInstall": "Copy install command",
     "binary": "Binary",
     "startup": "Startup",
@@ -72,7 +72,7 @@ const translations = {
     "privacy": "隐私与限制",
     "verified": "性能实测",
     "release": "发行版本",
-    "headline": "悬停 · 分流 · 护航。",
+    "headline": "一个本机网关，管好 Claude Code、Codex 与 OpenCode。",
     "copyInstall": "复制安装命令",
     "binary": "单文件",
     "startup": "冷启动",
@@ -137,7 +137,7 @@ const translations = {
     "privacy": "隱私與限制",
     "verified": "效能實測",
     "release": "發行版本",
-    "headline": "懸停 · 分流 · 護航。",
+    "headline": "一個本機閘道，管好 Claude Code、Codex 與 OpenCode。",
     "copyInstall": "複製安裝指令",
     "binary": "單檔",
     "startup": "冷啟動",
@@ -202,7 +202,7 @@ const translations = {
     "privacy": "プライバシーと制限",
     "verified": "実測結果",
     "release": "リリース",
-    "headline": "見守る。振り分ける。守り抜く。",
+    "headline": "Claude Code・Codex・OpenCode をひとつのローカルゲートウェイで管理。",
     "copyInstall": "インストールコマンドをコピー",
     "binary": "バイナリ",
     "startup": "起動",
@@ -267,7 +267,7 @@ const translations = {
     "privacy": "개인정보 보호 및 제한",
     "verified": "성능 측정",
     "release": "릴리스",
-    "headline": "살피고, 나누고, 지킨다.",
+    "headline": "Claude Code, Codex, OpenCode를 하나의 로컬 게이트웨이로.",
     "copyInstall": "설치 명령 복사",
     "binary": "바이너리",
     "startup": "시작",
@@ -332,7 +332,7 @@ const translations = {
     "privacy": "Privacidad y límites",
     "verified": "Rendimiento",
     "release": "Versiones",
-    "headline": "Vigila. Enruta. Protege.",
+    "headline": "Una pasarela local para Claude Code, Codex y OpenCode.",
     "copyInstall": "Copiar comando de instalación",
     "binary": "Binario",
     "startup": "Inicio",
@@ -397,7 +397,7 @@ const translations = {
     "privacy": "Datenschutz und Grenzen",
     "verified": "Messwerte",
     "release": "Versionen",
-    "headline": "Wachen. Leiten. Schützen.",
+    "headline": "Ein lokales Gateway für Claude Code, Codex und OpenCode.",
     "copyInstall": "Installationsbefehl kopieren",
     "binary": "Dateigröße",
     "startup": "Start",
@@ -462,7 +462,7 @@ const translations = {
     "privacy": "Confidentialité et limites",
     "verified": "Performances",
     "release": "Versions",
-    "headline": "Veiller. Aiguiller. Protéger.",
+    "headline": "Une passerelle locale pour Claude Code, Codex et OpenCode.",
     "copyInstall": "Copier la commande d’installation",
     "binary": "Binaire",
     "startup": "Démarrage",
@@ -1323,7 +1323,7 @@ function displayLanguage(lang) {
   for (const link of document.querySelectorAll(".readme")) {
     link.href = link.href.replace(/README[^/]*$/, lang === "en" ? "README.md" : `README.${lang}.md`);
   }
-  const dashboard = lang.startsWith("zh") ? "app-dashboard-zh" : "app-dashboard";
+  const dashboard = lang.startsWith("zh") ? "app-dashboard-zh" : lang === "ja" ? "app-dashboard-ja" : "app-dashboard";
   document.querySelector("#desktop source").srcset = dashboard + "-dark.png";
   document.querySelector("#desktop picture img").src = dashboard + "-light.png";
   renderOsSelection();
