@@ -5,6 +5,21 @@ All notable changes to Kestrel are recorded here. The format follows
 
 ## [Unreleased]
 
+## [0.6.0] - 2026-12-22
+
+### Added
+
+- Bidirectional **Messages ↔ Chat** cross-protocol bridges (`/bridge/v1/messages` and `/bridge/v1/chat/completions`) and a stateless **OpenAI Responses API → Anthropic Messages** bridge (`/bridge/v1/responses`) for common text and multi-tool workflows (JSON and SSE).
+- Pass-through `/v1/responses` SSE lifecycle and disconnect validation (`response.created` through terminal `response.completed`/`incomplete`/`failed`/`cancelled`, open/close item pairing, `function_call` JSON arguments, premature EOF detection).
+- Independent upstream credentials (`--anthropic-api-key` / `KESTREL_ANTHROPIC_API_KEY`, `--openai-api-key` / `KESTREL_OPENAI_API_KEY`) with strict cross-provider credential isolation and idempotency-gated safe 503 failover across Chat ↔ Messages and stateless Responses → Messages.
+- Offline local Android release signing workflow (`mobile/android/build-release.sh`) with certificate pinning (`mobile/android/release-cert.sha256`), shipping a release-signed Android Companion APK (`kestrel-android-v0.6.0-vc9-release.apk` + `.sha256`).
+
+### Changed
+
+- Reject unsupported and stateful `/bridge/v1/responses` operations (`previous_response_id`, `conversation`, `store: true`, `background: true`, `item_reference`, sub-resource paths, server-side tools, `reasoning`, `strict: true` schemas, structured `text.format`/`verbosity`, media blocks) explicitly with HTTP 400 and `x-should-retry: false` rather than dropping fields silently.
+- Route `/v1/responses/*` to `--openai-upstream` for same-protocol pass-through without cross-protocol fallback.
+- Align all eight README translations and the GitHub Pages site to `v0.6.0`, the official `https://wnzai.github.io/kestrel/` website entry, and dynamic GitHub Stars badge.
+
 ## [0.5.1] - 2026-12-22
 
 - Refresh download links, packaging labels, localized onboarding and social cards. No change to gateway behavior.
@@ -120,7 +135,8 @@ All notable changes to Kestrel are recorded here. The format follows
 - CLI archives for three platforms, checksums, shell installer, Docker
   Compose, deployment documentation and a static website.
 
-[Unreleased]: https://github.com/wnzai/kestrel/compare/v0.5.1...HEAD
+[Unreleased]: https://github.com/wnzai/kestrel/compare/v0.6.0...HEAD
+[0.6.0]: https://github.com/wnzai/kestrel/compare/v0.5.1...v0.6.0
 [0.5.1]: https://github.com/wnzai/kestrel/compare/v0.5.0...v0.5.1
 [0.5.0]: https://github.com/wnzai/kestrel/compare/v0.4.1...v0.5.0
 [0.4.1]: https://github.com/wnzai/kestrel/compare/v0.4.0...v0.4.1

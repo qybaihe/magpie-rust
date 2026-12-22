@@ -8,18 +8,18 @@
 
 [Magpie](https://github.com/yetone/magpie) の軽量なローカル代替として、モデル一覧を別管理せず上流のモデル ID をそのまま転送します。
 
-[Mac (.dmg)](https://github.com/wnzai/kestrel/releases/download/v0.5.1/kestrel-desktop-macos-arm64.dmg) · [Windows (.msi)](https://github.com/wnzai/kestrel/releases/download/v0.5.1/kestrel-desktop-windows-x64.msi) · [Linux (.AppImage)](https://github.com/wnzai/kestrel/releases/download/v0.5.1/kestrel-desktop-linux-x64.AppImage) · [v0.5.1 リリースノート](docs/releases/v0.5.1.md) · [一時停止デモ（シミュレーション）](https://wnzai.github.io/kestrel/?lang=ja#live-demo)
+[**公式サイト**](https://wnzai.github.io/kestrel/) · [Mac (.dmg)](https://github.com/wnzai/kestrel/releases/download/v0.6.0/kestrel-desktop-macos-arm64.dmg) · [Windows (.msi)](https://github.com/wnzai/kestrel/releases/download/v0.6.0/kestrel-desktop-windows-x64.msi) · [Linux (.AppImage)](https://github.com/wnzai/kestrel/releases/download/v0.6.0/kestrel-desktop-linux-x64.AppImage) · [Android (.apk)](https://github.com/wnzai/kestrel/releases/download/v0.6.0/kestrel-android-v0.6.0-vc9-release.apk) · [v0.6.0 リリースノート](docs/releases/v0.6.0.md) · [一時停止デモ（シミュレーション）](https://wnzai.github.io/kestrel/?lang=ja#live-demo)
 
-[![Release v0.5.1](https://img.shields.io/badge/release-v0.5.1-0969da)](https://github.com/wnzai/kestrel/releases/tag/v0.5.1) [![CI](https://github.com/wnzai/kestrel/actions/workflows/ci.yml/badge.svg)](https://github.com/wnzai/kestrel/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-57606a)](LICENSE)
+[![Release v0.6.0](https://img.shields.io/badge/release-v0.6.0-0969da?style=flat-square)](https://github.com/wnzai/kestrel/releases/tag/v0.6.0) [![CI](https://github.com/wnzai/kestrel/actions/workflows/ci.yml/badge.svg)](https://github.com/wnzai/kestrel/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-57606a?style=flat-square)](LICENSE) [![GitHub Stars](https://img.shields.io/github/stars/wnzai/kestrel?style=flat-square)](https://github.com/wnzai/kestrel/stargazers)
 
 [English](README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · **日本語** · [한국어](README.ko.md) · [Español](README.es.md) · [Deutsch](README.de.md) · [Français](README.fr.md)
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/app-dashboard-ja-dark.png" />
-  <img src="docs/screenshots/app-dashboard-ja-light.png" alt="Kestrel Desktop v0.5.1 の実画面：Claude Code・Codex・OpenCode の接続／解除ボタン、フェイルオーバー履歴、タスク別の上限、転送済みおよびローカル拒否リクエストを表示。" width="960" />
+  <img src="docs/screenshots/app-dashboard-ja-light.png" alt="Kestrel Desktop v0.6.0 の実画面：Claude Code・Codex・OpenCode の接続／解除ボタン、フェイルオーバー履歴、タスク別の上限、転送済みおよびローカル拒否リクエストを表示。" width="960" />
 </picture>
 
-<sub>Kestrel Desktop v0.5.1 の実画面キャプチャ（ライト／ダーク対応、ローカル mock 状態データで描画・有料 API 実通信ではありません）。Claude Code・Codex・OpenCode の可逆な接続／解除、タスク別上限、重複・上限超過のローカル遮断を表示しています。</sub>
+<sub>Kestrel Desktop v0.6.0 の実画面キャプチャ（ライト／ダーク対応、ローカル mock 状態データで描画・有料 API 実通信ではありません）。Claude Code・Codex・OpenCode の可逆な接続／解除、タスク別上限、重複・上限超過のローカル遮断を表示しています。</sub>
 
 </div>
 
@@ -32,10 +32,10 @@
 
 ### 最短で試す手順
 
-1. **デスクトップアプリ（v0.5.1）：** [macOS arm64 (.dmg)](https://github.com/wnzai/kestrel/releases/download/v0.5.1/kestrel-desktop-macos-arm64.dmg)・[Windows x64 (.msi)](https://github.com/wnzai/kestrel/releases/download/v0.5.1/kestrel-desktop-windows-x64.msi)・[Linux x64 (.AppImage)](https://github.com/wnzai/kestrel/releases/download/v0.5.1/kestrel-desktop-linux-x64.AppImage) をダウンロード（未署名のため [Releases](https://github.com/wnzai/kestrel/releases/tag/v0.5.1) の `SHA256SUMS.txt` を確認してください）。起動して `127.0.0.1:8787` 稼働を確認し、Claude Code・Codex・OpenCode の **接続** をクリック（いつでも **解除** で復元できます）。
+1. **デスクトップアプリ（v0.6.0）：** [macOS arm64 (.dmg)](https://github.com/wnzai/kestrel/releases/download/v0.6.0/kestrel-desktop-macos-arm64.dmg)・[Windows x64 (.msi)](https://github.com/wnzai/kestrel/releases/download/v0.6.0/kestrel-desktop-windows-x64.msi)・[Linux x64 (.AppImage)](https://github.com/wnzai/kestrel/releases/download/v0.6.0/kestrel-desktop-linux-x64.AppImage) をダウンロード（未署名のため [Releases](https://github.com/wnzai/kestrel/releases/tag/v0.6.0) の `SHA256SUMS.txt` を確認してください）。起動して `127.0.0.1:8787` 稼働を確認し、Claude Code・Codex・OpenCode の **接続** をクリック（いつでも **解除** で復元できます）。
 2. **CLI（macOS arm64 / Linux x86_64）：**
    ```sh
-   curl -fsSL https://raw.githubusercontent.com/wnzai/kestrel/v0.5.1/scripts/install.sh | sh -s -- v0.5.1
+   curl -fsSL https://raw.githubusercontent.com/wnzai/kestrel/v0.6.0/scripts/install.sh | sh -s -- v0.6.0
    kestrel init --upstream http://127.0.0.1:8080 && kestrel up
    kestrel connect codex && kestrel doctor   # 復元: kestrel disconnect codex && kestrel down
    ```
@@ -71,7 +71,7 @@ kestrel serve --anthropic-upstream http://127.0.0.1:8081 --openai-upstream http:
 
 接続失敗、タイムアウト、HTTP 429/5xx、明示的な枠の超過（402/422）の場合のみ順に切り替えます。配信開始後や空の HTTP 200 では切り替えません。タイムアウト時も元のサーバーで処理済みの可能性があります。 **信頼できる転送先のみ指定してください。各転送先に元の本文と Authorization または x-api-key が送られます。テレメトリはありません。** POST 送信後の切替には --shared-idempotency と信頼済み接続先で共有する Idempotency-Key が必要です。
 
-`GET /kestrel/status` → `upstreams`, `current_upstream`, `failover_count`, `failovers` · [CLI / Desktop](docs/architecture.md) · [v0.5.1 リリースノート](docs/releases/v0.5.1.md)（Messages → Chat 変換、トレイ操作、LAN モバイル画面）
+`GET /kestrel/status` → `upstreams`, `current_upstream`, `failover_count`, `failovers` · [CLI / Desktop](docs/architecture.md) · [v0.6.0 リリースノート](docs/releases/v0.6.0.md)（双方向 Chat ↔ Messages とステートレス Responses 変換、SSE 検証、503 安全切替、正式署名 Android APK）
 
 
 - **利用上限** — 本文のバイト数をリクエストごとに、合計バイト数と回数を X-Kestrel-Task-Id ごとに制限します。HTTP 400 の error.message に変更すべき引数を示し、reason、estimate、limit を返します。
@@ -95,7 +95,7 @@ curl -fsSL https://raw.githubusercontent.com/wnzai/kestrel/main/scripts/install.
 kestrel --version
 ```
 
-必要に応じて表示された `export PATH=...` で `~/.local/bin` を追加してください。バージョン指定は `... | sh -s -- v0.5.1`
+必要に応じて表示された `export PATH=...` で `~/.local/bin` を追加してください。バージョン指定は `... | sh -s -- v0.6.0`
 
 Windows x86_64 — ZIP と .sha256 をダウンロードし、Get-FileHash で検証します。 [デプロイ手順](docs/deployment.md#install-a-github-release)
 
@@ -212,7 +212,7 @@ curl --fail http://127.0.0.1:8787/healthz
   <img src="docs/screenshots/app-dashboard-light.png" alt="Kestrel Desktop · ダッシュボード" width="900" />
 </picture>
 
-[Kestrel Desktop v0.5.1](https://github.com/wnzai/kestrel/releases/tag/v0.5.1) · macOS arm64 (`.dmg`) · Windows x64 (`.msi`, `.exe`) · Linux x64 (`.AppImage`, `.deb`)
+[Kestrel Desktop v0.6.0](https://github.com/wnzai/kestrel/releases/tag/v0.6.0) · macOS arm64 (`.dmg`) · Windows x64 (`.msi`, `.exe`) · Linux x64 (`.AppImage`, `.deb`)
 
 インストーラーは未署名のため、macOS Gatekeeper や Windows SmartScreen で警告が表示される場合があります。
 
@@ -262,7 +262,7 @@ Apple M5 で即時応答するローカルモックを使用。モデル処理�
 
 Apple M5 (10 コア) · macOS 26.5 · 4 KiB + `x-api-key` · 22 × Anthropic SSE
 
-**v0.4.x · 2026-12-22** · [v0.5.1 ↗](docs/releases/v0.5.1.md#local-verification)
+**v0.4.x · 2026-12-22** · [v0.6.0 ↗](docs/releases/v0.6.0.md#local-verification)
 
 | API | p50 直結 | p50 Kestrel | p99 直結 | p99 Kestrel | スループット (直結) | スループット (Kestrel) |
 | --- | --- | --- | --- | --- | --- | --- |

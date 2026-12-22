@@ -8,18 +8,18 @@
 
 [Magpie](https://github.com/yetone/magpie) 的轻量本机替代方案：原样转发上游模型 ID，无需额外维护第二份模型目录。
 
-[下载 Mac (.dmg)](https://github.com/wnzai/kestrel/releases/download/v0.5.1/kestrel-desktop-macos-arm64.dmg) · [Windows (.msi)](https://github.com/wnzai/kestrel/releases/download/v0.5.1/kestrel-desktop-windows-x64.msi) · [Linux (.AppImage)](https://github.com/wnzai/kestrel/releases/download/v0.5.1/kestrel-desktop-linux-x64.AppImage) · [v0.5.1 发布说明](docs/releases/v0.5.1.md) · [在线暂停模拟](https://wnzai.github.io/kestrel/?lang=zh-CN#live-demo)
+[**官方网站**](https://wnzai.github.io/kestrel/) · [下载 Mac (.dmg)](https://github.com/wnzai/kestrel/releases/download/v0.6.0/kestrel-desktop-macos-arm64.dmg) · [Windows (.msi)](https://github.com/wnzai/kestrel/releases/download/v0.6.0/kestrel-desktop-windows-x64.msi) · [Linux (.AppImage)](https://github.com/wnzai/kestrel/releases/download/v0.6.0/kestrel-desktop-linux-x64.AppImage) · [Android (.apk)](https://github.com/wnzai/kestrel/releases/download/v0.6.0/kestrel-android-v0.6.0-vc9-release.apk) · [v0.6.0 发布说明](docs/releases/v0.6.0.md) · [在线暂停模拟](https://wnzai.github.io/kestrel/?lang=zh-CN#live-demo)
 
-[![Release v0.5.1](https://img.shields.io/badge/release-v0.5.1-0969da)](https://github.com/wnzai/kestrel/releases/tag/v0.5.1) [![CI](https://github.com/wnzai/kestrel/actions/workflows/ci.yml/badge.svg)](https://github.com/wnzai/kestrel/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-57606a)](LICENSE)
+[![Release v0.6.0](https://img.shields.io/badge/release-v0.6.0-0969da?style=flat-square)](https://github.com/wnzai/kestrel/releases/tag/v0.6.0) [![CI](https://github.com/wnzai/kestrel/actions/workflows/ci.yml/badge.svg)](https://github.com/wnzai/kestrel/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-57606a?style=flat-square)](LICENSE) [![GitHub Stars](https://img.shields.io/github/stars/wnzai/kestrel?style=flat-square)](https://github.com/wnzai/kestrel/stargazers)
 
 [English](README.md) · **简体中文** · [繁體中文](README.zh-TW.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Español](README.es.md) · [Deutsch](README.de.md) · [Français](README.fr.md)
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/app-dashboard-zh-dark.png" />
-  <img src="docs/screenshots/app-dashboard-zh-light.png" alt="Kestrel 桌面版 v0.5.1 真实界面：显示 Claude Code、Codex 与 OpenCode 可撤销接入按钮、故障转移记录、各任务请求与字节预算，以及已转发与本机拦截请求。" width="960" />
+  <img src="docs/screenshots/app-dashboard-zh-light.png" alt="Kestrel 桌面版 v0.6.0 真实界面：显示 Claude Code、Codex 与 OpenCode 可撤销接入按钮、故障转移记录、各任务请求与字节预算，以及已转发与本机拦截请求。" width="960" />
 </picture>
 
-<sub>Kestrel 桌面版 v0.5.1 真实界面实拍（亮/暗主题，由本机 mock 状态数据渲染，非付费上游实跑）。同屏展示 Claude Code / Codex / OpenCode 可撤销接入与断开、任务预算进度以及本机拦截的重复/超限请求。</sub>
+<sub>Kestrel 桌面版 v0.6.0 真实界面实拍（亮/暗主题，由本机 mock 状态数据渲染，非付费上游实跑）。同屏展示 Claude Code / Codex / OpenCode 可撤销接入与断开、任务预算进度以及本机拦截的重复/超限请求。</sub>
 
 </div>
 
@@ -32,10 +32,10 @@
 
 ### 最短试用路径
 
-1. **桌面 App（v0.5.1）：** 下载 [macOS arm64 (.dmg)](https://github.com/wnzai/kestrel/releases/download/v0.5.1/kestrel-desktop-macos-arm64.dmg)、[Windows x64 (.msi)](https://github.com/wnzai/kestrel/releases/download/v0.5.1/kestrel-desktop-windows-x64.msi) 或 [Linux x64 (.AppImage)](https://github.com/wnzai/kestrel/releases/download/v0.5.1/kestrel-desktop-linux-x64.AppImage)（安装包未签名，请在 [Releases](https://github.com/wnzai/kestrel/releases/tag/v0.5.1) 核对 `SHA256SUMS.txt`）。打开后确认顶部显示 `运行中: 127.0.0.1:8787`，直接点击 **接入** Claude Code / Codex / OpenCode（随时点 **断开** 还原）。
+1. **桌面 App（v0.6.0）：** 下载 [macOS arm64 (.dmg)](https://github.com/wnzai/kestrel/releases/download/v0.6.0/kestrel-desktop-macos-arm64.dmg)、[Windows x64 (.msi)](https://github.com/wnzai/kestrel/releases/download/v0.6.0/kestrel-desktop-windows-x64.msi) 或 [Linux x64 (.AppImage)](https://github.com/wnzai/kestrel/releases/download/v0.6.0/kestrel-desktop-linux-x64.AppImage)（安装包未签名，请在 [Releases](https://github.com/wnzai/kestrel/releases/tag/v0.6.0) 核对 `SHA256SUMS.txt`）。打开后确认顶部显示 `运行中: 127.0.0.1:8787`，直接点击 **接入** Claude Code / Codex / OpenCode（随时点 **断开** 还原）。
 2. **命令行 CLI（macOS arm64 / Linux x86_64）：**
    ```sh
-   curl -fsSL https://raw.githubusercontent.com/wnzai/kestrel/v0.5.1/scripts/install.sh | sh -s -- v0.5.1
+   curl -fsSL https://raw.githubusercontent.com/wnzai/kestrel/v0.6.0/scripts/install.sh | sh -s -- v0.6.0
    kestrel init --upstream http://127.0.0.1:8080 && kestrel up
    kestrel connect codex && kestrel doctor   # 可撤销：kestrel disconnect codex && kestrel down
    ```
@@ -98,7 +98,7 @@ kestrel serve \
   --shared-idempotency
 ```
 
-`GET /kestrel/status` → `upstreams`, `current_upstream`, `failover_count`, `failovers` · [CLI / Desktop](docs/architecture.md) · [v0.5.1 发布说明](docs/releases/v0.5.1.md)（Messages → Chat 转换、托盘控制与局域网手机端）
+`GET /kestrel/status` → `upstreams`, `current_upstream`, `failover_count`, `failovers` · [CLI / Desktop](docs/architecture.md) · [v0.6.0 发布说明](docs/releases/v0.6.0.md)（双向 Chat ↔ Messages 与无状态 Responses 桥接、SSE 校验、503 安全切换与正式签名 Android APK）
 
 
 
@@ -124,7 +124,7 @@ Linux x86_64 和 macOS arm64 可以安装 [GitHub Release](https://github.com/wn
 
 ```sh
 curl -fsSL https://raw.githubusercontent.com/wnzai/kestrel/main/scripts/install.sh | sh             # 最新版本
-curl -fsSL https://raw.githubusercontent.com/wnzai/kestrel/v0.5.1/scripts/install.sh | sh -s -- v0.5.1  # 指定版本
+curl -fsSL https://raw.githubusercontent.com/wnzai/kestrel/v0.6.0/scripts/install.sh | sh -s -- v0.6.0  # 指定版本
 ```
 
 如果提示 `~/.local/bin` 不在 `PATH` 中，按提示执行那行 `export PATH=...`。
@@ -147,9 +147,9 @@ Kestrel 桌面版（`app/`，Tauri 2）包装同一个 `kestrel` 二进制：一
   <img src="docs/screenshots/app-dashboard-zh-light.png" alt="Kestrel 桌面版面板：上游可连接、p50 和 p99 延迟、三个任务预算进度条（其中一个已用满），以及请求列表，两条被拦下的请求标红并显示原因。" width="900" />
 </picture>
 
-[Kestrel Desktop v0.5.1](https://github.com/wnzai/kestrel/releases/tag/v0.5.1) · macOS arm64 (`.dmg`) · Windows x64 (`.msi`, `.exe`) · Linux x64 (`.AppImage`, `.deb`)
+[Kestrel Desktop v0.6.0](https://github.com/wnzai/kestrel/releases/tag/v0.6.0) · macOS arm64 (`.dmg`) · Windows x64 (`.msi`, `.exe`) · Linux x64 (`.AppImage`, `.deb`) · [Android Companion APK (`v0.6.0`, `versionCode=9`，本地离线固定密钥签名)](https://github.com/wnzai/kestrel/releases/download/v0.6.0/kestrel-android-v0.6.0-vc9-release.apk)
 
-安装包未签名，macOS Gatekeeper 和 Windows SmartScreen 可能会显示警告。本地构建：
+桌面安装包未签名，macOS Gatekeeper 和 Windows SmartScreen 可能会显示警告；Android APK 校验指纹见 [`mobile/android/SIGNING.md`](mobile/android/SIGNING.md)。本地构建桌面版：
 
 ```sh
 cargo build --release --locked
@@ -328,7 +328,7 @@ curl -s http://127.0.0.1:8787/v1/chat/completions \
 
 在 Apple M5（10 核）、macOS 26.5 上，用 release 构建对本进程内立即响应的 mock 上游实测，每个请求带 4 KiB 请求体和 `x-api-key`。流式回复是 22 个逐块发送的 Anthropic 风格 SSE 事件。“直连”指同一客户端不经 Kestrel 直接请求 mock，取三次运行的中位数：
 
-**v0.4.x · 2026-12-22** · [v0.5.1 ↗](docs/releases/v0.5.1.md#local-verification)
+**v0.4.x · 2026-12-22** · [v0.6.0 ↗](docs/releases/v0.6.0.md#local-verification)
 
 | 场景 | 直连 p50 | 经 Kestrel p50 | 直连 p99 | 经 Kestrel p99 | 直连吞吐 | 经 Kestrel 吞吐 |
 | --- | --- | --- | --- | --- | --- | --- |

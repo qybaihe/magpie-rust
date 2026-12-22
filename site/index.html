@@ -10,13 +10,13 @@
 <meta name="theme-color" content="#FBF7F1" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0F1620" media="(prefers-color-scheme: dark)">
 <meta name="color-scheme" content="dark light">
-<meta property="og:title" content="Kestrel v0.5.1 · One local gateway for Claude Code, Codex &amp; OpenCode">
+<meta property="og:title" content="Kestrel v0.6.0 · One local gateway for Claude Code, Codex &amp; OpenCode">
 <meta property="og:description" content="Per-task budgets, duplicate blocking, reversible client wiring and local pause controls on 127.0.0.1:8787.">
 <meta property="og:image" content="https://wnzai.github.io/kestrel/social-preview.png?v=051-2">
 <meta property="og:image:width" content="1280">
 <meta property="og:image:height" content="640">
 <meta name="twitter:card" content="summary_large_image">
-<title>Kestrel v0.5.1 · Local Rust AI gateway for agent budgets</title>
+<title>Kestrel v0.6.0 · Local Rust AI gateway for agent budgets</title>
 <style>
 :root {
   --bg: #0F1620; --panel: #17212C; --panel-soft: #121B25; --line: #2C3A49; --text: #F5E6CF; --muted: #A9B4BF;
@@ -319,7 +319,7 @@ footer p { margin: .25rem 0; }
 <main id="main" class="wrap">
   <div class="hero" id="start">
     <div class="hero-head">
-      <p class="eyebrow">KESTREL / 0.5.1 · RUST · MIT</p>
+      <p class="eyebrow">KESTREL / 0.6.0 · RUST · MIT</p>
       <h1><span data-i18n="headline">One local gateway for Claude Code, Codex &amp; OpenCode.</span></h1>
       <p class="lead"><span data-i18n="intro">Stop editing three configs. Route Claude Code, Codex and OpenCode through one local gateway. Allowed requests go to your chosen provider.</span></p>
     </div>
@@ -385,9 +385,9 @@ footer p { margin: .25rem 0; }
       </div>
 
       <div class="test-pkg-note">
-        <span class="badge warn" data-i18n="androidTestBadge">Android Debug APK · Test build</span>
-        <span data-i18n="androidTestNote">Not a signed store release. CI test artifacts require GitHub sign-in and expire; use the LAN PWA for regular phone pairing.</span>
-        <a href="https://github.com/wnzai/kestrel/actions/workflows/mobile.yml?query=branch%3Av0.5.1" data-i18n="androidTestLink">CI test artifact ↗</a>
+        <span class="badge warn" data-i18n="androidTestBadge">Android APK · Release-signed</span>
+        <span data-i18n="androidTestNote">Offline release-signed APK (not a Play Store listing). Verify its .sha256 and pinned certificate fingerprint before sideloading, or use the LAN PWA.</span>
+        <a href="https://github.com/wnzai/kestrel/releases/download/v0.6.0/kestrel-android-v0.6.0-vc9-release.apk" data-i18n="androidTestLink">Download Android APK ↗</a>
       </div>
     </div>
 
@@ -396,9 +396,9 @@ footer p { margin: .25rem 0; }
       <div class="onboard-top">
         <div>
           <h2 data-i18n="desktopStartTitle">Install for your system, then confirm it is running</h2>
-          <p class="onboard-sub" data-i18n="desktopStartSub">Pick your OS to download Kestrel Desktop v0.5.1 or use the CLI. Verify the gateway locally before connecting clients.</p>
+          <p class="onboard-sub" data-i18n="desktopStartSub">Pick your OS to download Kestrel Desktop v0.6.0 or use the CLI. Verify the gateway locally before connecting clients.</p>
         </div>
-        <span class="badge" id="os-detected-badge">v0.5.1</span>
+        <span class="badge" id="os-detected-badge">v0.6.0</span>
       </div>
 
       <div class="os-row" role="group" aria-label="Operating system">
@@ -408,7 +408,7 @@ footer p { margin: .25rem 0; }
       </div>
 
       <div class="cta-row">
-        <a class="btn primary" id="os-download-btn" href="https://github.com/wnzai/kestrel/releases/download/v0.5.1/kestrel-desktop-macos-arm64.dmg">Download Desktop v0.5.1</a>
+        <a class="btn primary" id="os-download-btn" href="https://github.com/wnzai/kestrel/releases/download/v0.6.0/kestrel-desktop-macos-arm64.dmg">Download Desktop v0.6.0</a>
         <button class="btn" type="button" id="copy">⧉ <span data-i18n="copyInstall">Copy install command</span></button>
         <a class="btn subtle" href="#live-demo" data-i18n="tryDemoCta">Try Pause &amp; Resume demo</a>
         <a class="btn subtle" href="https://github.com/wnzai/kestrel">GitHub ↗</a>
@@ -508,7 +508,7 @@ footer p { margin: .25rem 0; }
       <div>
         <p>macOS arm64 (.dmg) · Windows x64 (.msi, .exe) · Linux x64 (.AppImage, .deb)</p>
         <p><span data-i18n="artifacts">The installers are unsigned. macOS Gatekeeper and Windows SmartScreen may show warnings.</span></p>
-        <a class="btn" href="https://github.com/wnzai/kestrel/releases/tag/v0.5.1">Kestrel Desktop v0.5.1 ↗</a>
+        <a class="btn" href="https://github.com/wnzai/kestrel/releases/tag/v0.6.0">Kestrel Desktop v0.6.0 ↗</a>
       </div>
       <a href="app-wizard-light.png"><img src="app-wizard-light.png" data-alt="wizardTitle" alt="Set up Kestrel"></a>
     </div>
@@ -522,7 +522,7 @@ footer p { margin: .25rem 0; }
       <div class="card"><strong>+61 µs</strong><span>JSON · p50</span></div>
       <div class="card"><strong>3.8 MiB</strong><span>RAM · <span data-i18n="idle">idle</span></span></div>
     </div>
-    <p class="caption">macOS arm64 · v0.5.0 mock · 5.6 MiB <span data-i18n="loaded">after load</span> · <a href="https://github.com/wnzai/kestrel/blob/main/docs/releases/v0.5.1.md">v0.5.1 ↗</a></p>
+    <p class="caption">macOS arm64 · v0.5.0 mock · 5.6 MiB <span data-i18n="loaded">after load</span> · <a href="https://github.com/wnzai/kestrel/blob/main/docs/releases/v0.6.0.md">v0.6.0 ↗</a></p>
     <table><thead><tr><th>Magpie / Raw API</th><th>Kestrel</th></tr></thead><tbody>
       <tr><td data-i18n="pain1"></td><td data-i18n="gain1"></td></tr>
       <tr><td data-i18n="pain2"></td><td data-i18n="gain2"></td></tr>
@@ -566,8 +566,8 @@ footer p { margin: .25rem 0; }
     <div class="two">
       <div>
         <h3>Linux x86_64 · macOS arm64</h3>
-        <p><span data-i18n="installer">The installer checks v0.5.1 against .sha256 and installs it in ~/.local/bin.</span></p>
-        <pre><code>curl -fsSL https://raw.githubusercontent.com/wnzai/kestrel/v0.5.1/scripts/install.sh | sh -s -- v0.5.1
+        <p><span data-i18n="installer">The installer checks v0.6.0 against .sha256 and installs it in ~/.local/bin.</span></p>
+        <pre><code>curl -fsSL https://raw.githubusercontent.com/wnzai/kestrel/v0.6.0/scripts/install.sh | sh -s -- v0.6.0
 kestrel init --upstream https://api.anthropic.com
 kestrel serve
 export ANTHROPIC_BASE_URL=http://127.0.0.1:8787
@@ -576,7 +576,7 @@ claude</code></pre>
       </div>
       <div>
         <h3>Windows x86_64</h3>
-        <p><a href="https://github.com/wnzai/kestrel/releases/tag/v0.5.1"><span data-i18n="release">Releases</span></a> · <span data-i18n="windows">Download the ZIP and .sha256, then verify with Get-FileHash.</span></p>
+        <p><a href="https://github.com/wnzai/kestrel/releases/tag/v0.6.0"><span data-i18n="release">Releases</span></a> · <span data-i18n="windows">Download the ZIP and .sha256, then verify with Get-FileHash.</span></p>
         <h3><span data-i18n="source">Build from source with stable Rust and Cargo</span></h3>
         <pre><code>cargo build --release --locked
 ./target/release/kestrel --version</code></pre>
@@ -629,11 +629,11 @@ kestrel serve --max-task-requests 16 --duplicate-window-ms 2000</code></pre>
 
   <section id="companion" class="card" style="display:flex;align-items:center;justify-content:space-around;gap:2rem;flex-wrap:wrap">
     <div style="max-width:29rem">
-      <h2>Kestrel Companion · v0.5.1</h2>
-      <p style="margin-bottom:.75rem" data-i18n="companion">Messages → Chat bridge, tray controls and a LAN companion with optional controls. Offline mode keeps the interface only.</p>
-      <p style="margin-bottom:.85rem"><span class="badge warn" data-i18n="androidTestBadge">Android Debug APK · Test build</span></p>
-      <p style="margin-bottom:.85rem" data-i18n="androidTestNote">Not a signed store release. CI test artifacts require GitHub sign-in and expire; use the LAN PWA for regular phone pairing.</p>
-      <p><a href="https://github.com/wnzai/kestrel/blob/main/docs/releases/v0.5.1.md">HTTPS · QR · PWA →</a> · <a href="https://github.com/wnzai/kestrel/actions/workflows/mobile.yml?query=branch%3Av0.5.1" data-i18n="androidTestLink">CI test artifact ↗</a></p>
+      <h2>Kestrel Companion · v0.6.0</h2>
+      <p style="margin-bottom:.75rem" data-i18n="companion">Bidirectional Chat ↔ Messages and stateless Responses bridges, SSE checks, safe 503 failover, tray controls and a LAN companion. Offline mode keeps the interface only.</p>
+      <p style="margin-bottom:.85rem"><span class="badge warn" data-i18n="androidTestBadge">Android APK · Release-signed</span></p>
+      <p style="margin-bottom:.85rem" data-i18n="androidTestNote">Offline release-signed APK (not a Play Store listing). Verify its .sha256 and pinned certificate fingerprint before sideloading, or use the LAN PWA.</p>
+      <p><a href="https://github.com/wnzai/kestrel/blob/main/docs/releases/v0.6.0.md">HTTPS · QR · PWA →</a> · <a href="https://github.com/wnzai/kestrel/releases/download/v0.6.0/kestrel-android-v0.6.0-vc9-release.apk" data-i18n="androidTestLink">Download Android APK ↗</a></p>
     </div>
     <picture><source media="(prefers-color-scheme: dark)" srcset="phone-dark.png">
       <img src="phone-light.png" width="234" height="506" style="border-radius:20px" alt="Kestrel Companion · mock.local">

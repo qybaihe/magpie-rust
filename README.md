@@ -8,18 +8,18 @@
 
 A lightweight local alternative to [Magpie](https://github.com/yetone/magpie) that forwards your upstream model IDs unchanged, without maintaining a second model catalog.
 
-[Download Mac (.dmg)](https://github.com/wnzai/kestrel/releases/download/v0.5.1/kestrel-desktop-macos-arm64.dmg) · [Windows (.msi)](https://github.com/wnzai/kestrel/releases/download/v0.5.1/kestrel-desktop-windows-x64.msi) · [Linux (.AppImage)](https://github.com/wnzai/kestrel/releases/download/v0.5.1/kestrel-desktop-linux-x64.AppImage) · [v0.5.1 Release Notes](docs/releases/v0.5.1.md) · [Pause Demo (Simulated)](https://wnzai.github.io/kestrel/?lang=en#live-demo)
+[**Official Website**](https://wnzai.github.io/kestrel/) · [Download Mac (.dmg)](https://github.com/wnzai/kestrel/releases/download/v0.6.0/kestrel-desktop-macos-arm64.dmg) · [Windows (.msi)](https://github.com/wnzai/kestrel/releases/download/v0.6.0/kestrel-desktop-windows-x64.msi) · [Linux (.AppImage)](https://github.com/wnzai/kestrel/releases/download/v0.6.0/kestrel-desktop-linux-x64.AppImage) · [Android (.apk)](https://github.com/wnzai/kestrel/releases/download/v0.6.0/kestrel-android-v0.6.0-vc9-release.apk) · [v0.6.0 Release Notes](docs/releases/v0.6.0.md) · [Pause Demo (Simulated)](https://wnzai.github.io/kestrel/?lang=en#live-demo)
 
-[![Release v0.5.1](https://img.shields.io/badge/release-v0.5.1-0969da)](https://github.com/wnzai/kestrel/releases/tag/v0.5.1) [![CI](https://github.com/wnzai/kestrel/actions/workflows/ci.yml/badge.svg)](https://github.com/wnzai/kestrel/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-57606a)](LICENSE)
+[![Release v0.6.0](https://img.shields.io/badge/release-v0.6.0-0969da?style=flat-square)](https://github.com/wnzai/kestrel/releases/tag/v0.6.0) [![CI](https://github.com/wnzai/kestrel/actions/workflows/ci.yml/badge.svg)](https://github.com/wnzai/kestrel/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-57606a?style=flat-square)](LICENSE) [![GitHub Stars](https://img.shields.io/github/stars/wnzai/kestrel?style=flat-square)](https://github.com/wnzai/kestrel/stargazers)
 
 **English** · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Español](README.es.md) · [Deutsch](README.de.md) · [Français](README.fr.md)
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/app-dashboard-dark.png" />
-  <img src="docs/screenshots/app-dashboard-light.png" alt="Kestrel Desktop v0.5.1 real UI showing reversible Claude Code, Codex, and OpenCode wiring, failover history, per-task budgets, and recent forwarded or locally blocked requests." width="960" />
+  <img src="docs/screenshots/app-dashboard-light.png" alt="Kestrel Desktop v0.6.0 real UI showing reversible Claude Code, Codex, and OpenCode wiring, failover history, per-task budgets, and recent forwarded or locally blocked requests." width="960" />
 </picture>
 
-<sub>Kestrel Desktop v0.5.1 real UI (light &amp; dark, rendered with local mock status data — not a live paid provider run). Shows reversible Connect/Disconnect for Claude Code, Codex, and OpenCode, per-task budgets, and locally blocked duplicate/over-budget requests.</sub>
+<sub>Kestrel Desktop v0.6.0 real UI (light &amp; dark, rendered with local mock status data — not a live paid provider run). Shows reversible Connect/Disconnect for Claude Code, Codex, and OpenCode, per-task budgets, and locally blocked duplicate/over-budget requests.</sub>
 
 </div>
 
@@ -32,10 +32,10 @@ Built for developers running **Claude Code**, **Codex**, and **OpenCode** agains
 
 ### Shortest path to try Kestrel
 
-1. **Desktop app (v0.5.1):** Download [macOS arm64 (.dmg)](https://github.com/wnzai/kestrel/releases/download/v0.5.1/kestrel-desktop-macos-arm64.dmg), [Windows x64 (.msi)](https://github.com/wnzai/kestrel/releases/download/v0.5.1/kestrel-desktop-windows-x64.msi), or [Linux x64 (.AppImage)](https://github.com/wnzai/kestrel/releases/download/v0.5.1/kestrel-desktop-linux-x64.AppImage) (unsigned installers; verify `SHA256SUMS.txt` on [Releases](https://github.com/wnzai/kestrel/releases/tag/v0.5.1)). Open Kestrel Desktop, confirm `Running on 127.0.0.1:8787`, and click **Connect** for Claude Code, Codex, or OpenCode (click **Disconnect** anytime to restore).
+1. **Desktop app (v0.6.0):** Download [macOS arm64 (.dmg)](https://github.com/wnzai/kestrel/releases/download/v0.6.0/kestrel-desktop-macos-arm64.dmg), [Windows x64 (.msi)](https://github.com/wnzai/kestrel/releases/download/v0.6.0/kestrel-desktop-windows-x64.msi), or [Linux x64 (.AppImage)](https://github.com/wnzai/kestrel/releases/download/v0.6.0/kestrel-desktop-linux-x64.AppImage) (unsigned installers; verify `SHA256SUMS.txt` on [Releases](https://github.com/wnzai/kestrel/releases/tag/v0.6.0)). Open Kestrel Desktop, confirm `Running on 127.0.0.1:8787`, and click **Connect** for Claude Code, Codex, or OpenCode (click **Disconnect** anytime to restore).
 2. **CLI (macOS arm64 / Linux x86_64):**
    ```sh
-   curl -fsSL https://raw.githubusercontent.com/wnzai/kestrel/v0.5.1/scripts/install.sh | sh -s -- v0.5.1
+   curl -fsSL https://raw.githubusercontent.com/wnzai/kestrel/v0.6.0/scripts/install.sh | sh -s -- v0.6.0
    kestrel init --upstream http://127.0.0.1:8080 && kestrel up
    kestrel connect codex && kestrel doctor   # reversible: kestrel disconnect codex && kestrel down
    ```
@@ -98,7 +98,7 @@ kestrel serve \
   --shared-idempotency
 ```
 
-`GET /kestrel/status` → `upstreams`, `current_upstream`, `failover_count`, `failovers` · [CLI / Desktop](docs/architecture.md) · [v0.5.1 release notes](docs/releases/v0.5.1.md) (Messages → Chat bridge, tray controls, and LAN companion)
+`GET /kestrel/status` → `upstreams`, `current_upstream`, `failover_count`, `failovers` · [CLI / Desktop](docs/architecture.md) · [v0.6.0 release notes](docs/releases/v0.6.0.md) (bidirectional Chat ↔ Messages & stateless Responses bridges, SSE checks, safe 503 failover, and release-signed Android Companion APK)
 
 
 - **Local only by default.** It binds to `127.0.0.1:8787`, runs as a single binary, and needs no GUI. It never starts a model.
@@ -125,7 +125,7 @@ curl -fsSL https://raw.githubusercontent.com/wnzai/kestrel/main/scripts/install.
 kestrel --version
 ```
 
-If the installer says `~/.local/bin` is not on your `PATH`, run the `export PATH=...` line it prints. To pin a version, pass the tag: `... | sh -s -- v0.5.1`. Windows: download the `.zip` from the release and follow [deployment](docs/deployment.md#install-a-github-release). From source: `cargo install --locked --git https://github.com/wnzai/kestrel`.
+If the installer says `~/.local/bin` is not on your `PATH`, run the `export PATH=...` line it prints. To pin a version, pass the tag: `... | sh -s -- v0.6.0`. Windows: download the `.zip` from the release and follow [deployment](docs/deployment.md#install-a-github-release). From source: `cargo install --locked --git https://github.com/wnzai/kestrel`.
 
 ### 2. Configure and start
 
@@ -232,7 +232,7 @@ Kestrel Desktop (`app/`, Tauri 2) wraps the same `kestrel` binary. It starts and
   <img src="docs/screenshots/app-dashboard-light.png" alt="Kestrel Desktop dashboard: upstream reachable, latency p50 and p99, three task budget bars with one full, and a request list with two blocked requests highlighted in red with their reasons." width="900" />
 </picture>
 
-[Kestrel Desktop v0.5.1](https://github.com/wnzai/kestrel/releases/tag/v0.5.1) is available for macOS arm64 (`.dmg`), Windows x64 (`.msi` and setup `.exe`) and Linux x64 (`.AppImage` and `.deb`). The installers are unsigned. macOS Gatekeeper and Windows SmartScreen may show warnings. To build locally:
+[Kestrel Desktop v0.6.0](https://github.com/wnzai/kestrel/releases/tag/v0.6.0) is available for macOS arm64 (`.dmg`), Windows x64 (`.msi` and setup `.exe`) and Linux x64 (`.AppImage` and `.deb`). The desktop installers are unsigned (macOS Gatekeeper and Windows SmartScreen may show warnings). The [Android Companion APK (`v0.6.0`, `versionCode=9`)](https://github.com/wnzai/kestrel/releases/download/v0.6.0/kestrel-android-v0.6.0-vc9-release.apk) is offline release-signed with a pinned certificate (see [`mobile/android/SIGNING.md`](mobile/android/SIGNING.md)). To build Desktop locally:
 
 ```sh
 cargo build --release --locked
@@ -266,7 +266,7 @@ Every message below is what Kestrel prints. Rejections reach the client as HTTP 
 
 Measured on an Apple M5 (10 cores), macOS 26.5, historical v0.4.x release build, against an in-process mock upstream that replies instantly. Each request carries a 4 KiB body with `x-api-key`. The streaming reply is 22 Anthropic-style SSE events, each sent as its own chunk. "Direct" is the same client hitting the mock without Kestrel. Medians of three runs:
 
-**v0.4.x · 2026-12-22** · [v0.5.1 ↗](docs/releases/v0.5.1.md#local-verification)
+**v0.4.x · 2026-12-22** · [v0.6.0 ↗](docs/releases/v0.6.0.md#local-verification)
 
 | Scenario | p50 direct | p50 via Kestrel | p99 direct | p99 via Kestrel | Throughput direct | Throughput via Kestrel |
 | --- | --- | --- | --- | --- | --- | --- |

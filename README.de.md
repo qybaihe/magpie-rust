@@ -8,18 +8,18 @@
 
 Eine schlanke lokale Alternative zu [Magpie](https://github.com/yetone/magpie), die Modell-IDs unverändert weiterleitet, ohne einen zweiten Modellkatalog zu pflegen.
 
-[Mac (.dmg)](https://github.com/wnzai/kestrel/releases/download/v0.5.1/kestrel-desktop-macos-arm64.dmg) · [Windows (.msi)](https://github.com/wnzai/kestrel/releases/download/v0.5.1/kestrel-desktop-windows-x64.msi) · [Linux (.AppImage)](https://github.com/wnzai/kestrel/releases/download/v0.5.1/kestrel-desktop-linux-x64.AppImage) · [Hinweise zu v0.5.1](docs/releases/v0.5.1.md) · [Pause-Demo (simuliert)](https://wnzai.github.io/kestrel/?lang=de#live-demo)
+[**Offizielle Website**](https://wnzai.github.io/kestrel/) · [Mac (.dmg)](https://github.com/wnzai/kestrel/releases/download/v0.6.0/kestrel-desktop-macos-arm64.dmg) · [Windows (.msi)](https://github.com/wnzai/kestrel/releases/download/v0.6.0/kestrel-desktop-windows-x64.msi) · [Linux (.AppImage)](https://github.com/wnzai/kestrel/releases/download/v0.6.0/kestrel-desktop-linux-x64.AppImage) · [Android (.apk)](https://github.com/wnzai/kestrel/releases/download/v0.6.0/kestrel-android-v0.6.0-vc9-release.apk) · [Hinweise zu v0.6.0](docs/releases/v0.6.0.md) · [Pause-Demo (simuliert)](https://wnzai.github.io/kestrel/?lang=de#live-demo)
 
-[![Release v0.5.1](https://img.shields.io/badge/release-v0.5.1-0969da)](https://github.com/wnzai/kestrel/releases/tag/v0.5.1) [![CI](https://github.com/wnzai/kestrel/actions/workflows/ci.yml/badge.svg)](https://github.com/wnzai/kestrel/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-57606a)](LICENSE)
+[![Release v0.6.0](https://img.shields.io/badge/release-v0.6.0-0969da?style=flat-square)](https://github.com/wnzai/kestrel/releases/tag/v0.6.0) [![CI](https://github.com/wnzai/kestrel/actions/workflows/ci.yml/badge.svg)](https://github.com/wnzai/kestrel/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-57606a?style=flat-square)](LICENSE) [![GitHub Stars](https://img.shields.io/github/stars/wnzai/kestrel?style=flat-square)](https://github.com/wnzai/kestrel/stargazers)
 
 [English](README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Español](README.es.md) · **Deutsch** · [Français](README.fr.md)
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/app-dashboard-dark.png" />
-  <img src="docs/screenshots/app-dashboard-light.png" alt="Echte Oberfläche von Kestrel Desktop v0.5.1 mit rückgängig machbarer Verbindung für Claude Code, Codex und OpenCode, Ausweichverlauf, Aufgaben-Budgets sowie weitergeleiteten und lokal blockierten Anfragen." width="960" />
+  <img src="docs/screenshots/app-dashboard-light.png" alt="Echte Oberfläche von Kestrel Desktop v0.6.0 mit rückgängig machbarer Verbindung für Claude Code, Codex und OpenCode, Ausweichverlauf, Aufgaben-Budgets sowie weitergeleiteten und lokal blockierten Anfragen." width="960" />
 </picture>
 
-<sub>Echte Oberfläche von Kestrel Desktop v0.5.1 (Hell &amp; Dunkel, gerendert mit lokalen Mock-Statusdaten — kein Live-Aufruf bezahlter Anbieter). Zeigt Connect/Disconnect für Claude Code, Codex und OpenCode, Aufgaben-Budgets sowie lokal blockierte Duplikat- und Limit-Anfragen.</sub>
+<sub>Echte Oberfläche von Kestrel Desktop v0.6.0 (Hell &amp; Dunkel, gerendert mit lokalen Mock-Statusdaten — kein Live-Aufruf bezahlter Anbieter). Zeigt Connect/Disconnect für Claude Code, Codex und OpenCode, Aufgaben-Budgets sowie lokal blockierte Duplikat- und Limit-Anfragen.</sub>
 
 </div>
 
@@ -32,10 +32,10 @@ Für Entwickler, die **Claude Code**, **Codex** und **OpenCode** gegen eigene AP
 
 ### Kürzester Weg zum Ausprobieren
 
-1. **Desktop-App (v0.5.1):** Lade [macOS arm64 (.dmg)](https://github.com/wnzai/kestrel/releases/download/v0.5.1/kestrel-desktop-macos-arm64.dmg), [Windows x64 (.msi)](https://github.com/wnzai/kestrel/releases/download/v0.5.1/kestrel-desktop-windows-x64.msi) oder [Linux x64 (.AppImage)](https://github.com/wnzai/kestrel/releases/download/v0.5.1/kestrel-desktop-linux-x64.AppImage) herunter (unsignierte Installer; prüfe `SHA256SUMS.txt` unter [Releases](https://github.com/wnzai/kestrel/releases/tag/v0.5.1)). Öffne Kestrel Desktop, prüfe `Running on 127.0.0.1:8787` und klicke **Connect** für Claude Code, Codex oder OpenCode (**Disconnect** stellt den Originalzustand wieder her).
+1. **Desktop-App (v0.6.0):** Lade [macOS arm64 (.dmg)](https://github.com/wnzai/kestrel/releases/download/v0.6.0/kestrel-desktop-macos-arm64.dmg), [Windows x64 (.msi)](https://github.com/wnzai/kestrel/releases/download/v0.6.0/kestrel-desktop-windows-x64.msi) oder [Linux x64 (.AppImage)](https://github.com/wnzai/kestrel/releases/download/v0.6.0/kestrel-desktop-linux-x64.AppImage) herunter (unsignierte Installer; prüfe `SHA256SUMS.txt` unter [Releases](https://github.com/wnzai/kestrel/releases/tag/v0.6.0)). Öffne Kestrel Desktop, prüfe `Running on 127.0.0.1:8787` und klicke **Connect** für Claude Code, Codex oder OpenCode (**Disconnect** stellt den Originalzustand wieder her).
 2. **CLI (macOS arm64 / Linux x86_64):**
    ```sh
-   curl -fsSL https://raw.githubusercontent.com/wnzai/kestrel/v0.5.1/scripts/install.sh | sh -s -- v0.5.1
+   curl -fsSL https://raw.githubusercontent.com/wnzai/kestrel/v0.6.0/scripts/install.sh | sh -s -- v0.6.0
    kestrel init --upstream http://127.0.0.1:8080 && kestrel up
    kestrel connect codex && kestrel doctor   # rückgängig: kestrel disconnect codex && kestrel down
    ```
@@ -71,7 +71,7 @@ kestrel serve --anthropic-upstream http://127.0.0.1:8081 --openai-upstream http:
 
 Wechsel in Reihenfolge nur bei Verbindungsfehler, Zeitüberschreitung, HTTP 429/5xx oder ausdrücklich erschöpftem Kontingent (402/422). Kein Wechsel bei leerem HTTP 200 oder nach Streambeginn. Trotz Zeitüberschreitung kann die erste Anfrage verarbeitet worden sein. **Nur vertrauenswürdige Ziele eintragen. Jeder angefragte Server erhält den ursprünglichen Inhalt und Authorization oder x-api-key. Keine Telemetrie.** Nach dem POST-Versand erfordert der Wechsel --shared-idempotency und gemeinsame Deduplizierung per Idempotency-Key bei vertrauenswürdigen Zielen.
 
-`GET /kestrel/status` → `upstreams`, `current_upstream`, `failover_count`, `failovers` · [CLI / Desktop](docs/architecture.md) · [Hinweise zu v0.5.1](docs/releases/v0.5.1.md) (Messages → Chat, Tray-Steuerung und mobile LAN-Ansicht)
+`GET /kestrel/status` → `upstreams`, `current_upstream`, `failover_count`, `failovers` · [CLI / Desktop](docs/architecture.md) · [Hinweise zu v0.6.0](docs/releases/v0.6.0.md) (bidirektionales Chat ↔ Messages & zustandsloses Responses-Bridge, SSE-Prüfung, sicheres 503-Failover und signiertes Android-APK)
 
 
 - **Budgets** — Begrenzt die Größe des Anfragekörpers sowie Gesamtbytes und Anfragen pro X-Kestrel-Task-Id. HTTP 400 nennt in error.message die anzupassende Option und liefert reason, estimate und limit.
@@ -95,7 +95,7 @@ curl -fsSL https://raw.githubusercontent.com/wnzai/kestrel/main/scripts/install.
 kestrel --version
 ```
 
-Füge bei Bedarf `~/.local/bin` mit der angezeigten Zeile `export PATH=...` hinzu. Für eine feste Version nutze `... | sh -s -- v0.5.1`
+Füge bei Bedarf `~/.local/bin` mit der angezeigten Zeile `export PATH=...` hinzu. Für eine feste Version nutze `... | sh -s -- v0.6.0`
 
 Windows x86_64 — Lade ZIP und .sha256 herunter und prüfe die Datei mit Get-FileHash. [Bereitstellung](docs/deployment.md#install-a-github-release)
 
@@ -212,7 +212,7 @@ curl --fail http://127.0.0.1:8787/healthz
   <img src="docs/screenshots/app-dashboard-light.png" alt="Kestrel Desktop · Übersicht" width="900" />
 </picture>
 
-[Kestrel Desktop v0.5.1](https://github.com/wnzai/kestrel/releases/tag/v0.5.1) · macOS arm64 (`.dmg`) · Windows x64 (`.msi`, `.exe`) · Linux x64 (`.AppImage`, `.deb`)
+[Kestrel Desktop v0.6.0](https://github.com/wnzai/kestrel/releases/tag/v0.6.0) · macOS arm64 (`.dmg`) · Windows x64 (`.msi`, `.exe`) · Linux x64 (`.AppImage`, `.deb`)
 
 Die Installationspakete sind nicht signiert. macOS Gatekeeper und Windows SmartScreen können Warnungen anzeigen.
 
@@ -262,7 +262,7 @@ Apple M5 mit sofort antwortendem lokalem Testserver, ohne Modelllaufzeit. Die Gr
 
 Apple M5 (10 Kerne) · macOS 26.5 · 4 KiB + `x-api-key` · 22 × Anthropic SSE
 
-**v0.4.x · 2026-12-22** · [v0.5.1 ↗](docs/releases/v0.5.1.md#local-verification)
+**v0.4.x · 2026-12-22** · [v0.6.0 ↗](docs/releases/v0.6.0.md#local-verification)
 
 | API | p50 Direkt | p50 Kestrel | p99 Direkt | p99 Kestrel | Durchsatz (Direkt) | Durchsatz (Kestrel) |
 | --- | --- | --- | --- | --- | --- | --- |

@@ -54,7 +54,7 @@ MONO = "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
 
 def render(t):
     return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 810" width="1440" height="810" role="img" aria-labelledby="title desc">
-  <title id="title">Kestrel Desktop v0.5.1 dashboard excerpt</title>
+  <title id="title">Kestrel Desktop v0.6.0 dashboard excerpt</title>
   <desc id="desc">Real Kestrel Desktop interface excerpt showing current upstream status, reversible Claude Code, Codex and OpenCode wiring, per-task budgets, blocked duplicate and over-budget requests, and the Stop/Pause gateway button.</desc>
   <rect width="1440" height="810" fill="{t['bg']}"/>
 
@@ -100,7 +100,7 @@ def render(t):
     <rect x="958" y="148" width="394" height="126" rx="14" fill="{t['soft']}" stroke="{t['line']}" stroke-width="1"/>
     <text x="982" y="178" font-size="13" font-weight="600" fill="{t['muted']}" letter-spacing="0.8">GATEWAY CONTROL</text>
     <text x="982" y="212" font-size="22" font-weight="700" fill="{t['text']}">Active · Pause anytime</text>
-    <text x="982" y="240" font-size="15" fill="{t['muted']}" font-family="{MONO}">kestrel 0.5.1 · 127.0.0.1:8787</text>
+    <text x="982" y="240" font-size="15" fill="{t['muted']}" font-family="{MONO}">kestrel 0.6.0 · 127.0.0.1:8787</text>
     <text x="982" y="262" font-size="14" fill="{t['muted']}">Desktop tray or paired LAN phone</text>
   </g>
 

@@ -8,18 +8,18 @@
 
 [Magpie](https://github.com/yetone/magpie)의 가벼운 로컬 대안으로, 별도 모델 카탈로그를 유지하지 않고 업스트림 모델 ID를 그대로 전달합니다.
 
-[Mac (.dmg)](https://github.com/wnzai/kestrel/releases/download/v0.5.1/kestrel-desktop-macos-arm64.dmg) · [Windows (.msi)](https://github.com/wnzai/kestrel/releases/download/v0.5.1/kestrel-desktop-windows-x64.msi) · [Linux (.AppImage)](https://github.com/wnzai/kestrel/releases/download/v0.5.1/kestrel-desktop-linux-x64.AppImage) · [v0.5.1 릴리스 노트](docs/releases/v0.5.1.md) · [일시정지 데모(시뮬레이션)](https://wnzai.github.io/kestrel/?lang=ko#live-demo)
+[**공식 웹사이트**](https://wnzai.github.io/kestrel/) · [Mac (.dmg)](https://github.com/wnzai/kestrel/releases/download/v0.6.0/kestrel-desktop-macos-arm64.dmg) · [Windows (.msi)](https://github.com/wnzai/kestrel/releases/download/v0.6.0/kestrel-desktop-windows-x64.msi) · [Linux (.AppImage)](https://github.com/wnzai/kestrel/releases/download/v0.6.0/kestrel-desktop-linux-x64.AppImage) · [Android (.apk)](https://github.com/wnzai/kestrel/releases/download/v0.6.0/kestrel-android-v0.6.0-vc9-release.apk) · [v0.6.0 릴리스 노트](docs/releases/v0.6.0.md) · [일시정지 데모(시뮬레이션)](https://wnzai.github.io/kestrel/?lang=ko#live-demo)
 
-[![Release v0.5.1](https://img.shields.io/badge/release-v0.5.1-0969da)](https://github.com/wnzai/kestrel/releases/tag/v0.5.1) [![CI](https://github.com/wnzai/kestrel/actions/workflows/ci.yml/badge.svg)](https://github.com/wnzai/kestrel/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-57606a)](LICENSE)
+[![Release v0.6.0](https://img.shields.io/badge/release-v0.6.0-0969da?style=flat-square)](https://github.com/wnzai/kestrel/releases/tag/v0.6.0) [![CI](https://github.com/wnzai/kestrel/actions/workflows/ci.yml/badge.svg)](https://github.com/wnzai/kestrel/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-57606a?style=flat-square)](LICENSE) [![GitHub Stars](https://img.shields.io/github/stars/wnzai/kestrel?style=flat-square)](https://github.com/wnzai/kestrel/stargazers)
 
 [English](README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [日本語](README.ja.md) · **한국어** · [Español](README.es.md) · [Deutsch](README.de.md) · [Français](README.fr.md)
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/app-dashboard-dark.png" />
-  <img src="docs/screenshots/app-dashboard-light.png" alt="Kestrel Desktop v0.5.1 실제 화면: Claude Code, Codex, OpenCode의 복원 가능한 연결/해제, 장애 조치 기록, 작업별 예산, 전달 및 로컬 차단 요청 표시." width="960" />
+  <img src="docs/screenshots/app-dashboard-light.png" alt="Kestrel Desktop v0.6.0 실제 화면: Claude Code, Codex, OpenCode의 복원 가능한 연결/해제, 장애 조치 기록, 작업별 예산, 전달 및 로컬 차단 요청 표시." width="960" />
 </picture>
 
-<sub>Kestrel Desktop v0.5.1 실제 UI 캡처(라이트/다크 지원, 로컬 mock 상태 데이터로 렌더링 — 유료 업스트림 실호출 아님). Claude Code, Codex, OpenCode 연결/해제, 작업별 예산, 중복·한도 초과 요청의 로컬 차단을 한 화면에 보여줍니다.</sub>
+<sub>Kestrel Desktop v0.6.0 실제 UI 캡처(라이트/다크 지원, 로컬 mock 상태 데이터로 렌더링 — 유료 업스트림 실호출 아님). Claude Code, Codex, OpenCode 연결/해제, 작업별 예산, 중복·한도 초과 요청의 로컬 차단을 한 화면에 보여줍니다.</sub>
 
 </div>
 
@@ -32,10 +32,10 @@
 
 ### 가장 빠른 체험 경로
 
-1. **데스크톱 앱(v0.5.1):** [macOS arm64 (.dmg)](https://github.com/wnzai/kestrel/releases/download/v0.5.1/kestrel-desktop-macos-arm64.dmg), [Windows x64 (.msi)](https://github.com/wnzai/kestrel/releases/download/v0.5.1/kestrel-desktop-windows-x64.msi), [Linux x64 (.AppImage)](https://github.com/wnzai/kestrel/releases/download/v0.5.1/kestrel-desktop-linux-x64.AppImage)를 내려받으세요(미서명 설치 파일이므로 [Releases](https://github.com/wnzai/kestrel/releases/tag/v0.5.1)의 `SHA256SUMS.txt`를 검증하세요). 앱에서 `Running on 127.0.0.1:8787`을 확인한 뒤 Claude Code, Codex, OpenCode의 **Connect**를 누르세요(**Disconnect**로 언제든 복원).
+1. **데스크톱 앱(v0.6.0):** [macOS arm64 (.dmg)](https://github.com/wnzai/kestrel/releases/download/v0.6.0/kestrel-desktop-macos-arm64.dmg), [Windows x64 (.msi)](https://github.com/wnzai/kestrel/releases/download/v0.6.0/kestrel-desktop-windows-x64.msi), [Linux x64 (.AppImage)](https://github.com/wnzai/kestrel/releases/download/v0.6.0/kestrel-desktop-linux-x64.AppImage)를 내려받으세요(미서명 설치 파일이므로 [Releases](https://github.com/wnzai/kestrel/releases/tag/v0.6.0)의 `SHA256SUMS.txt`를 검증하세요). 앱에서 `Running on 127.0.0.1:8787`을 확인한 뒤 Claude Code, Codex, OpenCode의 **Connect**를 누르세요(**Disconnect**로 언제든 복원).
 2. **CLI(macOS arm64 / Linux x86_64):**
    ```sh
-   curl -fsSL https://raw.githubusercontent.com/wnzai/kestrel/v0.5.1/scripts/install.sh | sh -s -- v0.5.1
+   curl -fsSL https://raw.githubusercontent.com/wnzai/kestrel/v0.6.0/scripts/install.sh | sh -s -- v0.6.0
    kestrel init --upstream http://127.0.0.1:8080 && kestrel up
    kestrel connect codex && kestrel doctor   # 복원: kestrel disconnect codex && kestrel down
    ```
@@ -71,7 +71,7 @@ kestrel serve --anthropic-upstream http://127.0.0.1:8081 --openai-upstream http:
 
 연결 실패, 시간 초과, HTTP 429/5xx 또는 명시적 할당량 소진(402/422)에만 순서대로 전환합니다. 스트림 시작 후나 빈 HTTP 200에는 전환하지 않습니다. 시간 초과 시에도 원래 서버에서 처리했을 수 있습니다. **신뢰하는 서버만 지정하세요. 시도하는 각 서버에 원래 본문과 Authorization 또는 x-api-key가 전달됩니다. 원격 측정은 없습니다.** POST 전송 후 전환하려면 --shared-idempotency 및 신뢰하는 서버 간 Idempotency-Key 중복 제거가 필요합니다.
 
-`GET /kestrel/status` → `upstreams`, `current_upstream`, `failover_count`, `failovers` · [CLI / Desktop](docs/architecture.md) · [v0.5.1 릴리스 노트](docs/releases/v0.5.1.md) (Messages → Chat 변환, 트레이 제어, LAN 모바일 화면)
+`GET /kestrel/status` → `upstreams`, `current_upstream`, `failover_count`, `failovers` · [CLI / Desktop](docs/architecture.md) · [v0.6.0 릴리스 노트](docs/releases/v0.6.0.md) (양방향 Chat ↔ Messages 및 무상태 Responses 브리지, SSE 검증, 503 안전 전환, 정식 서명 Android APK)
 
 
 - **사용 한도** — 요청별 본문 크기와 X-Kestrel-Task-Id별 총 바이트 및 요청 수를 제한합니다. HTTP 400의 error.message에 조정할 옵션을 표시하고 reason, estimate, limit을 반환합니다.
@@ -95,7 +95,7 @@ curl -fsSL https://raw.githubusercontent.com/wnzai/kestrel/main/scripts/install.
 kestrel --version
 ```
 
-필요하면 출력된 `export PATH=...`로 `~/.local/bin`을 추가하세요. 버전 고정 예시 `... | sh -s -- v0.5.1`
+필요하면 출력된 `export PATH=...`로 `~/.local/bin`을 추가하세요. 버전 고정 예시 `... | sh -s -- v0.6.0`
 
 Windows x86_64 — ZIP과 .sha256을 내려받아 Get-FileHash로 검증하세요. [배포 안내](docs/deployment.md#install-a-github-release)
 
@@ -212,7 +212,7 @@ curl --fail http://127.0.0.1:8787/healthz
   <img src="docs/screenshots/app-dashboard-light.png" alt="Kestrel Desktop · 대시보드" width="900" />
 </picture>
 
-[Kestrel Desktop v0.5.1](https://github.com/wnzai/kestrel/releases/tag/v0.5.1) · macOS arm64 (`.dmg`) · Windows x64 (`.msi`, `.exe`) · Linux x64 (`.AppImage`, `.deb`)
+[Kestrel Desktop v0.6.0](https://github.com/wnzai/kestrel/releases/tag/v0.6.0) · macOS arm64 (`.dmg`) · Windows x64 (`.msi`, `.exe`) · Linux x64 (`.AppImage`, `.deb`)
 
 설치 파일에 서명이 없어 macOS Gatekeeper와 Windows SmartScreen에서 경고가 표시될 수 있습니다.
 
@@ -262,7 +262,7 @@ Apple M5에서 즉시 응답하는 로컬 모의 서버로 측정했습니다. �
 
 Apple M5 (10코어) · macOS 26.5 · 4 KiB + `x-api-key` · 22 × Anthropic SSE
 
-**v0.4.x · 2026-12-22** · [v0.5.1 ↗](docs/releases/v0.5.1.md#local-verification)
+**v0.4.x · 2026-12-22** · [v0.6.0 ↗](docs/releases/v0.6.0.md#local-verification)
 
 | API | p50 직접 연결 | p50 Kestrel | p99 직접 연결 | p99 Kestrel | 처리량 (직접 연결) | 처리량 (Kestrel) |
 | --- | --- | --- | --- | --- | --- | --- |
