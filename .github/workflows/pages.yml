@@ -7,6 +7,7 @@ on:
       - 'site/**'
       - 'assets/**'
       - 'docs/screenshots/app-*.png'
+      - 'docs/screenshots/demo-*.gif'
       - '.github/workflows/pages.yml'
 
 permissions:
@@ -28,10 +29,10 @@ jobs:
           mkdir -p _site
           cp site/index.html site/languages.js _site/
           cp docs/screenshots/phone-*.png _site/
-          cp docs/screenshots/app-dashboard*.png docs/screenshots/app-wizard-light.png _site/
+          cp docs/screenshots/app-dashboard*.png docs/screenshots/app-wizard-light.png docs/screenshots/demo-*.gif _site/
           cp assets/social-preview.png assets/favicon.ico assets/logo-mark.svg \
             assets/logo-mark-180.png assets/logo-mark-192.png assets/logo-mark-512.png \
-            assets/showcase-light.svg assets/showcase-dark.svg assets/desktop-demo.gif _site/
+            assets/showcase-light.svg assets/showcase-dark.svg _site/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site

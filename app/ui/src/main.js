@@ -93,7 +93,7 @@ export function createApp(root, { bridge = createBridge(), storage = globalThis.
 
   function controls() {
     return `<section class="card controls-panel">
-      <div class="links">${[["claude","Claude Code"],["codex","Codex"],["opencode","OpenCode"]].map(([id,name]) => {
+      <div class="links">${AGENTS.slice(0, 3).map(([id,name]) => {
         const on = app.clients[id];
         return `<div><strong>${name}</strong><span class="${on ? "ok" : "muted"}">${t(on ? "connected" : "disconnected")}</span>
           <button data-wire="${on ? "disconnect" : "connect"}" data-client="${id}" ${app.busy ? "disabled" : ""}>${t(on ? "disconnect" : "connect")}</button></div>`;
@@ -132,23 +132,86 @@ export function createApp(root, { bridge = createBridge(), storage = globalThis.
       </section>`;
   }
 
+  const AGENTS = [["claude", "Claude Code"], ["codex", "Codex"], ["opencode", "OpenCode"], ["gemini", "Gemini CLI"]];
+  const num = (n) => (n == null ? "–" : n >= 1e6 ? `${(n / 1e6).toFixed(2)}M` : n >= 1e3 ? `${(n / 1e3).toFixed(1)}k` : String(n));
+
+  function agentsCard(st) {
+    const routes = st.agent_routes ?? {};
+    return `<section class="card" data-testid="agents"><div class="card-head"><h2>${t("agents")}</h2><span class="hint mono">${escape(t("agentsHint"))}</span></div>
+      <div class="agents">${AGENTS.map(([id, name]) => {
+        const route = routes[id];
+        const wired = app.clients[id];
+        return `<div class="agent" data-agent="${id}"><span class="dot ${wired ? "on" : ""}"></span><strong>${name}</strong>
+          <code class="route ${route ? "" : "none"}">${escape(route ?? t("notBound"))}</code></div>`;
+      }).join("")}</div></section>`;
+  }
+
+  function poolCard(st) {
+    const providers = st.providers ?? [];
+    const used = st.usage_ledger?.by_provider ?? {};
+    const current = st.current_upstream ?? "";
+    const rows = providers.map((p) => {
+      const u = used[p.name] ?? {};
+      const live = p.enabled && current.startsWith(p.base_url);
+      const state = !p.enabled ? `<span class="tag off">${t("providerOff")}</span>` : !p.api_key_configured ? `<span class="tag warn">${t("keyNone")}</span>` : live ? `<span class="tag live">${t("current")}</span>` : "";
+      return `<div class="provider ${p.enabled ? "" : "disabled"}" data-testid="provider"><span class="dot ${p.enabled && p.api_key_configured ? "on" : ""}"></span>
+        <strong class="mono">${escape(p.name)}</strong><span class="muted mono small">${escape(p.protocol)}</span>${state}
+        <span class="muted mono small push">${num(u.requests ?? 0)} req${u.status_429 || u.status_503 ? ` · <b class="bad">${u.status_429 ?? 0}×429 ${u.status_503 ?? 0}×503</b>` : ""}</span></div>`;
+    }).join("");
+    const groups = (st.groups ?? []).map((g) => `<div class="group" data-testid="group"><div class="group-head"><code>group/${escape(g.name)}</code><span class="tag">${escape(g.strategy)}</span></div>
+      <ol class="chain">${g.targets.map((x, i) => `<li class="${i === 0 ? "first" : ""}"><code>${escape(x.spec)}</code></li>`).join("")}</ol></div>`).join("");
+    const events = (st.failovers ?? []).slice(-3).reverse().map((e) => `<li><span class="mono muted">${clock(e.time_unix_ms)}</span> <code>${escape(e.reason)}</code> <span class="mono">${escape(e.from.replace(/^https?:\/\//, ""))} → ${escape(e.to.replace(/^https?:\/\//, ""))}</span></li>`).join("");
+    return `<section class="card" data-testid="routes"><div class="card-head"><h2>${t("providers")}</h2><span class="tag ${st.failover_count ? "live" : ""}">${t("failovers")} · ${st.failover_count ?? 0}</span></div>
+      <div class="providers">${rows || servers(st.upstreams)}</div>
+      ${groups ? `<h3 class="sub">${t("groupsTitle")} <span class="muted">· ${t("groupsHint")}</span></h3><div class="groups">${groups}</div>` : ""}
+      ${events ? `<ul class="events">${events}</ul>` : ""}</section>`;
+  }
+
+  function profilesCard(st) {
+    const list = st.profiles ?? [];
+    if (!list.length) return "";
+    return `<section class="card" data-testid="profiles"><div class="card-head"><h2>${t("profilesTitle")}</h2><code class="hint">magpie-rust use &lt;profile&gt;</code></div>
+      <div class="profiles">${list.map((p) => `<div class="profile ${p.active ? "on" : ""}"><div><strong class="mono">${escape(p.name)}</strong>${p.active ? `<span class="tag live">${t("active")}</span>` : ""}</div>
+        <span class="muted mono small">${Object.entries(p.agent_routes).map(([a, r]) => `${escape(a)} → ${escape(r)}`).join(" · ")}</span></div>`).join("")}</div></section>`;
+  }
+
+  function quotaCard(st) {
+    const l = st.usage_ledger;
+    if (!l) return "";
+    const tot = l.totals ?? {};
+    const by = Object.entries(l.by_provider ?? {});
+    const max = Math.max(1, ...by.map(([, b]) => (b.input_tokens ?? 0) + (b.output_tokens ?? 0)));
+    return `<section class="card" data-testid="quota"><div class="card-head"><h2>${t("quotaTitle")}</h2><code class="hint">magpie-rust quota</code></div>
+      <div class="kpis"><div><span class="label">${t("requests")}</span><strong>${num(tot.requests)}</strong></div>
+        <div><span class="label">${t("tokensIn")}</span><strong>${num(tot.input_tokens)}</strong></div>
+        <div><span class="label">${t("tokensOut")}</span><strong>${num(tot.output_tokens)}</strong></div>
+        <div><span class="label">${t("rateLimits")}</span><strong class="${tot.status_429 || tot.status_503 ? "bad" : ""}">${tot.status_429 ?? 0} / ${tot.status_503 ?? 0}</strong></div></div>
+      <div class="usage">${by.map(([name, b]) => {
+        const sum = (b.input_tokens ?? 0) + (b.output_tokens ?? 0);
+        return `<div class="usage-row"><span class="mono">${escape(name)}</span><div class="meter thin"><span class="blue" style="width:${percent(sum, max)}%"></span></div><span class="mono muted small">${num(sum)}</span></div>`;
+      }).join("")}</div></section>`;
+  }
+
   function dashboard() {
     const st = app.status;
     if (!app.gateway.running || !st) return `<section class="card empty" data-testid="not-running"><p>${t("gatewayNotRunning")}</p></section>${connect()}`;
     const up = st.upstream ?? {};
     const upText = up.reachable === true ? t("reachable") : up.reachable === false ? t("unreachable") : t("unknown");
     const lat = st.latency ?? {};
+    const gateText = st.gate === "paused" ? t("gatePaused") : st.gate === "active" ? t("gateActive") : t("gateOpen");
     const tiles = `
       <div class="tiles">
         <div class="tile" data-testid="upstream"><span class="label">${t("upstream")}</span>
           <strong class="${up.reachable === false ? "bad" : up.reachable ? "good" : ""}">${upText}</strong>
-          <span class="muted mono">${escape(st.config.upstream)}</span>
+          <span class="muted mono">${escape(st.current_upstream ?? st.config.upstream)}</span>
           <span class="muted">${up.reachable ? t("connectTime", { ms: up.connect_ms }) : escape(errorText(up.error ?? ""))}</span></div>
         <div class="tile" data-testid="latency"><span class="label">${t("latency")}</span>
           <strong>${lat.samples ? t("latencyValue", { p50: ms(lat.p50_ms), p99: ms(lat.p99_ms) }) : "–"}</strong>
           <span class="muted">${lat.samples ? `${lat.samples} ${t("requests")}` : t("noSamples")}</span></div>
-        <div class="tile"><span class="label">${t("uptime")}</span><strong>${uptime(st.uptime_s)}</strong>
-          <span class="muted mono">kestrel ${escape(st.version)} · ${escape(st.config.listen)}</span></div>
+        <div class="tile" data-testid="gate"><span class="label">${t("gate")}</span><strong class="${st.gate === "paused" ? "bad" : st.gate === "active" ? "good" : ""}">${gateText}</strong>
+          <span class="muted mono">${t("uptime")} ${uptime(st.uptime_s)}</span></div>
+        <div class="tile"><span class="label">${t("profilesTitle")}</span><strong class="mono">${escape(st.active_profile ?? "–")}</strong>
+          <span class="muted mono">magpie-rust ${escape(st.version)} · ${escape(st.config.listen)}</span></div>
       </div>`;
     const tasks = st.tasks.length
       ? st.tasks.map((task) => {
@@ -165,17 +228,15 @@ export function createApp(root, { bridge = createBridge(), storage = globalThis.
       <tr class="${r.blocked ? "blocked" : ""}" data-testid="request-row">
         <td class="mono">${clock(r.time_unix_ms)}</td><td class="mono">${escape(r.method)}</td><td class="mono path">${escape(r.path)}</td>
         <td class="mono">${r.status}</td><td class="mono">${ms(r.duration_ms)}</td>
-        <td>${r.blocked ? `<span class="reason">${escape(t("blocked", { reason: r.reason }))}</span>` : t("forwarded")}</td></tr>`).join("");
-    return `${tiles}${controls()}
-      <section class="card" data-testid="routes"><h2>${t("failovers")} · ${st.failover_count ?? 0}</h2>
-        ${st.current_upstream ? `<p>${t("current")} · ${escape(st.current_upstream)}</p>` : ""}
-        ${servers(st.upstreams)}
-        ${(st.failovers ?? []).slice(-3).reverse().map(e => `<p class="muted">${clock(e.time_unix_ms)} · ${escape(e.from)} → ${escape(e.to)} · ${escape(e.reason)}</p>`).join("")}
-      </section>
-      <section class="card"><h2>${t("tasks")}</h2><div class="tasks">${tasks}</div></section>
-      <section class="card"><h2>${t("recent")}</h2>
+        <td>${r.blocked ? `<span class="reason">${escape(t("blocked", { reason: r.reason }))}</span>` : `<span class="muted">${t("forwarded")}</span>`}</td></tr>`).join("");
+    return `${tiles}${agentsCard(st)}
+      <div class="split">${poolCard(st)}<div class="stack">${quotaCard(st)}${profilesCard(st)}</div></div>
+      <div class="split wide-right">
+        <section class="card"><h2>${t("tasks")}</h2><div class="tasks">${tasks}</div></section>
+        <section class="card"><h2>${t("recent")}</h2>
         ${rows ? `<div class="scroll"><table><thead><tr><th>${t("colTime")}</th><th>${t("colMethod")}</th><th>${t("colPath")}</th><th>${t("colStatus")}</th><th>${t("colDuration")}</th><th>${t("colResult")}</th></tr></thead><tbody>${rows}</tbody></table></div>` : `<p class="muted">${t("noRequests")}</p>`}
-      </section>`;
+        </section></div>
+      ${controls()}`;
   }
 
   function settings() {

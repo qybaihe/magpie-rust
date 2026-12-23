@@ -5,6 +5,12 @@ All notable changes to Kestrel are recorded here. The format follows
 
 ## [Unreleased]
 
+### Changed
+
+- Desktop dashboard redesigned in a white / cool-black theme and wired to the PR #10 `/api/status` fields: agent routes (Claude Code, Codex, OpenCode, Gemini CLI), provider pool with 429/503 counts, failover groups, profiles, usage ledger and phone breaker state.
+- Website rebuilt as a white / cool-black page with a manual theme toggle and an interactive stage: a macOS window (agent → `provider/model`, group 429 failover, profile switch, quota bars) next to an iPhone with the PAUSE button and four scene buttons.
+- New light/dark showcase SVGs, demo GIFs, desktop and site screenshots; all 8 READMEs now use `magpie-rust` commands (`provider add`, `group add`, `claude <target>`, `save`/`use`, `quota`).
+
 ## [0.6.0] - 2026-12-22
 
 ### Added

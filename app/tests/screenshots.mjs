@@ -40,13 +40,13 @@ async function frame(file, scheme, title) {
   const dark = scheme === "dark";
   const img = readFileSync(file).toString("base64");
   const page = await browser.newPage();
-  await page.setViewport({ width: 1200, height: 900, deviceScaleFactor: 2 });
-  await page.setContent(`<body style="margin:0;padding:40px;background:${dark ? "#0E0C0A" : "#E9E2D6"};display:inline-block">
-    <div id="w" style="border-radius:12px;overflow:hidden;box-shadow:0 0 0 1px ${dark ? "#ffffff1f" : "#00000026"},0 24px 60px #0000004d;width:1120px">
-      <div style="height:36px;display:flex;align-items:center;gap:8px;padding:0 14px;background:${dark ? "#1E1A15" : "#F7F3EC"};border-bottom:1px solid ${dark ? "#ffffff14" : "#0000001a"};font:600 13px system-ui;color:${dark ? "#ffffffa6" : "#00000099"}">
+  await page.setViewport({ width: 1400, height: 900, deviceScaleFactor: 2 });
+  await page.setContent(`<body style="margin:0;padding:40px;background:${dark ? "#0B0B0E" : "#FFFFFF"}; background-image:radial-gradient(${dark ? "rgba(255,255,255,.07)" : "rgba(15,23,42,.08)"} 1px, transparent 1px); background-size:20px 20px;display:inline-block">
+    <div id="w" style="border-radius:12px;overflow:hidden;box-shadow:0 0 0 1px ${dark ? "rgba(255,255,255,.09)" : "#E5E7EB"},0 24px 64px ${dark ? "rgba(0,0,0,.55)" : "rgba(15,23,42,.10)"};width:1280px">
+      <div style="height:36px;display:flex;align-items:center;gap:8px;padding:0 14px;background:${dark ? "#141419" : "#F8FAFC"};border-bottom:1px solid ${dark ? "rgba(255,255,255,.09)" : "#E5E7EB"};font:600 13px system-ui;color:${dark ? "#8E8E9E" : "#6B7280"}">
         <i style="width:12px;height:12px;border-radius:50%;background:#FF5F57"></i><i style="width:12px;height:12px;border-radius:50%;background:#FEBC2E"></i><i style="width:12px;height:12px;border-radius:50%;background:#28C840"></i>
         <span style="flex:1;text-align:center;margin-right:56px">${title}</span></div>
-      <img src="data:image/png;base64,${img}" style="display:block;width:1120px"></div></body>`);
+      <img src="data:image/png;base64,${img}" style="display:block;width:1280px"></div></body>`);
   const box = await (await page.$("body")).boundingBox();
   await page.screenshot({ path: file, clip: { x: 0, y: 0, width: Math.ceil(box.width), height: Math.ceil(box.height) } });
   await page.close();
@@ -79,7 +79,7 @@ async function shot({ name, mock, scheme, lang, tab, width = 1120, height = 780,
 }
 
 for (const scheme of ["light", "dark"]) {
-  await shot({ name: `app-dashboard-${scheme}`, mock: runningMock, scheme, lang: "en", framed: true });
+  await shot({ name: `app-dashboard-${scheme}`, mock: runningMock, scheme, lang: "en", width: 1280, height: 900, framed: true });
 }
 for (const scheme of ["light", "dark"]) {
   await shot({ name: `app-dashboard-zh-${scheme}`, mock: runningMock, scheme, lang: "zh-CN" });

@@ -1,61 +1,71 @@
 <div align="center">
 
-<img src="assets/logo-mark.svg" width="96" alt="Magpie-Rust" />
+<img src="assets/logo-mark.svg" width="88" alt="Magpie-Rust" />
 
 # Magpie-Rust
 
-### One Binary → Two Protocols → Zero Runaway Bills.
+### All your plans, one pool.
 
-**Stop letting a looping Claude Code, Codex or OpenCode session drain your API bill.**<br/>
-Magpie, stripped to the bone and forged in pure Rust: one 3.90 MiB binary that blocks loops locally in microseconds, bridges OpenAI ↔ Anthropic both ways, wires and restores your clients with one command, and stops dead when you tap your phone.
+**Pure Rust, 1:1 with the Magpie core: one pool for every API account, any agent on any provider/model.**<br/>
+Point Claude Code, Codex, OpenCode or Gemini CLI at `provider/model` or a `group/name`, and a 429 / 503 moves to the next account by itself. Save the setup as a profile, read real token usage with `quota`, and keep the extras Magpie does not have: per-task anti-loop budgets and a phone kill-switch. One 3.90 MiB binary.
 
-[![GitHub Stars](https://img.shields.io/github/stars/wnzai/magpie-rust?style=for-the-badge&logo=github&color=E23D2B&labelColor=14110E)](https://github.com/wnzai/magpie-rust/stargazers) [![Release](https://img.shields.io/github/v/release/wnzai/magpie-rust?style=for-the-badge&color=F4EFE6&labelColor=14110E)](https://github.com/wnzai/magpie-rust/releases/tag/v0.6.0) [![CI](https://img.shields.io/github/actions/workflow/status/wnzai/magpie-rust/ci.yml?branch=main&style=for-the-badge&label=CI&labelColor=14110E)](https://github.com/wnzai/magpie-rust/actions/workflows/ci.yml) [![Pure Rust](https://img.shields.io/badge/pure-Rust-E23D2B?style=for-the-badge&logo=rust&labelColor=14110E)](Cargo.toml) [![License MIT](https://img.shields.io/badge/license-MIT-F4EFE6?style=for-the-badge&labelColor=14110E)](LICENSE)
+[![GitHub Stars](https://img.shields.io/github/stars/wnzai/magpie-rust?style=flat-square&logo=github&color=0A0A0A&labelColor=F5F5F7&logoColor=0A0A0A)](https://github.com/wnzai/magpie-rust/stargazers) [![Release](https://img.shields.io/github/v/release/wnzai/magpie-rust?style=flat-square&color=2563EB&labelColor=F5F5F7)](https://github.com/wnzai/magpie-rust/releases/tag/v0.6.0) [![CI](https://img.shields.io/github/actions/workflow/status/wnzai/magpie-rust/ci.yml?branch=main&style=flat-square&label=CI&color=10B981&labelColor=F5F5F7)](https://github.com/wnzai/magpie-rust/actions/workflows/ci.yml) [![Pure Rust](https://img.shields.io/badge/pure-Rust-0A0A0A?style=flat-square&logo=rust&labelColor=F5F5F7&logoColor=0A0A0A)](Cargo.toml) [![License MIT](https://img.shields.io/badge/license-MIT-0A0A0A?style=flat-square&labelColor=F5F5F7)](LICENSE)
 
-**[🌐 Website](https://wnzai.github.io/magpie-rust/?lang=en)** · **[🕹️ Live console](https://wnzai.github.io/magpie-rust/?lang=en#live-demo)** · **[⬇️ macOS](https://github.com/wnzai/magpie-rust/releases/download/v0.6.0/kestrel-desktop-macos-arm64.dmg)** · **[⬇️ Windows](https://github.com/wnzai/magpie-rust/releases/download/v0.6.0/kestrel-desktop-windows-x64.msi)** · **[⬇️ Linux](https://github.com/wnzai/magpie-rust/releases/download/v0.6.0/kestrel-desktop-linux-x64.AppImage)** · **[⬇️ Android](https://github.com/wnzai/magpie-rust/releases/download/v0.6.0/kestrel-android-v0.6.0-vc9-release.apk)** · [Release notes](docs/releases/v0.6.0.md)
+**[🌐 Website](https://wnzai.github.io/magpie-rust/?lang=en)** · **[🕹️ Live demo](https://wnzai.github.io/magpie-rust/?lang=en#live-demo)** · **[⬇️ macOS](https://github.com/wnzai/magpie-rust/releases/download/v0.6.0/kestrel-desktop-macos-arm64.dmg)** · **[⬇️ Windows](https://github.com/wnzai/magpie-rust/releases/download/v0.6.0/kestrel-desktop-windows-x64.msi)** · **[⬇️ Linux](https://github.com/wnzai/magpie-rust/releases/download/v0.6.0/kestrel-desktop-linux-x64.AppImage)** · **[⬇️ Android](https://github.com/wnzai/magpie-rust/releases/download/v0.6.0/kestrel-android-v0.6.0-vc9-release.apk)** · [Release notes](docs/releases/v0.6.0.md)
 
 **English** · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Español](README.es.md) · [Deutsch](README.de.md) · [Français](README.fr.md)
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/wnzai/magpie-rust/v0.6.0/scripts/install.sh | sh -s -- v0.6.0
+curl -fsSL https://raw.githubusercontent.com/wnzai/magpie-rust/main/scripts/install.sh | sh
 ```
 
 <a href="https://wnzai.github.io/magpie-rust/?lang=en#live-demo">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/demo-dark.gif" />
-  <img src="docs/screenshots/demo-light.gif" width="960" alt="Magpie-Rust interactive web console and phone breaker demo (simulated): active wiring, local 400 loop blocking, OpenAI ↔ Anthropic bridge, and instant phone PAUSE (HTTP 503)." />
+  <img src="docs/screenshots/demo-light.gif" width="900" alt="Magpie-Rust interactive stage (simulated): agents bound to provider/model, group failover on 429, profile switch, quota bars, loop blocking and the phone PAUSE button." />
 </picture>
 </a>
 
-<sub>Simulated demo of the interactive website console and phone circuit breaker (zero local connection, no paid calls) — <a href="https://wnzai.github.io/magpie-rust/?lang=en#live-demo">click to try it live in your browser ↗</a>.</sub>
+<sub>Simulated demo of the website stage (no local connection, no paid calls) — <a href="https://wnzai.github.io/magpie-rust/?lang=en#live-demo">try it live in your browser ↗</a></sub>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/showcase-dark.svg" />
-  <img src="assets/showcase-light.svg" alt="Architecture: agents → Magpie-Rust on 127.0.0.1:8787 → upstream, with a phone breaker on the side." width="960" />
+  <img src="assets/showcase-light.svg" alt="Agents → magpie-rust on 127.0.0.1:8787 → provider pool with group failover on 429, OpenAI ↔ Anthropic bridge and a phone kill-switch." width="960" />
 </picture>
 
 </div>
 
 ### Why it hits different
 
-| 😵 Direct calls / heavy proxies | 🛡️ Magpie-Rust one-click guard | 🦀 Pure Rust single binary |
+| 😵 Direct calls / one key per tool | 🔀 Magpie-Rust pool + routing | 🦀 Pure Rust extras |
 | :--- | :--- | :--- |
-| A looping agent bills you until someone notices | **Per-task request & byte budgets, duplicate-window loop blocking (`HTTP 400`) before the upstream sees it** | `3.90 MiB` binary · `3.8 MiB` idle RAM · `+61 µs` JSON / `+91 µs` SSE p50 |
-| Each client is locked to its native API | **OpenAI ↔ Anthropic bridges (`/bridge/v1/*`), fail-closed, isolated keys, idempotency-gated `503` failover** | Forwards upstream model IDs and `/v1/models` unchanged: no catalog to drift |
-| Three configs edited by hand; heavy stacks to run | **`kestrel connect` wires Claude Code, Codex and OpenCode; tray + phone breaker pause new requests (`HTTP 503`)** | Lossless `.kestrel.bak` backups, byte-exact `kestrel disconnect`, zero telemetry |
+| One plan runs out and the agent stops | **`magpie-rust group add opus-pool models=a,b,c routing=failover`: 429 / 503 moves to the next account** | Per-task request/byte budgets, duplicate-loop blocking (`HTTP 400`) before the upstream sees it |
+| Each client is locked to its native API and model | **`magpie-rust claude deepseek/deepseek-v4`: any agent → any `provider/model`, OpenAI ↔ Anthropic bridged** | Phone / tray kill-switch pauses new requests (`HTTP 503`) |
+| Switching setups means editing three configs by hand | **`magpie-rust save work && magpie-rust use work`; `magpie-rust quota` shows real token usage** | `3.90 MiB` binary · `3.8 MiB` idle RAM · `+61 µs` p50 · lossless `.kestrel.bak` restore |
 
 ### Install in one line
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/wnzai/magpie-rust/v0.6.0/scripts/install.sh | sh -s -- v0.6.0
-kestrel init --upstream https://api.anthropic.com && kestrel up
-kestrel connect all && kestrel doctor      # undo: kestrel disconnect all && kestrel down
+curl -fsSL https://raw.githubusercontent.com/wnzai/magpie-rust/main/scripts/install.sh | sh
+# add accounts (keys stay in env vars)
+magpie-rust provider add anthropic --api-key-env ANTHROPIC_API_KEY
+magpie-rust provider add openai --api-key-env OPENAI_API_KEY
+magpie-rust provider add deepseek --api-key-env DEEPSEEK_API_KEY
+# one failover group across plans
+magpie-rust group add opus-pool models=anthropic/claude-opus-5-5,openai/gpt-5.5,deepseek/deepseek-v4 routing=failover
+# bind agents, then save the scene
+magpie-rust claude group/opus-pool
+magpie-rust codex deepseek/deepseek-v4
+magpie-rust save work && magpie-rust use work
+# start, check, read the ledger
+magpie-rust up && magpie-rust doctor && magpie-rust quota
 ```
 
-macOS arm64 / Linux x86_64. The script verifies the `.sha256` before installing to `~/.local/bin`. Windows: grab the `.zip` from Releases.
+macOS arm64 / Linux x86_64. The script verifies the `.sha256` and installs `magpie-rust` (plus the compatible `kestrel` alias) to `~/.local/bin`. Windows: grab the `.zip` from Releases.
 
 ### 🤖 Or let your AI agent do it
 
-> Install Magpie-Rust from github.com/wnzai/magpie-rust, verify the release checksum, ask me for my upstream and client, run `kestrel init` and `kestrel up`, connect the closed client, then check `/healthz` and `kestrel doctor` without making a paid request.
+> Install magpie-rust from github.com/wnzai/magpie-rust, verify the release checksum, add my providers with `magpie-rust provider add`, create a failover group, bind my agent with `magpie-rust claude group/<name>`, run `magpie-rust up` and `magpie-rust doctor`, then show `magpie-rust quota` without making a paid request.
 
 ### Downloads (v0.6.0)
 
@@ -65,7 +75,7 @@ macOS arm64 / Linux x86_64. The script verifies the `.sha256` before installing 
 | [CLI `.tar.gz`](https://github.com/wnzai/magpie-rust/releases/download/v0.6.0/macos-arm64.tar.gz) | [CLI `.zip`](https://github.com/wnzai/magpie-rust/releases/download/v0.6.0/windows-x86_64.zip) | [CLI `.tar.gz`](https://github.com/wnzai/magpie-rust/releases/download/v0.6.0/linux-x86_64.tar.gz) | [`SHA256SUMS.txt`](https://github.com/wnzai/magpie-rust/releases/download/v0.6.0/SHA256SUMS.txt) |
 
 > [!NOTE]
-> **Honest fine print:** the website console and the screenshots above use simulated or mock data and never touch your machine. Overhead numbers are the v0.5.0 local mock baseline. The CLI binary, config directory and backup suffix keep the `kestrel` name for compatibility.
+> **Honest fine print:** the website stage, GIFs and screenshots use simulated or mock data and never touch your machine. Overhead numbers are the v0.5.0 local mock baseline. The config directory and backup suffix keep the `kestrel` name, and the `kestrel` binary remains as a compatible alias.
 
 ## Why a smaller scope than [Magpie](https://github.com/yetone/magpie)?
 
@@ -74,13 +84,13 @@ Magpie-Rust forwards model names and /v1/models unchanged. It maintains no catal
 Desktop and the CLI use the same endpoint overrides. Close clients first. Connect backs up each file to .kestrel.bak and writes a .kestrel.json marker. Disconnect restores original bytes or removes a newly created file. If a file changed, reconcile edits manually. Doctor checks the port, TCP latency and client wiring. Use --home DIR for an isolated setup.
 
 ```sh
-kestrel init --upstream http://127.0.0.1:8080
-kestrel connect all
-kestrel doctor
-kestrel serve --anthropic-upstream http://127.0.0.1:8081 --openai-upstream http://127.0.0.1:8082 --fallback http://127.0.0.1:8083,http://127.0.0.1:8084
+magpie-rust init --upstream http://127.0.0.1:8080
+magpie-rust connect all
+magpie-rust doctor
+magpie-rust serve --anthropic-upstream http://127.0.0.1:8081 --openai-upstream http://127.0.0.1:8082 --fallback http://127.0.0.1:8083,http://127.0.0.1:8084
 ```
 
-`kestrel connect <claude|codex|opencode|all>` · `kestrel disconnect <claude|codex|opencode|all>` · `kestrel doctor --home DIR`
+`magpie-rust connect <claude|codex|opencode|all>` · `magpie-rust disconnect <claude|codex|opencode|all>` · `magpie-rust doctor --home DIR`
 
 | CLI | Environment variable | API |
 | --- | --- | --- |
@@ -110,14 +120,14 @@ When you need explicit protocol translation or cross-protocol 503 failover:
 ```sh
 # Example: OpenAI primary with safe cross-protocol failover to Anthropic
 KESTREL_ANTHROPIC_API_KEY="$ANTHROPIC_API_KEY" \
-kestrel serve \
+magpie-rust serve \
   --upstream https://api.openai.com \
   --openai-upstream https://api.openai.com \
   --anthropic-upstream https://api.anthropic.com \
   --shared-idempotency
 ```
 
-`GET /kestrel/status` → `upstreams`, `current_upstream`, `failover_count`, `failovers` · [CLI / Desktop](docs/architecture.md) · [v0.6.0 release notes](docs/releases/v0.6.0.md) (bidirectional Chat ↔ Messages & stateless Responses bridges, SSE checks, safe 503 failover, and release-signed Android Companion APK)
+`GET /api/status` → `upstreams`, `current_upstream`, `failover_count`, `failovers` · [CLI / Desktop](docs/architecture.md) · [v0.6.0 release notes](docs/releases/v0.6.0.md) (bidirectional Chat ↔ Messages & stateless Responses bridges, SSE checks, safe 503 failover, and release-signed Android Companion APK)
 
 
 - **Local only by default.** It binds to `127.0.0.1:8787`, runs as a single binary, and needs no GUI. It never starts a model.
@@ -141,7 +151,7 @@ On Linux x86_64 or macOS arm64, this downloads the latest [GitHub Release](https
 
 ```sh
 curl -fsSL https://raw.githubusercontent.com/wnzai/magpie-rust/main/scripts/install.sh | sh
-kestrel --version
+magpie-rust --version
 ```
 
 If the installer says `~/.local/bin` is not on your `PATH`, run the `export PATH=...` line it prints. To pin a version, pass the tag: `... | sh -s -- v0.6.0`. Windows: download the `.zip` from the release and follow [deployment](docs/deployment.md#install-a-github-release). From source: `cargo install --locked --git https://github.com/wnzai/magpie-rust`.
@@ -149,11 +159,11 @@ If the installer says `~/.local/bin` is not on your `PATH`, run the `export PATH
 ### 2. Configure and start
 
 ```sh
-kestrel init --upstream https://api.anthropic.com   # or https://api.openai.com, or http://127.0.0.1:8080
-kestrel serve
+magpie-rust init --upstream https://api.anthropic.com   # or https://api.openai.com, or http://127.0.0.1:8080
+magpie-rust serve
 ```
 
-`kestrel init` writes `~/.config/kestrel/kestrel.env` plus a Codex profile and an OpenCode config next to it, and prints the next steps. Use the upstream's base URL **without** `/v1`: clients already send `/v1/...` paths. `kestrel serve` listens on `http://127.0.0.1:8787` and logs one JSON line per request to stderr. Check it with `curl http://127.0.0.1:8787/healthz`.
+`magpie-rust init` writes `~/.config/kestrel/kestrel.env` plus a Codex profile and an OpenCode config next to it, and prints the next steps. Use the upstream's base URL **without** `/v1`: clients already send `/v1/...` paths. `magpie-rust serve` listens on `http://127.0.0.1:8787` and logs one JSON line per request to stderr. Check it with `curl http://127.0.0.1:8787/healthz`.
 
 Use the default upstream for all clients, or choose protocol-specific endpoints as shown above. Separate instances are optional.
 
@@ -169,7 +179,7 @@ export ANTHROPIC_API_KEY=sk-ant-...        # sent as x-api-key
 claude
 ```
 
-**Codex** (OpenAI Responses API, `Authorization: Bearer`). `kestrel init` wrote the profile, so copy it into Codex's config directory:
+**Codex** (OpenAI Responses API, `Authorization: Bearer`). `magpie-rust init` wrote the profile, so copy it into Codex's config directory:
 
 ```sh
 cp ~/.config/kestrel/codex.config.toml "${CODEX_HOME:-$HOME/.codex}/kestrel.config.toml"
@@ -214,7 +224,7 @@ Or merge its `provider.kestrel` block into your project's `opencode.json`:
 }
 ```
 
-Pass `kestrel init --model <name>` to write a different model into the Codex and OpenCode files. The model must be one your upstream serves.
+Pass `magpie-rust init --model <name>` to write a different model into the Codex and OpenCode files. The model must be one your upstream serves.
 
 These setups were checked against Claude Code 2.1.332, codex-cli 0.179.0, and opencode 1.19.6 on 2026-12-22, each running a streamed turn with a tool call through Magpie-Rust to a local mock. Their captured requests are replayed in [`tests/clients.rs`](tests/clients.rs).
 
@@ -244,7 +254,7 @@ See [deployment](docs/deployment.md) for release installation, containers, and h
 
 ## Desktop app
 
-Magpie-Rust Desktop (`app/`, Tauri 2) wraps the same `kestrel` binary. It starts and stops the gateway, writes the config the way `kestrel init` does, shows copyable setup commands for Claude Code, Codex and OpenCode, and edits budgets and the duplicate window. The dashboard polls the gateway's local `GET /kestrel/status` every second: per-task budget bars, upstream reachability, p50/p99 latency, and recent requests with blocked ones in red and their reason. It follows the system light/dark theme and language (eight languages, switchable in the header).
+Magpie-Rust Desktop (`app/`, Tauri 2) wraps the same `kestrel` binary. It starts and stops the gateway, writes the config the way `magpie-rust init` does, shows copyable setup commands for Claude Code, Codex and OpenCode, and edits budgets and the duplicate window. The dashboard polls the gateway's local `GET /api/status` every second: which `provider/model` or group each agent (Claude Code, Codex, OpenCode, Gemini CLI) uses, the provider pool with 429/503 counts, failover groups and recent failovers, the active profile, the usage ledger, per-task budget bars, p50/p99 latency, and recent requests with blocked ones in red and their reason. It follows the system light/dark theme and language (eight languages, switchable in the header).
 
 <table><tr>
 <td width="78%"><picture>
@@ -264,7 +274,7 @@ Magpie-Rust Desktop (`app/`, Tauri 2) wraps the same `kestrel` binary. It starts
 ```sh
 cargo build --release --locked
 mkdir -p app/src-tauri/binaries
-cp target/release/kestrel "app/src-tauri/binaries/kestrel-$(rustc -vV | sed -n 's/host: //p')"
+cp target/release/magpie-rust "app/src-tauri/binaries/kestrel-$(rustc -vV | sed -n 's/host: //p')"
 cd app && npm ci && npx tauri build
 ```
 
@@ -272,7 +282,7 @@ cd app && npm ci && npx tauri build
 
 ### Status API
 
-`GET /kestrel/status` answers only loopback clients with a loopback `Host` header (other requests get `403`, which also blocks DNS-rebinding pages). It returns `version`, `uptime_s`, `config` (listen address, upstream and every budget setting), `upstream` (`reachable`, `target`, `connect_ms`, `error`, from a TCP probe every 10 s), `latency` (`samples`, `p50_ms`, `p99_ms` of forwarded requests), `tasks` (per task ID: `requests` and `input_bytes` as `used` / `limit` / `remaining`, plus `output_bytes` and `model_tokens`), and `recent_requests` (the last 200: `method`, `path` without query string, `status`, `duration_ms`, `blocked`, `reason`, `task`). It never contains API keys, request bodies, query strings, or model text.
+`GET /api/status` answers only loopback clients with a loopback `Host` header (other requests get `403`, which also blocks DNS-rebinding pages). It returns `version`, `uptime_s`, `config` (listen address, upstream and every budget setting), `upstream` (`reachable`, `target`, `connect_ms`, `error`, from a TCP probe every 10 s), `latency` (`samples`, `p50_ms`, `p99_ms` of forwarded requests), `tasks` (per task ID: `requests` and `input_bytes` as `used` / `limit` / `remaining`, plus `output_bytes` and `model_tokens`), `recent_requests` (the last 200: `method`, `path` without query string, `status`, `duration_ms`, `blocked`, `reason`, `task`), plus the pool fields: `providers` (name, protocol, models, priority, `enabled`, `api_key_source`, never the key itself), `groups` (strategy and ordered `provider/model` targets), `profiles` and `active_profile`, `agent_routes` (agent → `provider/model` or `group/name`), `gate` (phone breaker mode), `failovers`, and `usage_ledger` (requests, 429/503 counts, failovers and tokens by provider, group and agent). `/kestrel/status` is kept as an alias. It never contains API keys, request bodies, query strings, or model text.
 
 ## Troubleshooting
 
@@ -280,7 +290,7 @@ Every message below is what Magpie-Rust prints. Rejections reach the client as H
 
 | You see | Cause | Fix |
 | --- | --- | --- |
-| `kestrel: no upstream configured. Run kestrel init --upstream <URL> ...` | No config file, `--upstream`, or `KESTREL_UPSTREAM` | Run `kestrel init --upstream <URL>` |
+| `kestrel: no upstream configured. Run magpie-rust init --upstream <URL> ...` | No config file, `--upstream`, or `KESTREL_UPSTREAM` | Run `magpie-rust init --upstream <URL>` |
 | `kestrel: 127.0.0.1:8787 is already in use, probably by another kestrel ...` | Port taken | Stop the other process or pass `--listen 127.0.0.1:<port>` (then update the client base URL) |
 | `drop the trailing /v1: clients already send /v1/... paths` | `--upstream` ended in `/v1` | Use the base URL it suggests |
 | stderr `upstream_unreachable` at start; client shows `502 Magpie-Rust: could not connect to the upstream ...` | Upstream down or wrong URL | Start the upstream or fix `--upstream`. Add `--retries 2 --max-attempts 3` to retry connection failures |
@@ -306,12 +316,12 @@ Reproduce:
 
 ```sh
 cargo build --release --locked
-cargo run --release --locked --example overhead -- target/release/kestrel
+cargo run --release --locked --example overhead -- target/release/magpie-rust
 ```
 
 ## Configuration
 
-Settings come from command-line flags first, then `KESTREL_*` environment variables, then the config file (`$KESTREL_CONFIG`, default `~/.config/kestrel/kestrel.env`, one `KEY=VALUE` per line). Run `kestrel serve --help` for descriptions.
+Settings come from command-line flags first, then `KESTREL_*` environment variables, then the config file (`$KESTREL_CONFIG`, default `~/.config/kestrel/kestrel.env`, one `KEY=VALUE` per line). Run `magpie-rust serve --help` for descriptions.
 
 | CLI flag | Env var | Default |
 | --- | --- | --- |
@@ -350,14 +360,14 @@ The integration tests in `tests/gateway.rs` and `tests/clients.rs` use localhost
 
 The static site lives in [`site/`](site/index.html): HTML with inline CSS and a local [language bundle](site/languages.js), without third-party scripts or fonts. The [Pages workflow](.github/workflows/pages.yml) publishes it with the logo, favicon, hero, demo, desktop screenshots and [`assets/social-preview.png`](assets/social-preview.png).
 
-[Image 2.5](assets) · `icon.png` · `hero-light.webp` · `hero-dark.webp` · `social-preview.png` · `desktop-demo.gif`
+[Image 2.5](assets) · `icon.png` · `hero-light.webp` · `hero-dark.webp` · `social-preview.png` · `demo-light.gif` · `demo-dark.gif`
 
 ## FAQ
 
 <details>
-<summary><strong>Will <code>kestrel connect</code> break or overwrite my Claude Code, Codex, or OpenCode config? How do I restore it?</strong></summary>
+<summary><strong>Will <code>magpie-rust connect</code> break or overwrite my Claude Code, Codex, or OpenCode config? How do I restore it?</strong></summary>
 
-No. Before editing any client config, `kestrel connect` writes a lossless `.kestrel.bak` backup alongside a `.kestrel.json` ownership marker (close clients first). Running `kestrel disconnect all` restores the exact original bytes—or deletes the file if Magpie-Rust created it from scratch. If you edited the file after connecting, Magpie-Rust warns you instead of clobbering your changes.
+No. Before editing any client config, `magpie-rust connect` writes a lossless `.kestrel.bak` backup alongside a `.kestrel.json` ownership marker (close clients first). Running `magpie-rust disconnect all` restores the exact original bytes—or deletes the file if Magpie-Rust created it from scratch. If you edited the file after connecting, Magpie-Rust warns you instead of clobbering your changes.
 
 </details>
 

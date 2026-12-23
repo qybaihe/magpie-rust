@@ -162,7 +162,7 @@ describe("app", () => {
 it("shows route history, changes client wiring and runs diagnostics", async () => {
   const { root } = await mount(runningMock);
   expect(root.querySelector('[data-testid="routes"]').textContent).toContain("http_503");
-  expect(root.textContent).toContain("https://backup.example.com/");
+  expect(root.textContent).toContain("api.deepseek.com");
   root.querySelector('[data-client="codex"]').click();
   await new Promise(resolve => setTimeout(resolve, 0));
   expect(root.querySelector('[data-client="codex"]').dataset.wire).toBe("connect");
@@ -178,4 +178,17 @@ it("keeps unsaved settings while checking the proposed route", async () => {
   root.querySelector('[data-wire="doctor"]').click();
   await new Promise(resolve => setTimeout(resolve, 0));
   expect(root.querySelector('[name="fallback"]').value).toBe("http://127.0.0.1:9000");
+});
+
+it("shows agent routes, provider pool, failover groups, profiles and the usage ledger", async () => {
+  const { root } = await mount(runningMock);
+  const agents = root.querySelector('[data-testid="agents"]').textContent;
+  expect(agents).toContain("group/opus-pool");
+  expect(agents).toContain("Gemini CLI");
+  expect(root.querySelectorAll('[data-testid="provider"]')).toHaveLength(4);
+  expect(root.querySelector('[data-testid="routes"]').textContent).toContain("5×429");
+  expect(root.querySelectorAll('[data-testid="group"]')).toHaveLength(2);
+  expect(root.querySelector(".profile.on").textContent).toContain("work");
+  expect(root.querySelector('[data-testid="quota"]').textContent).toContain("1.11M");
+  expect(root.querySelector('[data-testid="gate"]').textContent).toContain("Armed");
 });

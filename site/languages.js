@@ -57,7 +57,7 @@ const translations = {
     "tabSetup": "Connect clients",
     "upstream": "Upstream",
     "tasks": "Task budgets",
-    "desktopText": "Start and stop the same kestrel binary with Tauri 2, write settings as with kestrel init, copy client commands and edit budgets and the duplicate window. The dashboard polls GET /kestrel/status every second for task budgets, connectivity, p50/p99 latency and recent requests. Blocked requests appear in red with reasons. The app follows the system theme and offers eight languages in the header.",
+    "desktopText": "Start and stop the same magpie-rust binary with Tauri 2, write settings as with magpie-rust init, copy client commands and edit budgets and the duplicate window. The dashboard polls GET /api/status every second for task budgets, connectivity, p50/p99 latency and recent requests. Blocked requests appear in red with reasons. The app follows the system theme and offers eight languages in the header.",
     "dockerText": "Compose binds only to host loopback (127.0.0.1:8787). Choose an upstream reachable from the container. Add authentication and TLS before exposing the gateway beyond localhost.",
     "focus": "Why a smaller scope than Magpie?",
     "scope": "Magpie-Rust forwards model names and /v1/models unchanged. It maintains no catalog that could drift, plugin marketplace, MCP Hub or automatic classifier. One API is enough by default. Override routes by protocol only when needed.",
@@ -122,7 +122,7 @@ const translations = {
     "tabSetup": "接入客户端",
     "upstream": "上游",
     "tasks": "任务预算",
-    "desktopText": "Tauri 2 桌面端可启停同一个 kestrel 程序，像 kestrel init 一样写配置、复制客户端命令并调整预算和重复窗口。面板每秒读取 GET /kestrel/status，显示任务预算、上游连通性、p50/p99 延迟和最近请求。被拦截的请求标红并注明原因。主题跟随系统，顶栏可选八种语言。",
+    "desktopText": "Tauri 2 桌面端可启停同一个 kestrel 程序，像 magpie-rust init 一样写配置、复制客户端命令并调整预算和重复窗口。面板每秒读取 GET /kestrel/status，显示任务预算、上游连通性、p50/p99 延迟和最近请求。被拦截的请求标红并注明原因。主题跟随系统，顶栏可选八种语言。",
     "dockerText": "Compose 仅发布到宿主机回环地址（127.0.0.1:8787）。请指定容器内可达的上游。对外开放前需另加鉴权和 TLS。",
     "focus": "为什么比 Magpie 做得更少？",
     "scope": "Magpie-Rust 原样转发模型名和 /v1/models，不维护容易失步的目录，也不内置插件市场、MCP Hub 或自动分类器。默认只需一个 API，需要时再按协议分流。",
@@ -187,7 +187,7 @@ const translations = {
     "tabSetup": "連接用戶端",
     "upstream": "上游",
     "tasks": "任務預算",
-    "desktopText": "Tauri 2 桌面端可啟停同一個 kestrel 程式，像 kestrel init 一樣寫設定、複製用戶端命令並調整預算和重複偵測時間範圍。儀表板每秒讀取 GET /kestrel/status，顯示任務預算、上游連通性、p50/p99 延遲和最近請求。被攔截的請求標紅並註明原因。主題跟隨系統，頂欄可選八種語言。",
+    "desktopText": "Tauri 2 桌面端可啟停同一個 kestrel 程式，像 magpie-rust init 一樣寫設定、複製用戶端命令並調整預算和重複偵測時間範圍。儀表板每秒讀取 GET /kestrel/status，顯示任務預算、上游連通性、p50/p99 延遲和最近請求。被攔截的請求標紅並註明原因。主題跟隨系統，頂欄可選八種語言。",
     "dockerText": "Compose 僅釋出到主機回送位址（127.0.0.1:8787）。請指定容器內可達的上游。對外開放前需另加身分驗證和 TLS。",
     "focus": "為什麼比 Magpie 做得更少？",
     "scope": "Magpie-Rust 原樣轉送模型名稱和 /v1/models，不維護容易失去同步的目錄，也不內建外掛市集、MCP Hub 或自動分類器。預設只需一個 API，需要時再依協定分流。",
@@ -252,7 +252,7 @@ const translations = {
     "tabSetup": "クライアント接続",
     "upstream": "転送先",
     "tasks": "タスク別の上限",
-    "desktopText": "Tauri 2 から同じ kestrel を起動・停止し、kestrel init と同じ設定を書き込めます。接続コマンドのコピーや上限と重複判定期間の変更も可能です。毎秒 GET /kestrel/status でタスク別の利用状況、接続状態、p50/p99 レイテンシ、最近のリクエストを取得し、拒否したものは理由付きで赤く表示します。テーマは OS に連動し、上部で 8 言語を選べます。",
+    "desktopText": "Tauri 2 から同じ kestrel を起動・停止し、magpie-rust init と同じ設定を書き込めます。接続コマンドのコピーや上限と重複判定期間の変更も可能です。毎秒 GET /kestrel/status でタスク別の利用状況、接続状態、p50/p99 レイテンシ、最近のリクエストを取得し、拒否したものは理由付きで赤く表示します。テーマは OS に連動し、上部で 8 言語を選べます。",
     "dockerText": "Compose はホストのループバック（127.0.0.1:8787）にのみ公開します。コンテナから届く転送先を指定し、外部公開前に認証と TLS を追加してください。",
     "focus": "Magpie よりも機能を絞った理由",
     "scope": "モデル名と /v1/models を変更せず転送します。同期ずれを招く独自カタログ、プラグイン市場、MCP Hub、自動分類器はありません。通常は API 1 つで十分で、必要な場合だけプロトコル別に設定できます。",
@@ -317,7 +317,7 @@ const translations = {
     "tabSetup": "클라이언트 연결",
     "upstream": "업스트림",
     "tasks": "작업별 한도",
-    "desktopText": "Tauri 2에서 같은 kestrel 실행 파일을 시작하거나 중지하고 kestrel init과 같은 설정을 저장합니다. 연결 명령을 복사하고 한도와 중복 감지 기간을 조정할 수 있습니다. 대시보드는 매초 GET /kestrel/status로 작업별 한도, 연결 상태, p50/p99 지연 시간과 최근 요청을 확인합니다. 차단된 요청은 사유와 함께 빨간색으로 표시합니다. 시스템 테마를 따르며 상단에서 8개 언어를 선택할 수 있습니다.",
+    "desktopText": "Tauri 2에서 같은 kestrel 실행 파일을 시작하거나 중지하고 magpie-rust init과 같은 설정을 저장합니다. 연결 명령을 복사하고 한도와 중복 감지 기간을 조정할 수 있습니다. 대시보드는 매초 GET /kestrel/status로 작업별 한도, 연결 상태, p50/p99 지연 시간과 최근 요청을 확인합니다. 차단된 요청은 사유와 함께 빨간색으로 표시합니다. 시스템 테마를 따르며 상단에서 8개 언어를 선택할 수 있습니다.",
     "dockerText": "Compose는 호스트 루프백(127.0.0.1:8787)에만 포트를 엽니다. 컨테이너에서 연결 가능한 업스트림을 지정하세요. 외부 공개 전에는 인증과 TLS를 추가하세요.",
     "focus": "Magpie보다 범위를 좁힌 이유",
     "scope": "모델 이름과 /v1/models를 그대로 전달합니다. 동기화 문제가 생길 수 있는 별도 카탈로그, 플러그인 마켓, MCP Hub, 자동 분류기는 없습니다. 기본 API 하나로 시작하고 필요할 때만 프로토콜별로 분리하세요.",
@@ -382,7 +382,7 @@ const translations = {
     "tabSetup": "Conectar clientes",
     "upstream": "Servidor de destino",
     "tasks": "Límites por tarea",
-    "desktopText": "La aplicación Tauri 2 inicia y detiene el mismo binario kestrel, configura como kestrel init, permite copiar comandos y ajustar límites e intervalos de detección. Cada segundo, el panel consulta GET /kestrel/status para mostrar cuotas, conectividad, latencia p50/p99 y solicitudes recientes. Las bloqueadas aparecen en rojo con el motivo. Sigue el tema del sistema y ofrece ocho idiomas en la barra superior.",
+    "desktopText": "La aplicación Tauri 2 inicia y detiene el mismo binario kestrel, configura como magpie-rust init, permite copiar comandos y ajustar límites e intervalos de detección. Cada segundo, el panel consulta GET /kestrel/status para mostrar cuotas, conectividad, latencia p50/p99 y solicitudes recientes. Las bloqueadas aparecen en rojo con el motivo. Sigue el tema del sistema y ofrece ocho idiomas en la barra superior.",
     "dockerText": "Compose solo publica en la interfaz local del host (127.0.0.1:8787). Elige un destino accesible desde el contenedor. Añade autenticación y TLS antes de exponer la pasarela al exterior.",
     "focus": "Por qué un alcance menor que Magpie",
     "scope": "Magpie-Rust transmite sin cambios los nombres de modelos y /v1/models. Prescinde de un catálogo que pueda quedar desfasado, mercado de complementos, MCP Hub y clasificación automática. Basta una API salvo que prefieras separar protocolos.",
@@ -447,7 +447,7 @@ const translations = {
     "tabSetup": "Clients verbinden",
     "upstream": "Zielserver",
     "tasks": "Aufgabenbudgets",
-    "desktopText": "Die Tauri-2-App startet und stoppt dieselbe kestrel-Binärdatei und schreibt die Konfiguration wie kestrel init. Du kannst Clientbefehle kopieren, Budgets und Zeitfenster ändern. Die Übersicht ruft jede Sekunde über GET /kestrel/status Aufgabenbudgets, Erreichbarkeit, p50/p99-Latenz und letzte Anfragen ab. Blockierte Anfragen erscheinen rot mit Begründung. Das Design folgt dem System, die Kopfzeile bietet acht Sprachen.",
+    "desktopText": "Die Tauri-2-App startet und stoppt dieselbe kestrel-Binärdatei und schreibt die Konfiguration wie magpie-rust init. Du kannst Clientbefehle kopieren, Budgets und Zeitfenster ändern. Die Übersicht ruft jede Sekunde über GET /kestrel/status Aufgabenbudgets, Erreichbarkeit, p50/p99-Latenz und letzte Anfragen ab. Blockierte Anfragen erscheinen rot mit Begründung. Das Design folgt dem System, die Kopfzeile bietet acht Sprachen.",
     "dockerText": "Compose bindet nur an die Loopback-Adresse des Hosts (127.0.0.1:8787). Wähle ein vom Container erreichbares Ziel. Richte vor externem Zugriff Authentifizierung und TLS ein.",
     "focus": "Warum weniger Funktionen als bei Magpie?",
     "scope": "Magpie-Rust reicht Modellnamen und /v1/models unverändert durch. Ein eigener, potenziell veralteter Katalog, Plugin-Marktplatz, MCP Hub und automatische Klassifizierung entfallen. Eine API genügt, bei Bedarf lassen sich Protokolle trennen.",
@@ -512,7 +512,7 @@ const translations = {
     "tabSetup": "Connecter les clients",
     "upstream": "Serveur cible",
     "tasks": "Quotas par tâche",
-    "desktopText": "L’application Tauri 2 démarre et arrête le même binaire kestrel et écrit la configuration comme kestrel init. Copiez les commandes de connexion et ajustez les quotas et la fenêtre de détection. Chaque seconde, le tableau de bord interroge GET /kestrel/status pour afficher les quotas, la connectivité, la latence p50/p99 et les dernières requêtes. Les refus apparaissent en rouge avec leur motif. Le thème suit le système et le bandeau propose huit langues.",
+    "desktopText": "L’application Tauri 2 démarre et arrête le même binaire magpie-rust et écrit la configuration comme magpie-rust init. Copiez les commandes de connexion et ajustez les quotas et la fenêtre de détection. Chaque seconde, le tableau de bord interroge GET /kestrel/status pour afficher les quotas, la connectivité, la latence p50/p99 et les dernières requêtes. Les refus apparaissent en rouge avec leur motif. Le thème suit le système et le bandeau propose huit langues.",
     "dockerText": "Compose publie uniquement sur la boucle locale de l’hôte (127.0.0.1:8787). Choisissez une cible accessible depuis le conteneur. Ajoutez une authentification et TLS avant toute exposition externe.",
     "focus": "Pourquoi un périmètre plus restreint que Magpie ?",
     "scope": "Magpie-Rust transmet les noms de modèles et /v1/models tels quels. Aucun catalogue à synchroniser, marché d’extensions, MCP Hub ou classement automatique. Une API suffit, avec séparation par protocole si nécessaire.",
@@ -545,7 +545,7 @@ const onboardingStrings = {
     "troubleCertHead": "Certificate untrusted or LAN IP mismatch",
     "troubleCertBody": "The phone must trust the CA that signed the cert, and the cert SAN must include the computer’s private IPv4 address (RFC 1918). Verify you are on the same LAN and retry.",
     "troubleControlHead": "Read-only mode or gate file unconfirmed",
-    "troubleControlBody": "Pause/Resume stay hidden unless both kestrel serve and companion.py use the same --control-dir. If Control unconfirmed (503) appears, stop companion.py, reset kestrel.gate to \"active 0\", and restart.",
+    "troubleControlBody": "Pause/Resume stay hidden unless both magpie-rust serve and companion.py use the same --control-dir. If Control unconfirmed (503) appears, stop companion.py, reset kestrel.gate to \"active 0\", and restart.",
     "noPcTitle": "No computer with Magpie-Rust yet?",
     "noPcBody": "Try the safe Pause & Resume demo below right now, or copy the desktop release link to open on macOS, Windows or Linux.",
     "tryDemoCta": "Try Pause & Resume demo",
@@ -568,7 +568,7 @@ const onboardingStrings = {
     "verifyStep1Body": "After opening Magpie-Rust Desktop, confirm the top badge shows Running on 127.0.0.1:8787. Closing the window keeps the tray menu active.",
     "verifyStep2Title": "Check /healthz",
     "verifyStep2Body": "Run curl http://127.0.0.1:8787/healthz — 200 ok confirms the local gateway is listening (it does not call your upstream).",
-    "verifyStep3Title": "Run kestrel doctor",
+    "verifyStep3Title": "Run magpie-rust doctor",
     "verifyStep3Body": "Verify port reachability, TCP latency and Claude Code, Codex or OpenCode wiring before starting agent tasks.",
     "demoTitle": "See Pause & Resume in action",
     "demoBadge": "INTERACTIVE DEMO · SIMULATED ONLY · NO LOCAL CONNECTION",
@@ -646,7 +646,7 @@ const onboardingStrings = {
     "verifyStep1Body": "打开 Magpie-Rust Desktop 后，确认顶部状态显示 Running on 127.0.0.1:8787。关闭窗口后托盘菜单仍保持运行。",
     "verifyStep2Title": "检查 /healthz",
     "verifyStep2Body": "运行 curl http://127.0.0.1:8787/healthz，返回 200 ok 即说明本地网关正在监听（不请求上游）。",
-    "verifyStep3Title": "运行 kestrel doctor",
+    "verifyStep3Title": "运行 magpie-rust doctor",
     "verifyStep3Body": "一次性核对端口可达性、TCP 延迟以及 Claude Code、Codex 或 OpenCode 的接入配置。",
     "demoTitle": "用真实界面体验暂停与恢复",
     "demoBadge": "交互演示 · 纯页面模拟 · 绝不连接访客本机",
@@ -724,7 +724,7 @@ const onboardingStrings = {
     "verifyStep1Body": "開啟 Magpie-Rust Desktop 後，確認頂部顯示 Running on 127.0.0.1:8787。關閉視窗後系統匣選單仍會維持執行。",
     "verifyStep2Title": "檢查 /healthz",
     "verifyStep2Body": "執行 curl http://127.0.0.1:8787/healthz，回傳 200 ok 表示本機閘道正在監聽（不會連線到上游）。",
-    "verifyStep3Title": "執行 kestrel doctor",
+    "verifyStep3Title": "執行 magpie-rust doctor",
     "verifyStep3Body": "一次確認連接埠、TCP 延遲與 Claude Code、Codex 或 OpenCode 的連線設定。",
     "demoTitle": "以實際介面體驗暫停與恢復",
     "demoBadge": "互動演示 · 純頁面模擬 · 絕不連線本機",
@@ -802,7 +802,7 @@ const onboardingStrings = {
     "verifyStep1Body": "起動後、上部に Running on 127.0.0.1:8787 と表示されることを確認します。ウィンドウを閉じてもトレイで稼働します。",
     "verifyStep2Title": "/healthz を確認",
     "verifyStep2Body": "curl http://127.0.0.1:8787/healthz が 200 ok を返せばローカル稼働中です（転送先には接続しません）。",
-    "verifyStep3Title": "kestrel doctor を実行",
+    "verifyStep3Title": "magpie-rust doctor を実行",
     "verifyStep3Body": "ポート到達性、TCP 遅延、Claude Code / Codex / OpenCode の接続設定をまとめて確認します。",
     "demoTitle": "一時停止と再開を実画面で体験",
     "demoBadge": "インタラクティブデモ · 画面内模擬 · ローカル接続なし",
@@ -880,7 +880,7 @@ const onboardingStrings = {
     "verifyStep1Body": "실행 후 상단에 Running on 127.0.0.1:8787이 표시되는지 확인하세요. 창을 닫아도 트레이 메뉴는 계속 실행됩니다.",
     "verifyStep2Title": "/healthz 확인",
     "verifyStep2Body": "curl http://127.0.0.1:8787/healthz가 200 ok를 반환하면 로컬 게이트웨이가 정상 대기 중입니다(업스트림 미호출).",
-    "verifyStep3Title": "kestrel doctor 실행",
+    "verifyStep3Title": "magpie-rust doctor 실행",
     "verifyStep3Body": "포트 연결, TCP 지연 시간 및 Claude Code, Codex, OpenCode 연결 설정을 한 번에 점검합니다.",
     "demoTitle": "실제 화면으로 일시 중지와 재개 보기",
     "demoBadge": "대화형 데모 · 페이지 내 시뮬레이션 · 로컬 연결 없음",
@@ -958,7 +958,7 @@ const onboardingStrings = {
     "verifyStep1Body": "Al abrir Magpie-Rust Desktop, comprueba que el indicador superior muestre Running on 127.0.0.1:8787. Cerrar la ventana mantiene activa la bandeja.",
     "verifyStep2Title": "Comprueba /healthz",
     "verifyStep2Body": "Ejecuta curl http://127.0.0.1:8787/healthz — 200 ok confirma que la pasarela escucha en local (no contacta al destino).",
-    "verifyStep3Title": "Ejecuta kestrel doctor",
+    "verifyStep3Title": "Ejecuta magpie-rust doctor",
     "verifyStep3Body": "Verifica el puerto, la latencia TCP y la configuración de Claude Code, Codex u OpenCode antes de empezar.",
     "demoTitle": "Prueba Pausa y Reanudación en la interfaz real",
     "demoBadge": "DEMO INTERACTIVA · SOLO SIMULACIÓN · SIN CONEXIÓN LOCAL",
@@ -1036,7 +1036,7 @@ const onboardingStrings = {
     "verifyStep1Body": "Prüfe nach dem Start oben auf Running on 127.0.0.1:8787. Schließt du das Fenster, bleibt das Tray-Menü aktiv.",
     "verifyStep2Title": "/healthz prüfen",
     "verifyStep2Body": "curl http://127.0.0.1:8787/healthz liefert 200 ok, wenn das lokale Gateway lauscht (ruft keinen Zielserver auf).",
-    "verifyStep3Title": "kestrel doctor ausführen",
+    "verifyStep3Title": "magpie-rust doctor ausführen",
     "verifyStep3Body": "Prüft Port, TCP-Latenz und die Anbindung von Claude Code, Codex oder OpenCode vor dem ersten Lauf.",
     "demoTitle": "Pause & Fortsetzen in der echten Oberfläche",
     "demoBadge": "INTERAKTIVE DEMO · NUR SIMULIERT · KEINE LOKALE VERBINDUNG",
@@ -1114,7 +1114,7 @@ const onboardingStrings = {
     "verifyStep1Body": "Après ouverture, vérifiez que le bandeau indique Running on 127.0.0.1:8787. Fermer la fenêtre laisse le menu actif.",
     "verifyStep2Title": "Vérifier /healthz",
     "verifyStep2Body": "curl http://127.0.0.1:8787/healthz renvoie 200 ok si la passerelle écoute en local (sans contacter le serveur cible).",
-    "verifyStep3Title": "Lancer kestrel doctor",
+    "verifyStep3Title": "Lancer magpie-rust doctor",
     "verifyStep3Body": "Contrôle le port, la latence TCP et le câblage de Claude Code, Codex ou OpenCode avant vos tâches.",
     "demoTitle": "Tester Pause & Reprise sur l’interface réelle",
     "demoBadge": "DÉMO INTERACTIVE · SIMULATION LOCALE · AUCUNE CONNEXION",
@@ -1540,7 +1540,7 @@ const heroStrings = {
     "col3c": "connect / disconnect with .kestrel.bak byte-exact restore", "col3d": "No telemetry. Runs on 127.0.0.1.",
     "dlTitle": "Download for every platform", "dlAndroid": "Phone breaker · signed .apk",
     "agentTitle": "Let your agent install it", "agentLead": "Paste this sentence into Claude Code, Codex or OpenCode.",
-    "agentPrompt": "Install Magpie-Rust from github.com/wnzai/magpie-rust, verify the release checksum, ask me for my upstream and client, run kestrel init and kestrel up, connect the closed client, then check /healthz and kestrel doctor without making a paid request.",
+    "agentPrompt": "Install Magpie-Rust from github.com/wnzai/magpie-rust, verify the release checksum, ask me for my upstream and client, run magpie-rust init and magpie-rust up, connect the closed client, then check /healthz and magpie-rust doctor without making a paid request.",
     "startTitle": "Get running in a minute"
   },
   "zh-CN": {
@@ -1572,7 +1572,7 @@ const heroStrings = {
     "col3c": "connect / disconnect 配合 .kestrel.bak 逐字节还原", "col3d": "零遥测，只监听 127.0.0.1。",
     "dlTitle": "全平台下载", "dlAndroid": "手机熔断 · 已签名 .apk",
     "agentTitle": "让 AI Agent 替你安装", "agentLead": "把这句话粘贴给 Claude Code、Codex 或 OpenCode。",
-    "agentPrompt": "从 github.com/wnzai/magpie-rust 安装 Magpie-Rust，校验发布包 checksum，问我上游地址和要接入的客户端，运行 kestrel init 和 kestrel up，接入已关闭的客户端，然后检查 /healthz 和 kestrel doctor，不要发出任何付费请求。",
+    "agentPrompt": "从 github.com/wnzai/magpie-rust 安装 Magpie-Rust，校验发布包 checksum，问我上游地址和要接入的客户端，运行 magpie-rust init 和 magpie-rust up，接入已关闭的客户端，然后检查 /healthz 和 magpie-rust doctor，不要发出任何付费请求。",
     "startTitle": "一分钟跑起来"
   },
   "zh-TW": {
@@ -1604,7 +1604,7 @@ const heroStrings = {
     "col3c": "connect / disconnect 搭配 .kestrel.bak 逐位元組還原", "col3d": "零遙測，只監聽 127.0.0.1。",
     "dlTitle": "全平台下載", "dlAndroid": "手機熔斷 · 已簽署 .apk",
     "agentTitle": "讓 AI Agent 替你安裝", "agentLead": "把這句話貼給 Claude Code、Codex 或 OpenCode。",
-    "agentPrompt": "從 github.com/wnzai/magpie-rust 安裝 Magpie-Rust，驗證發行檔 checksum，問我上游位址和要接入的用戶端，執行 kestrel init 與 kestrel up，接入已關閉的用戶端，再檢查 /healthz 與 kestrel doctor，不要發出任何付費請求。",
+    "agentPrompt": "從 github.com/wnzai/magpie-rust 安裝 Magpie-Rust，驗證發行檔 checksum，問我上游位址和要接入的用戶端，執行 magpie-rust init 與 magpie-rust up，接入已關閉的用戶端，再檢查 /healthz 與 magpie-rust doctor，不要發出任何付費請求。",
     "startTitle": "一分鐘跑起來"
   },
   "ja": {
@@ -1636,7 +1636,7 @@ const heroStrings = {
     "col3c": "connect / disconnect と .kestrel.bak でバイト単位に復元", "col3d": "テレメトリなし。127.0.0.1 で動作。",
     "dlTitle": "すべてのプラットフォームに対応", "dlAndroid": "スマホ遮断 · 署名済み .apk",
     "agentTitle": "エージェントにインストールさせる", "agentLead": "この一文を Claude Code・Codex・OpenCode に貼り付けてください。",
-    "agentPrompt": "github.com/wnzai/magpie-rust から Magpie-Rust をインストールし、リリースのチェックサムを検証して、上流とクライアントを私に確認し、kestrel init と kestrel up を実行、終了済みのクライアントを接続してから、課金リクエストを送らずに /healthz と kestrel doctor を確認してください。",
+    "agentPrompt": "github.com/wnzai/magpie-rust から Magpie-Rust をインストールし、リリースのチェックサムを検証して、上流とクライアントを私に確認し、magpie-rust init と magpie-rust up を実行、終了済みのクライアントを接続してから、課金リクエストを送らずに /healthz と magpie-rust doctor を確認してください。",
     "startTitle": "1 分で動かす"
   },
   "ko": {
@@ -1668,7 +1668,7 @@ const heroStrings = {
     "col3c": "connect / disconnect와 .kestrel.bak 바이트 단위 복원", "col3d": "텔레메트리 없음. 127.0.0.1에서 실행.",
     "dlTitle": "모든 플랫폼용 다운로드", "dlAndroid": "휴대폰 차단기 · 서명된 .apk",
     "agentTitle": "에이전트에게 설치 맡기기", "agentLead": "이 문장을 Claude Code, Codex 또는 OpenCode에 붙여 넣으세요.",
-    "agentPrompt": "github.com/wnzai/magpie-rust에서 Magpie-Rust를 설치하고 릴리스 체크섬을 검증한 뒤, 업스트림과 클라이언트를 나에게 물어보고 kestrel init과 kestrel up을 실행해 종료된 클라이언트를 연결한 다음, 유료 요청 없이 /healthz와 kestrel doctor를 확인해 줘.",
+    "agentPrompt": "github.com/wnzai/magpie-rust에서 Magpie-Rust를 설치하고 릴리스 체크섬을 검증한 뒤, 업스트림과 클라이언트를 나에게 물어보고 magpie-rust init과 magpie-rust up을 실행해 종료된 클라이언트를 연결한 다음, 유료 요청 없이 /healthz와 magpie-rust doctor를 확인해 줘.",
     "startTitle": "1분 만에 시작"
   },
   "es": {
@@ -1700,7 +1700,7 @@ const heroStrings = {
     "col3c": "connect / disconnect con restauración exacta desde .kestrel.bak", "col3d": "Sin telemetría. Funciona en 127.0.0.1.",
     "dlTitle": "Descarga para cada plataforma", "dlAndroid": "Corte móvil · .apk firmado",
     "agentTitle": "Deja que tu agente lo instale", "agentLead": "Pega esta frase en Claude Code, Codex u OpenCode.",
-    "agentPrompt": "Instala Magpie-Rust desde github.com/wnzai/magpie-rust, verifica el checksum de la versión, pregúntame mi upstream y mi cliente, ejecuta kestrel init y kestrel up, conecta el cliente cerrado y luego comprueba /healthz y kestrel doctor sin hacer ninguna solicitud de pago.",
+    "agentPrompt": "Instala Magpie-Rust desde github.com/wnzai/magpie-rust, verifica el checksum de la versión, pregúntame mi upstream y mi cliente, ejecuta magpie-rust init y magpie-rust up, conecta el cliente cerrado y luego comprueba /healthz y magpie-rust doctor sin hacer ninguna solicitud de pago.",
     "startTitle": "En marcha en un minuto"
   },
   "de": {
@@ -1732,7 +1732,7 @@ const heroStrings = {
     "col3c": "connect / disconnect mit bytegenauer Wiederherstellung aus .kestrel.bak", "col3d": "Keine Telemetrie. Läuft auf 127.0.0.1.",
     "dlTitle": "Download für jede Plattform", "dlAndroid": "Handy-Not-Aus · signierte .apk",
     "agentTitle": "Lass deinen Agenten installieren", "agentLead": "Füge diesen Satz in Claude Code, Codex oder OpenCode ein.",
-    "agentPrompt": "Installiere Magpie-Rust von github.com/wnzai/magpie-rust, prüfe die Release-Prüfsumme, frag mich nach Upstream und Client, führe kestrel init und kestrel up aus, binde den geschlossenen Client an und prüfe dann /healthz und kestrel doctor, ohne eine kostenpflichtige Anfrage zu senden.",
+    "agentPrompt": "Installiere Magpie-Rust von github.com/wnzai/magpie-rust, prüfe die Release-Prüfsumme, frag mich nach Upstream und Client, führe magpie-rust init und magpie-rust up aus, binde den geschlossenen Client an und prüfe dann /healthz und magpie-rust doctor, ohne eine kostenpflichtige Anfrage zu senden.",
     "startTitle": "In einer Minute startklar"
   },
   "fr": {
@@ -1764,14 +1764,168 @@ const heroStrings = {
     "col3c": "connect / disconnect avec restauration exacte depuis .kestrel.bak", "col3d": "Aucune télémétrie. Fonctionne sur 127.0.0.1.",
     "dlTitle": "Téléchargement pour chaque plateforme", "dlAndroid": "Coupe-circuit mobile · .apk signé",
     "agentTitle": "Laissez votre agent l’installer", "agentLead": "Collez cette phrase dans Claude Code, Codex ou OpenCode.",
-    "agentPrompt": "Installe Magpie-Rust depuis github.com/wnzai/magpie-rust, vérifie la somme de contrôle de la version, demande-moi mon upstream et mon client, lance kestrel init et kestrel up, connecte le client fermé puis vérifie /healthz et kestrel doctor sans faire de requête payante.",
+    "agentPrompt": "Installe Magpie-Rust depuis github.com/wnzai/magpie-rust, vérifie la somme de contrôle de la version, demande-moi mon upstream et mon client, lance magpie-rust init et magpie-rust up, connecte le client fermé puis vérifie /healthz et magpie-rust doctor sans faire de requête payante.",
     "startTitle": "Opérationnel en une minute"
   }
 };
 for (const [lang, extra] of Object.entries(heroStrings)) {
   if (translations[lang]) Object.assign(translations[lang], extra);
 }
+const stageStrings = {
+  "en": {
+    "heroOverline": "Pure Rust · 1:1 Magpie core · MIT",
+    "heroTitle": "All your plans, one pool.",
+    "heroTagline": "Pure Rust: the Magpie core, 1:1, plus anti-loop budgets and a phone kill-switch.",
+    "headline": "Pool every API account, point Claude Code, Codex, OpenCode or Gemini CLI at any provider/model or failover group, and let 429 / 503 move to the next account on its own. One 3.90 MiB binary with per-task budgets, local loop blocking and a phone button that pauses everything.",
+    "cAgents": "Agents → provider/model",
+    "cAgentsHint": "click to switch",
+    "cQuota": "Quota · tokens",
+    "cLogRouted": "routed to {route}",
+    "cLogLimited": "rate limited · trying next account",
+    "cLogFailover": "failover → {to}",
+    "cLogBind": "bound to {route}",
+    "cLogProfile": "profile {profile} active · all agents rebound",
+    "agentPrompt": "Install magpie-rust from github.com/wnzai/magpie-rust, verify the release checksum, add my providers with magpie-rust provider add, create a failover group, bind my agent with magpie-rust claude group/<name>, run magpie-rust up and magpie-rust doctor, then show magpie-rust quota without making a paid request.",
+    "themeToggle": "Toggle dark mode"
+  },
+  "zh-CN": {
+    "heroOverline": "纯 Rust · 1:1 复刻 Magpie 核心 · MIT",
+    "heroTitle": "所有套餐，一个池子。",
+    "heroTagline": "纯 Rust：1:1 复刻 Magpie 核心体验，外加防循环预算与手机一键熔断。",
+    "headline": "把所有 API 账号汇成一个池，让 Claude Code、Codex、OpenCode、Gemini CLI 一键指向任意 provider/model 或故障转移组，遇到 429 / 503 自动切到下一个账号。一个 3.90 MiB 二进制，自带按任务预算、本地死循环拦截和手机一键暂停。",
+    "cAgents": "Agents → provider/model",
+    "cAgentsHint": "点击切换",
+    "cQuota": "配额 · Token",
+    "cLogRouted": "已路由到 {route}",
+    "cLogLimited": "触发限流 · 尝试下一个账号",
+    "cLogFailover": "故障转移 → {to}",
+    "cLogBind": "已绑定到 {route}",
+    "cLogProfile": "已切换到 {profile} · 所有 Agent 已重新绑定",
+    "agentPrompt": "从 github.com/wnzai/magpie-rust 安装 magpie-rust，校验发布包的 checksum，用 magpie-rust provider add 添加我的 Provider，创建一个故障转移组，用 magpie-rust claude group/<name> 绑定我的 Agent，运行 magpie-rust up 和 magpie-rust doctor，最后在不产生付费请求的前提下展示 magpie-rust quota。",
+    "themeToggle": "切换深色模式"
+  },
+  "zh-TW": {
+    "heroOverline": "純 Rust · 1:1 復刻 Magpie 核心 · MIT",
+    "heroTitle": "所有方案，一個池子。",
+    "heroTagline": "純 Rust：1:1 復刻 Magpie 核心體驗，外加防迴圈預算與手機一鍵熔斷。",
+    "headline": "把所有 API 帳號匯成一個池，讓 Claude Code、Codex、OpenCode、Gemini CLI 一鍵指向任意 provider/model 或故障轉移組，遇到 429 / 503 自動切到下一個帳號。一個 3.90 MiB 執行檔，內建按任務預算、本機無限迴圈攔截和手機一鍵暫停。",
+    "cAgents": "Agents → provider/model",
+    "cAgentsHint": "點擊切換",
+    "cQuota": "配額 · Token",
+    "cLogRouted": "已路由到 {route}",
+    "cLogLimited": "觸發限流 · 嘗試下一個帳號",
+    "cLogFailover": "故障轉移 → {to}",
+    "cLogBind": "已綁定到 {route}",
+    "cLogProfile": "已切換到 {profile} · 所有 Agent 已重新綁定",
+    "agentPrompt": "從 github.com/wnzai/magpie-rust 安裝 magpie-rust，驗證發行檔的 checksum，用 magpie-rust provider add 新增我的 Provider，建立一個故障轉移組，用 magpie-rust claude group/<name> 綁定我的 Agent，執行 magpie-rust up 和 magpie-rust doctor，最後在不產生付費請求的前提下顯示 magpie-rust quota。",
+    "themeToggle": "切換深色模式"
+  },
+  "ja": {
+    "heroOverline": "Pure Rust · Magpie コアを 1:1 再現 · MIT",
+    "heroTitle": "すべてのプランを、ひとつのプールに。",
+    "heroTagline": "Pure Rust：Magpie のコア体験を 1:1 で再現し、ループ防止予算とスマホ遮断ボタンを追加。",
+    "headline": "すべての API アカウントをプールにまとめ、Claude Code・Codex・OpenCode・Gemini CLI を任意の provider/model やフェイルオーバーグループに向けられます。429 / 503 は次のアカウントへ自動で切り替え。3.90 MiB の単一バイナリに、タスク予算・ローカルのループ遮断・スマホの一時停止ボタンを備えています。",
+    "cAgents": "エージェント → provider/model",
+    "cAgentsHint": "クリックで切替",
+    "cQuota": "クォータ · トークン",
+    "cLogRouted": "{route} へルーティング",
+    "cLogLimited": "レート制限 · 次のアカウントを試行",
+    "cLogFailover": "フェイルオーバー → {to}",
+    "cLogBind": "{route} に割り当て",
+    "cLogProfile": "プロファイル {profile} を有効化 · 全エージェントを再割り当て",
+    "agentPrompt": "github.com/wnzai/magpie-rust から magpie-rust をインストールし、リリースのチェックサムを検証してください。magpie-rust provider add でプロバイダーを追加し、フェイルオーバーグループを作成、magpie-rust claude group/<name> でエージェントを割り当て、magpie-rust up と magpie-rust doctor を実行し、有料リクエストを送らずに magpie-rust quota を表示してください。",
+    "themeToggle": "ダークモード切替"
+  },
+  "ko": {
+    "heroOverline": "Pure Rust · Magpie 코어 1:1 재현 · MIT",
+    "heroTitle": "모든 요금제를, 하나의 풀로.",
+    "heroTagline": "Pure Rust: Magpie 핵심 경험을 1:1로 재현하고, 루프 방지 예산과 휴대폰 차단 버튼을 더했습니다.",
+    "headline": "모든 API 계정을 하나의 풀로 묶고 Claude Code·Codex·OpenCode·Gemini CLI를 원하는 provider/model 또는 페일오버 그룹에 연결하세요. 429 / 503이 오면 다음 계정으로 자동 전환합니다. 3.90 MiB 단일 바이너리에 작업별 예산, 로컬 루프 차단, 휴대폰 일시정지 버튼이 들어 있습니다.",
+    "cAgents": "에이전트 → provider/model",
+    "cAgentsHint": "클릭해 전환",
+    "cQuota": "할당량 · 토큰",
+    "cLogRouted": "{route}(으)로 라우팅",
+    "cLogLimited": "속도 제한 · 다음 계정 시도",
+    "cLogFailover": "페일오버 → {to}",
+    "cLogBind": "{route}에 연결",
+    "cLogProfile": "프로필 {profile} 활성 · 모든 에이전트 재연결",
+    "agentPrompt": "github.com/wnzai/magpie-rust에서 magpie-rust를 설치하고 릴리스 체크섬을 검증해 줘. magpie-rust provider add로 프로바이더를 추가하고 페일오버 그룹을 만든 뒤 magpie-rust claude group/<name>으로 에이전트를 연결해. magpie-rust up과 magpie-rust doctor를 실행하고, 유료 요청 없이 magpie-rust quota를 보여 줘.",
+    "themeToggle": "다크 모드 전환"
+  },
+  "es": {
+    "heroOverline": "Rust puro · núcleo de Magpie 1:1 · MIT",
+    "heroTitle": "Todos tus planes, un solo pool.",
+    "heroTagline": "Rust puro: el núcleo de Magpie 1:1, con presupuestos anti-bucle y un interruptor en el móvil.",
+    "headline": "Junta todas tus cuentas de API, apunta Claude Code, Codex, OpenCode o Gemini CLI a cualquier provider/model o grupo de failover y deja que un 429 / 503 pase solo a la siguiente cuenta. Un binario de 3.90 MiB con presupuestos por tarea, bloqueo local de bucles y un botón en el móvil que lo pausa todo.",
+    "cAgents": "Agentes → provider/model",
+    "cAgentsHint": "clic para cambiar",
+    "cQuota": "Cuota · tokens",
+    "cLogRouted": "enrutado a {route}",
+    "cLogLimited": "límite de tasa · probando la siguiente cuenta",
+    "cLogFailover": "failover → {to}",
+    "cLogBind": "asignado a {route}",
+    "cLogProfile": "perfil {profile} activo · agentes reasignados",
+    "agentPrompt": "Instala magpie-rust desde github.com/wnzai/magpie-rust, verifica el checksum de la versión, añade mis proveedores con magpie-rust provider add, crea un grupo de failover, asigna mi agente con magpie-rust claude group/<name>, ejecuta magpie-rust up y magpie-rust doctor y muestra magpie-rust quota sin hacer ninguna petición de pago.",
+    "themeToggle": "Cambiar modo oscuro"
+  },
+  "de": {
+    "heroOverline": "Reines Rust · Magpie-Kern 1:1 · MIT",
+    "heroTitle": "Alle Tarife, ein Pool.",
+    "heroTagline": "Reines Rust: der Magpie-Kern 1:1, dazu Anti-Loop-Budgets und ein Not-Aus am Handy.",
+    "headline": "Bündle alle API-Konten, richte Claude Code, Codex, OpenCode oder Gemini CLI auf ein beliebiges provider/model oder eine Failover-Gruppe und lass 429 / 503 automatisch zum nächsten Konto wechseln. Ein 3.90-MiB-Binary mit Budgets pro Task, lokaler Loop-Sperre und einem Handy-Knopf, der alles pausiert.",
+    "cAgents": "Agenten → provider/model",
+    "cAgentsHint": "klicken zum Wechseln",
+    "cQuota": "Kontingent · Tokens",
+    "cLogRouted": "geroutet an {route}",
+    "cLogLimited": "Rate-Limit · nächstes Konto wird versucht",
+    "cLogFailover": "Failover → {to}",
+    "cLogBind": "zugewiesen an {route}",
+    "cLogProfile": "Profil {profile} aktiv · alle Agenten neu zugewiesen",
+    "agentPrompt": "Installiere magpie-rust von github.com/wnzai/magpie-rust, prüfe die Release-Prüfsumme, füge meine Provider mit magpie-rust provider add hinzu, lege eine Failover-Gruppe an, weise meinen Agenten mit magpie-rust claude group/<name> zu, starte magpie-rust up und magpie-rust doctor und zeige magpie-rust quota, ohne eine kostenpflichtige Anfrage zu senden.",
+    "themeToggle": "Dunkelmodus umschalten"
+  },
+  "fr": {
+    "heroOverline": "Rust pur · cœur de Magpie 1:1 · MIT",
+    "heroTitle": "Tous vos forfaits, un seul pool.",
+    "heroTagline": "Rust pur : le cœur de Magpie en 1:1, plus des budgets anti-boucle et un coupe-circuit mobile.",
+    "headline": "Regroupez tous vos comptes API, pointez Claude Code, Codex, OpenCode ou Gemini CLI vers n’importe quel provider/model ou groupe de basculement, et laissez un 429 / 503 passer seul au compte suivant. Un binaire de 3.90 MiB avec budgets par tâche, blocage local des boucles et un bouton sur le téléphone qui met tout en pause.",
+    "cAgents": "Agents → provider/model",
+    "cAgentsHint": "cliquer pour changer",
+    "cQuota": "Quota · tokens",
+    "cLogRouted": "routé vers {route}",
+    "cLogLimited": "limite de débit · compte suivant",
+    "cLogFailover": "basculement → {to}",
+    "cLogBind": "attribué à {route}",
+    "cLogProfile": "profil {profile} actif · agents réattribués",
+    "agentPrompt": "Installe magpie-rust depuis github.com/wnzai/magpie-rust, vérifie la somme de contrôle de la version, ajoute mes fournisseurs avec magpie-rust provider add, crée un groupe de basculement, attribue mon agent avec magpie-rust claude group/<name>, lance magpie-rust up et magpie-rust doctor, puis affiche magpie-rust quota sans requête payante.",
+    "themeToggle": "Basculer le mode sombre"
+  }
+};
+for (const [lang, extra] of Object.entries(stageStrings)) {
+  if (translations[lang]) Object.assign(translations[lang], extra);
+}
 const RELEASE_TAG_URL = "https://github.com/wnzai/magpie-rust/releases/tag/v0.6.0";
+const CONSOLE_BUDGET = 8;
+const AGENTS = [
+  { id: "claude", name: "Claude Code", proto: "anthropic", path: "POST /v1/messages" },
+  { id: "codex", name: "Codex", proto: "openai", path: "POST /v1/responses" },
+  { id: "opencode", name: "OpenCode", proto: "openai", path: "POST /v1/chat/completions" },
+  { id: "gemini", name: "Gemini CLI", proto: "gemini", path: "POST /v1beta/models" }
+];
+const PROFILES = {
+  work: { claude: "group/opus-pool", codex: "openai/gpt-5.5", opencode: "deepseek/deepseek-v4", gemini: "gemini/gemini-3-pro" },
+  budget: { claude: "deepseek/deepseek-v4", codex: "deepseek/deepseek-v4", opencode: "ollama/qwen3-coder", gemini: "group/cheap" }
+};
+const CHOICES = ["group/opus-pool", "anthropic/claude-opus-5-5", "openai/gpt-5.5", "deepseek/deepseek-v4", "group/cheap"];
+const POOL = ["anthropic/claude-opus-5-5", "openai/gpt-5.5", "deepseek/deepseek-v4"];
+const consoleState = {};
+function consoleInit() {
+  Object.assign(consoleState, {
+    profile: "work", routes: { ...PROFILES.work }, live: 0, limited: {}, used: 0, paused: false, next: 0, log: [],
+    tokens: { anthropic: 412, openai: 188, deepseek: 96 }, hot: null, cmd: "magpie-rust use work"
+  });
+}
+consoleInit();
 const OS_ASSETS = {
   mac: {
     url: "https://github.com/wnzai/magpie-rust/releases/download/v0.6.0/kestrel-desktop-macos-arm64.dmg",
@@ -1790,13 +1944,6 @@ const OS_ASSETS = {
   }
 };
 
-const CONSOLE_BUDGET = 8;
-const CLIENT_INFO = {
-  claude: { name: "Claude Code", proto: "anthropic", path: "POST /v1/messages" },
-  codex: { name: "OpenAI Codex", proto: "openai", path: "POST /v1/responses" },
-  opencode: { name: "OpenCode", proto: "openai", path: "POST /v1/chat/completions" }
-};
-const consoleState = { clients: { claude: true, codex: true, opencode: false }, bridge: "pass", used: 0, paused: false, next: 0, log: [] };
 
 const picker = document.getElementById("language");
 const url = new URL(location.href);
@@ -1939,6 +2086,7 @@ function displayLanguage(lang) {
   document.title = "Magpie-Rust v0.6.0 · " + strings.headline;
   document.querySelector('meta[name="description"]').content = strings.intro;
   picker.setAttribute("aria-label", strings.language);
+  document.getElementById("theme")?.setAttribute("aria-label", strings.themeToggle);
   for (const node of document.querySelectorAll("[data-i18n]")) {
     if (Object.hasOwn(strings, node.dataset.i18n)) {
       node.textContent = strings[node.dataset.i18n];
@@ -1966,6 +2114,13 @@ const initialLang = [url.searchParams.get("lang"), saved, navigator.language, (n
   .find(lang => lang && Object.hasOwn(translations, lang)) || "en";
 setDeviceMode(detectInitialMode());
 displayLanguage(initialLang);
+
+document.getElementById("theme")?.addEventListener("click", () => {
+  const root = document.documentElement;
+  const dark = root.dataset.theme ? root.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+  root.dataset.theme = dark ? "light" : "dark";
+  try { localStorage.setItem("magpie.theme", root.dataset.theme); } catch { /* Storage may be disabled. */ }
+});
 
 picker.addEventListener("change", () => {
   displayLanguage(picker.value);
@@ -2088,47 +2243,53 @@ copyButton?.addEventListener("click", async () => {
   }
 });
 
-// Gateway console (100% local in-memory simulation; zero network calls)
+// Interactive stage (100% local in-memory simulation; zero network calls)
+
 function fill(text, vars) {
   return String(text).replace(/[{](\w+)[}]/g, (_, k) => (vars && k in vars ? vars[k] : ""));
 }
 function consolePush(kind, code, path, key, vars) {
   consoleState.log.unshift({ kind, code, path, key, vars });
-  consoleState.log.length = Math.min(consoleState.log.length, 7);
+  consoleState.log.length = Math.min(consoleState.log.length, 4);
 }
-function pulse(blocked) {
-  for (const [id, stop] of [["c-track", false], ["c-track2", blocked]]) {
-    const el = document.getElementById(id);
-    if (!el) continue;
-    el.classList.remove("go", "blocked");
-    void el.offsetWidth;
-    if (stop) { el.style.width = "0"; continue; }
-    el.style.width = "";
-    if (blocked && id === "c-track") el.classList.add("blocked");
-    el.classList.add("go");
-  }
+function setCmd(text) {
+  consoleState.cmd = text;
+  const el = document.getElementById("c-cmd");
+  if (el) { el.classList.remove("flash"); void el.offsetWidth; el.classList.add("flash"); }
 }
-function activeClients() {
-  return Object.keys(consoleState.clients).filter((id) => consoleState.clients[id]);
+function providerOf(route) {
+  if (route.startsWith("group/opus-pool")) return POOL[consoleState.live].split("/")[0];
+  if (route.startsWith("group/")) return "deepseek";
+  return route.split("/")[0];
 }
-function consoleRequest(repeat) {
-  const ids = activeClients();
-  if (!ids.length) { consolePush("gate", "WIRE", "—", "cLogNoClient"); return renderConsole(); }
-  const id = repeat ? ids[0] : ids[consoleState.next++ % ids.length];
-  const c = CLIENT_INFO[id];
-  if (consoleState.paused) { consolePush("block", "503", c.path, "cLogPaused"); pulse(true); return renderConsole(); }
-  if (repeat) { consolePush("block", "400", c.path, "cLogDup"); pulse(true); return renderConsole(); }
-  if (consoleState.used >= CONSOLE_BUDGET) { consolePush("block", "400", c.path, "cLogBudget"); pulse(true); return renderConsole(); }
+function consoleRequest(repeat, agentId) {
+  const a = AGENTS.find((x) => x.id === agentId) || AGENTS[repeat ? 0 : consoleState.next++ % 2];
+  const route = consoleState.routes[a.id];
+  consoleState.hot = a.id;
+  if (consoleState.paused) { consolePush("block", "503", a.path, "cLogPaused"); return renderConsole(); }
+  if (repeat) { consolePush("block", "400", a.path, "cLogDup"); return renderConsole(); }
+  if (consoleState.used >= CONSOLE_BUDGET) { consolePush("block", "400", a.path, "cLogBudget"); return renderConsole(); }
   consoleState.used += 1;
-  const b = consoleState.bridge;
-  if ((b === "o2a" && c.proto === "openai") || (b === "a2o" && c.proto === "anthropic")) {
-    const from = c.proto === "openai" ? "OpenAI" : "Anthropic";
-    const to = c.proto === "openai" ? "Anthropic" : "OpenAI";
-    consolePush("ok", "200", c.path.replace("/v1/", "/bridge/v1/"), "cLogBridged", { from, to });
+  const provider = providerOf(route);
+  if (provider in consoleState.tokens) consoleState.tokens[provider] += 24;
+  const upstreamProto = provider === "anthropic" ? "anthropic" : provider === "gemini" ? "gemini" : "openai";
+  if (a.proto !== upstreamProto && a.proto !== "gemini") {
+    consolePush("route", "200", a.path, "cLogBridged", { from: a.proto === "openai" ? "OpenAI" : "Anthropic", to: upstreamProto === "openai" ? "OpenAI" : "Anthropic" });
   } else {
-    consolePush("ok", "200", c.path, "cLogOk");
+    consolePush("ok", "200", a.path, "cLogRouted", { route: route.startsWith("group/") ? POOL[consoleState.live] : route });
   }
-  pulse(false);
+  renderConsole();
+}
+function failover() {
+  const from = POOL[consoleState.live];
+  consoleState.limited[consoleState.live] = true;
+  consoleState.live = Math.min(consoleState.live + 1, POOL.length - 1);
+  consoleState.routes.claude = "group/opus-pool";
+  consolePush("block", "429", from.split("/")[0], "cLogLimited");
+  consolePush("route", "200", "POST /v1/messages", "cLogFailover", { to: POOL[consoleState.live] });
+  consoleState.tokens[POOL[consoleState.live].split("/")[0]] += 24;
+  consoleState.hot = "claude";
+  setCmd("magpie-rust claude group/opus-pool");
   renderConsole();
 }
 function renderConsole() {
@@ -2141,18 +2302,60 @@ function renderConsole() {
   breaker.setAttribute("aria-pressed", String(consoleState.paused));
   breaker.setAttribute("aria-label", consoleState.paused ? strings.cResume : strings.cPause);
   document.getElementById("c-breaker-word").textContent = consoleState.paused ? "RESUME" : "PAUSE";
+  document.getElementById("p-island").classList.toggle("alert", consoleState.paused);
   const phoneState = document.getElementById("p-state");
   phoneState.textContent = consoleState.paused ? "PAUSED · 503" : "ACTIVE";
   phoneState.classList.toggle("paused", consoleState.paused);
-  for (const btn of document.querySelectorAll("[data-client]")) {
-    btn.setAttribute("aria-pressed", String(consoleState.clients[btn.dataset.client]));
+  document.getElementById("c-cmd-text").textContent = consoleState.cmd;
+
+  const agents = document.getElementById("c-agents");
+  agents.textContent = "";
+  for (const a of AGENTS) {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "agent" + (consoleState.hot === a.id ? " hot" : "");
+    btn.dataset.agent = a.id;
+    const name = document.createElement("span");
+    name.textContent = a.name;
+    const route = document.createElement("code");
+    route.textContent = consoleState.routes[a.id];
+    btn.append(name, route);
+    agents.append(btn);
   }
-  for (const btn of document.querySelectorAll("[data-bridge]")) {
-    btn.setAttribute("aria-pressed", String(btn.dataset.bridge === consoleState.bridge));
+  const chain = document.getElementById("c-chain");
+  chain.textContent = "";
+  POOL.forEach((spec, i) => {
+    const li = document.createElement("li");
+    li.className = consoleState.limited[i] ? "err" : i === consoleState.live ? "live" : "ok";
+    const dot = document.createElement("i");
+    const label = document.createElement("span");
+    label.textContent = spec;
+    const tag = document.createElement("b");
+    tag.textContent = consoleState.limited[i] ? "429" : i === consoleState.live ? "LIVE" : "";
+    li.append(dot, label, tag);
+    chain.append(li);
+  });
+  for (const btn of document.querySelectorAll("[data-profile]")) {
+    btn.setAttribute("aria-pressed", String(btn.dataset.profile === consoleState.profile));
   }
-  const ids = activeClients();
-  document.getElementById("c-from").textContent = ids.length ? ids.join(" · ") : "—";
-  document.getElementById("c-mode").textContent = consoleState.paused ? "paused · 503" : consoleState.bridge === "pass" ? "pass-through" : consoleState.bridge === "o2a" ? "openai → anthropic" : "anthropic → openai";
+  const quota = document.getElementById("c-quota");
+  quota.textContent = "";
+  const max = Math.max(...Object.values(consoleState.tokens), 1);
+  for (const [name, value] of Object.entries(consoleState.tokens)) {
+    const row = document.createElement("div");
+    row.className = "q";
+    const n = document.createElement("span");
+    n.textContent = name;
+    const bar = document.createElement("div");
+    bar.className = "bar";
+    const fillEl = document.createElement("i");
+    fillEl.style.width = Math.round((value / max) * 100) + "%";
+    bar.append(fillEl);
+    const v = document.createElement("span");
+    v.textContent = value + "k";
+    row.append(n, bar, v);
+    quota.append(row);
+  }
   const meter = document.getElementById("c-meter");
   meter.textContent = "";
   for (let i = 0; i < CONSOLE_BUDGET; i++) {
@@ -2177,20 +2380,29 @@ function renderConsole() {
     log.append(li);
   }
 }
-for (const btn of document.querySelectorAll("[data-client]")) {
+document.getElementById("c-agents")?.addEventListener("click", (event) => {
+  const btn = event.target.closest("[data-agent]");
+  if (!btn) return;
+  const id = btn.dataset.agent;
+  const next = CHOICES[(CHOICES.indexOf(consoleState.routes[id]) + 1) % CHOICES.length];
+  consoleState.routes[id] = next;
+  consoleState.hot = id;
+  setCmd("magpie-rust " + id + " " + next);
+  consolePush("gate", "USE", id, "cLogBind", { route: next });
+  renderConsole();
+});
+for (const btn of document.querySelectorAll("[data-profile]")) {
   btn.addEventListener("click", () => {
-    const id = btn.dataset.client;
-    consoleState.clients[id] = !consoleState.clients[id];
-    consolePush("gate", "WIRE", "kestrel " + (consoleState.clients[id] ? "connect " : "disconnect ") + id, consoleState.clients[id] ? "cLogWire" : "cLogUnwire", { client: CLIENT_INFO[id].name });
+    consoleState.profile = btn.dataset.profile;
+    consoleState.routes = { ...PROFILES[consoleState.profile] };
+    setCmd("magpie-rust use " + consoleState.profile);
+    consolePush("gate", "USE", consoleState.profile, "cLogProfile", { profile: consoleState.profile });
     renderConsole();
   });
 }
-for (const btn of document.querySelectorAll("[data-bridge]")) {
-  btn.addEventListener("click", () => { consoleState.bridge = btn.dataset.bridge; renderConsole(); });
-}
 document.getElementById("c-send")?.addEventListener("click", () => consoleRequest(false));
 document.getElementById("c-loop")?.addEventListener("click", () => {
-  consoleRequest(false);
+  consoleRequest(false, "claude");
   if (!consoleState.paused) for (let i = 0; i < 3; i++) consoleRequest(true);
 });
 document.getElementById("c-pause")?.addEventListener("click", () => {
@@ -2199,32 +2411,36 @@ document.getElementById("c-pause")?.addEventListener("click", () => {
   renderConsole();
 });
 document.getElementById("c-reset")?.addEventListener("click", () => {
-  Object.assign(consoleState, { clients: { claude: true, codex: true, opencode: false }, bridge: "pass", used: 0, paused: false, next: 0, log: [] });
+  consoleInit();
   consolePush("gate", "INIT", "127.0.0.1:8787", "cLogReset");
+  for (const b of document.querySelectorAll("[data-scene]")) b.setAttribute("aria-pressed", "false");
   renderConsole();
 });
 for (const btn of document.querySelectorAll("[data-scene]")) {
   btn.addEventListener("click", () => {
     const scene = btn.dataset.scene;
     consoleState.paused = false;
-    if (scene === "loop") {
-      consoleState.bridge = "pass";
-      consoleRequest(false);
-      for (let i = 0; i < 3; i++) consoleRequest(true);
+    if (scene === "failover") {
+      if (consoleState.live >= POOL.length - 1) { consoleState.live = 0; consoleState.limited = {}; }
+      failover();
     } else if (scene === "bridge") {
-      consoleState.clients.codex = true;
-      consoleState.bridge = "o2a";
-      consoleState.next = Object.keys(consoleState.clients).filter((id) => consoleState.clients[id]).indexOf("codex");
-      consoleRequest(false);
+      consoleState.routes.codex = "anthropic/claude-opus-5-5";
+      setCmd("magpie-rust codex anthropic/claude-opus-5-5");
+      consoleRequest(false, "codex");
+    } else if (scene === "loop") {
+      setCmd("magpie-rust status");
+      consoleRequest(false, "claude");
+      for (let i = 0; i < 3; i++) consoleRequest(true);
     } else {
       consoleState.paused = true;
+      setCmd("magpie-rust status  # gate: paused");
       consolePush("gate", "GATE", "paused 1", "cLogPauseOn");
-      consoleRequest(false);
+      consoleRequest(false, "codex");
     }
     for (const b of document.querySelectorAll("[data-scene]")) b.setAttribute("aria-pressed", String(b === btn));
   });
 }
-consolePush("ok", "200", "POST /v1/messages", "cLogOk");
+consolePush("ok", "200", "POST /v1/messages", "cLogRouted", { route: POOL[0] });
 renderConsole();
 
 document.getElementById("copy-agent")?.addEventListener("click", async (event) => {

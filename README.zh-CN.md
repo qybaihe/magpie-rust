@@ -1,61 +1,71 @@
 <div align="center">
 
-<img src="assets/logo-mark.svg" width="96" alt="Magpie-Rust" />
+<img src="assets/logo-mark.svg" width="88" alt="Magpie-Rust" />
 
 # Magpie-Rust
 
-### One Binary → Two Protocols → Zero Runaway Bills.
+### 所有套餐，一个池子。
 
-**别再让失控的 Claude Code / Codex / OpenCode 死循环烧干你的 API 账单。**<br/>
-我们把 Magpie 砍掉全部冗余，用纯 Rust 锻造成一把 3.90 MiB 的单二进制瑞士军刀：微秒级本地拦截死循环、OpenAI ↔ Anthropic 双向无感桥接、一条命令无损接线与还原，手机一按当场熔断。
+**纯 Rust 1:1 复刻 Magpie 核心：所有 API 账号汇成一个池，任意 Agent 指向任意 provider/model。**<br/>
+让 Claude Code、Codex、OpenCode、Gemini CLI 一键指向 `provider/model` 或 `group/name`，遇到 429 / 503 自动切到下一个账号。把配置存成 Profile 一键切换，用 `quota` 查看真实 Token 用量，另外保留 Magpie 没有的两件事：按任务防死循环预算与手机一键熔断。一个 3.90 MiB 二进制。
 
-[![GitHub Stars](https://img.shields.io/github/stars/wnzai/magpie-rust?style=for-the-badge&logo=github&color=E23D2B&labelColor=14110E)](https://github.com/wnzai/magpie-rust/stargazers) [![Release](https://img.shields.io/github/v/release/wnzai/magpie-rust?style=for-the-badge&color=F4EFE6&labelColor=14110E)](https://github.com/wnzai/magpie-rust/releases/tag/v0.6.0) [![CI](https://img.shields.io/github/actions/workflow/status/wnzai/magpie-rust/ci.yml?branch=main&style=for-the-badge&label=CI&labelColor=14110E)](https://github.com/wnzai/magpie-rust/actions/workflows/ci.yml) [![Pure Rust](https://img.shields.io/badge/pure-Rust-E23D2B?style=for-the-badge&logo=rust&labelColor=14110E)](Cargo.toml) [![License MIT](https://img.shields.io/badge/license-MIT-F4EFE6?style=for-the-badge&labelColor=14110E)](LICENSE)
+[![GitHub Stars](https://img.shields.io/github/stars/wnzai/magpie-rust?style=flat-square&logo=github&color=0A0A0A&labelColor=F5F5F7&logoColor=0A0A0A)](https://github.com/wnzai/magpie-rust/stargazers) [![Release](https://img.shields.io/github/v/release/wnzai/magpie-rust?style=flat-square&color=2563EB&labelColor=F5F5F7)](https://github.com/wnzai/magpie-rust/releases/tag/v0.6.0) [![CI](https://img.shields.io/github/actions/workflow/status/wnzai/magpie-rust/ci.yml?branch=main&style=flat-square&label=CI&color=10B981&labelColor=F5F5F7)](https://github.com/wnzai/magpie-rust/actions/workflows/ci.yml) [![Pure Rust](https://img.shields.io/badge/pure-Rust-0A0A0A?style=flat-square&logo=rust&labelColor=F5F5F7&logoColor=0A0A0A)](Cargo.toml) [![License MIT](https://img.shields.io/badge/license-MIT-0A0A0A?style=flat-square&labelColor=F5F5F7)](LICENSE)
 
-**[🌐 官网](https://wnzai.github.io/magpie-rust/?lang=zh-CN)** · **[🕹️ 在线控制台](https://wnzai.github.io/magpie-rust/?lang=zh-CN#live-demo)** · **[⬇️ macOS](https://github.com/wnzai/magpie-rust/releases/download/v0.6.0/kestrel-desktop-macos-arm64.dmg)** · **[⬇️ Windows](https://github.com/wnzai/magpie-rust/releases/download/v0.6.0/kestrel-desktop-windows-x64.msi)** · **[⬇️ Linux](https://github.com/wnzai/magpie-rust/releases/download/v0.6.0/kestrel-desktop-linux-x64.AppImage)** · **[⬇️ Android](https://github.com/wnzai/magpie-rust/releases/download/v0.6.0/kestrel-android-v0.6.0-vc9-release.apk)** · [发布说明](docs/releases/v0.6.0.md)
+**[🌐 官网](https://wnzai.github.io/magpie-rust/?lang=zh-CN)** · **[🕹️ 在线演示](https://wnzai.github.io/magpie-rust/?lang=zh-CN#live-demo)** · **[⬇️ macOS](https://github.com/wnzai/magpie-rust/releases/download/v0.6.0/kestrel-desktop-macos-arm64.dmg)** · **[⬇️ Windows](https://github.com/wnzai/magpie-rust/releases/download/v0.6.0/kestrel-desktop-windows-x64.msi)** · **[⬇️ Linux](https://github.com/wnzai/magpie-rust/releases/download/v0.6.0/kestrel-desktop-linux-x64.AppImage)** · **[⬇️ Android](https://github.com/wnzai/magpie-rust/releases/download/v0.6.0/kestrel-android-v0.6.0-vc9-release.apk)** · [Release notes](docs/releases/v0.6.0.md)
 
 [English](README.md) · **简体中文** · [繁體中文](README.zh-TW.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Español](README.es.md) · [Deutsch](README.de.md) · [Français](README.fr.md)
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/wnzai/magpie-rust/v0.6.0/scripts/install.sh | sh -s -- v0.6.0
+curl -fsSL https://raw.githubusercontent.com/wnzai/magpie-rust/main/scripts/install.sh | sh
 ```
 
 <a href="https://wnzai.github.io/magpie-rust/?lang=zh-CN#live-demo">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/demo-dark.gif" />
-  <img src="docs/screenshots/demo-light.gif" width="960" alt="Magpie-Rust 官网互动控制台与手机熔断模拟演示：实时接线、本地 400 死循环拦截、OpenAI ↔ Anthropic 双向桥接与手机一键 PAUSE（HTTP 503）熔断。" />
+  <img src="docs/screenshots/demo-light.gif" width="900" alt="Magpie-Rust 交互舞台（模拟）：Agent 绑定 provider/model、路由组 429 自动切换、Profile 切换、配额条、死循环拦截与手机 PAUSE 熔断键。" />
 </picture>
 </a>
 
-<sub>官网互动控制台与手机熔断的模拟演示（纯页面模拟，不连接本机，无真实付费调用）— <a href="https://wnzai.github.io/magpie-rust/?lang=zh-CN#live-demo">点击在浏览器中亲自体验 ↗</a>。</sub>
+<sub>官网交互舞台的模拟演示（不连接本机，无真实付费调用）— <a href="https://wnzai.github.io/magpie-rust/?lang=zh-CN#live-demo">点击在浏览器中亲自体验 ↗</a></sub>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/showcase-dark.svg" />
-  <img src="assets/showcase-light.svg" alt="架构：Agent → 127.0.0.1:8787 上的 Magpie-Rust → 上游，旁路挂着手机熔断。" width="960" />
+  <img src="assets/showcase-light.svg" alt="Agent → 127.0.0.1:8787 上的 magpie-rust → Provider 池（429 自动切换路由组、OpenAI ↔ Anthropic 桥接、手机熔断）。" width="960" />
 </picture>
 
 </div>
 
 ### 凭什么不一样
 
-| 😵 直连上游 / 重型代理 | 🛡️ Magpie-Rust 一键防护 | 🦀 纯 Rust 单二进制 |
+| 😵 直连上游 / 一个工具一把钥匙 | 🔀 Magpie-Rust 账号池 + 路由 | 🦀 纯 Rust 独有防护 |
 | :--- | :--- | :--- |
-| Agent 陷入死循环，账单一路烧到有人发现 | **按任务限制请求数与字节数，重复窗口拦截死循环（`HTTP 400`），上游根本收不到** | `3.90 MiB` 二进制 · 空闲内存 `3.8 MiB` · JSON `+61 µs` / SSE `+91 µs` p50 |
-| 每个客户端锁死在自己的原生 API | **OpenAI ↔ Anthropic 双向桥接（`/bridge/v1/*`），默认拒绝、密钥隔离、幂等门控的 `503` 故障转移** | 原样转发上游模型 ID 与 `/v1/models`，没有会漂移的模型目录 |
-| 手改三份配置，还要维护一整套重型服务 | **`kestrel connect` 一键接入 Claude Code、Codex、OpenCode；托盘 + 手机熔断以 `HTTP 503` 暂停新请求** | 无损 `.kestrel.bak` 备份，`kestrel disconnect` 逐字节还原，零遥测 |
+| 一个套餐额度用完，Agent 直接停摆 | **`magpie-rust group add opus-pool models=a,b,c routing=failover`：429 / 503 自动切到下一个账号** | 按任务限制请求数与字节数，重复窗口拦截死循环（`HTTP 400`），上游根本收不到 |
+| 每个客户端锁死在自己的原生 API 和模型 | **`magpie-rust claude deepseek/deepseek-v4`：任意 Agent → 任意 `provider/model`，OpenAI ↔ Anthropic 自动桥接** | 手机 / 托盘一键熔断，新请求直接 `HTTP 503` |
+| 换一套方案就要手改三份配置 | **`magpie-rust save work && magpie-rust use work`；`magpie-rust quota` 查看真实 Token 用量** | `3.90 MiB` 二进制 · 空闲内存 `3.8 MiB` · `+61 µs` p50 · `.kestrel.bak` 无损还原 |
 
 ### 一行命令安装
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/wnzai/magpie-rust/v0.6.0/scripts/install.sh | sh -s -- v0.6.0
-kestrel init --upstream https://api.anthropic.com && kestrel up
-kestrel connect all && kestrel doctor      # undo: kestrel disconnect all && kestrel down
+curl -fsSL https://raw.githubusercontent.com/wnzai/magpie-rust/main/scripts/install.sh | sh
+# 添加账号（密钥只放在环境变量里）
+magpie-rust provider add anthropic --api-key-env ANTHROPIC_API_KEY
+magpie-rust provider add openai --api-key-env OPENAI_API_KEY
+magpie-rust provider add deepseek --api-key-env DEEPSEEK_API_KEY
+# 跨套餐建一个故障转移组
+magpie-rust group add opus-pool models=anthropic/claude-opus-5-5,openai/gpt-5.5,deepseek/deepseek-v4 routing=failover
+# 绑定 Agent，再保存成场景
+magpie-rust claude group/opus-pool
+magpie-rust codex deepseek/deepseek-v4
+magpie-rust save work && magpie-rust use work
+# 启动、自检、查看用量台账
+magpie-rust up && magpie-rust doctor && magpie-rust quota
 ```
 
-支持 macOS arm64 / Linux x86_64。脚本先校验 `.sha256` 再安装到 `~/.local/bin`。Windows 请在 Releases 下载 `.zip`。
+支持 macOS arm64 / Linux x86_64。脚本先校验 `.sha256`，再把 `magpie-rust`（以及兼容别名 `kestrel`）安装到 `~/.local/bin`。Windows 请在 Releases 下载 `.zip`。
 
 ### 🤖 或者，让 AI Agent 替你装
 
-> 从 github.com/wnzai/magpie-rust 安装 Magpie-Rust，校验发布包 checksum，问我上游地址和要接入的客户端，运行 `kestrel init` 和 `kestrel up`，接入已关闭的客户端，然后检查 `/healthz` 和 `kestrel doctor`，不要发出任何付费请求。
+> 从 github.com/wnzai/magpie-rust 安装 magpie-rust，校验发布包的 checksum，用 `magpie-rust provider add` 添加我的 Provider，创建一个故障转移组，用 `magpie-rust claude group/<name>` 绑定我的 Agent，运行 `magpie-rust up` 和 `magpie-rust doctor`，最后在不产生付费请求的前提下展示 `magpie-rust quota`。
 
 ### 下载（v0.6.0）
 
@@ -65,7 +75,7 @@ kestrel connect all && kestrel doctor      # undo: kestrel disconnect all && kes
 | [CLI `.tar.gz`](https://github.com/wnzai/magpie-rust/releases/download/v0.6.0/macos-arm64.tar.gz) | [CLI `.zip`](https://github.com/wnzai/magpie-rust/releases/download/v0.6.0/windows-x86_64.zip) | [CLI `.tar.gz`](https://github.com/wnzai/magpie-rust/releases/download/v0.6.0/linux-x86_64.tar.gz) | [`SHA256SUMS.txt`](https://github.com/wnzai/magpie-rust/releases/download/v0.6.0/SHA256SUMS.txt) |
 
 > [!NOTE]
-> **诚实说明：** 官网控制台与上方截图均为模拟或 mock 数据，不会连接你的电脑。开销数据来自 v0.5.0 本机 mock 基线。为保持兼容，CLI 二进制、配置目录与备份后缀仍沿用 `kestrel` 名称。
+> **诚实说明：** 官网舞台、GIF 与截图均为模拟或 mock 数据，不会连接你的电脑。开销数据来自 v0.5.0 本机 mock 基线。配置目录与备份后缀仍沿用 `kestrel` 名称，`kestrel` 二进制作为兼容别名保留。
 
 ## 为什么比 [Magpie](https://github.com/yetone/magpie) 做得更少？
 
@@ -74,13 +84,13 @@ Magpie-Rust 原样转发模型名和 /v1/models，不维护容易失步的目录
 桌面端和 CLI 共用接线逻辑。先关闭客户端。接入时逐文件备份到 .kestrel.bak，并写入 .kestrel.json 标记。断开时原样还原或删除本次新建的文件。若文件被另行修改，需先手动合并。doctor 检查端口、TCP 延迟和接入状态。用 --home DIR 隔离环境。
 
 ```sh
-kestrel init --upstream http://127.0.0.1:8080
-kestrel connect all
-kestrel doctor
-kestrel serve --anthropic-upstream http://127.0.0.1:8081 --openai-upstream http://127.0.0.1:8082 --fallback http://127.0.0.1:8083,http://127.0.0.1:8084
+magpie-rust init --upstream http://127.0.0.1:8080
+magpie-rust connect all
+magpie-rust doctor
+magpie-rust serve --anthropic-upstream http://127.0.0.1:8081 --openai-upstream http://127.0.0.1:8082 --fallback http://127.0.0.1:8083,http://127.0.0.1:8084
 ```
 
-`kestrel connect <claude|codex|opencode|all>` · `kestrel disconnect <claude|codex|opencode|all>` · `kestrel doctor --home DIR`
+`magpie-rust connect <claude|codex|opencode|all>` · `magpie-rust disconnect <claude|codex|opencode|all>` · `magpie-rust doctor --home DIR`
 
 | CLI | 环境变量 | API |
 | --- | --- | --- |
@@ -110,14 +120,16 @@ kestrel serve --anthropic-upstream http://127.0.0.1:8081 --openai-upstream http:
 ```sh
 # 示例：OpenAI 为主，故障时安全跨协议切换到 Anthropic（独立凭据 + 显式幂等）
 KESTREL_ANTHROPIC_API_KEY="$ANTHROPIC_API_KEY" \
-kestrel serve \
+magpie-rust serve \
   --upstream https://api.openai.com \
   --openai-upstream https://api.openai.com \
   --anthropic-upstream https://api.anthropic.com \
   --shared-idempotency
 ```
 
-`GET /kestrel/status` → `upstreams`, `current_upstream`, `failover_count`, `failovers` · [CLI / Desktop](docs/architecture.md) · [v0.6.0 发布说明](docs/releases/v0.6.0.md)（双向 Chat ↔ Messages 与无状态 Responses 桥接、SSE 校验、503 安全切换与正式签名 Android APK）
+`GET /api/status` → `upstreams`, `current_upstream`, `failover_count`, `failovers` · [CLI / Desktop](docs/architecture.md) · [v0.6.0 发布说明](docs/releases/v0.6.0.md)（双向 Chat ↔ Messages 与无状态 Responses 桥接、SSE 校验、503 安全切换与正式签名 Android APK）
+
+另外还返回账号池字段：`providers`（名称、协议、模型、优先级、`enabled`、`api_key_source`，不含密钥本身）、`groups`（策略与有序 `provider/model` 目标）、`profiles` 与 `active_profile`、`agent_routes`（Agent → `provider/model` 或 `group/name`）、`gate`（手机熔断状态）以及 `usage_ledger`（按 Provider / 路由组 / Agent 统计的请求数、429/503 次数、故障转移与 Token）。`/kestrel/status` 作为别名保留。
 
 
 
@@ -159,7 +171,7 @@ curl --fail http://127.0.0.1:8787/healthz
 
 ## 桌面 App
 
-Magpie-Rust 桌面版（`app/`，Tauri 2）包装同一个 `kestrel` 二进制：一键启动和停止网关，像 `kestrel init` 一样写配置，为 Claude Code、Codex、OpenCode 显示可复制的接入命令，并可修改预算和重复窗口。面板每秒读取网关本机的 `GET /kestrel/status`，显示各任务的预算进度条、上游连通性、p50/p99 延迟，以及最近请求（被拦下的标红并显示原因）。亮暗主题和界面语言跟随系统（支持八种语言，可在顶栏手动切换）。
+Magpie-Rust 桌面版（`app/`，Tauri 2）包装同一个 `kestrel` 二进制：一键启动和停止网关，像 `magpie-rust init` 一样写配置，为 Claude Code、Codex、OpenCode 显示可复制的接入命令，并可修改预算和重复窗口。面板每秒读取网关本机的 `GET /api/status`，显示各任务的预算进度条、上游连通性、p50/p99 延迟，以及最近请求（被拦下的标红并显示原因）。亮暗主题和界面语言跟随系统（支持八种语言，可在顶栏手动切换）。
 
 <table><tr>
 <td width="78%"><picture>
@@ -181,7 +193,7 @@ Magpie-Rust 桌面版（`app/`，Tauri 2）包装同一个 `kestrel` 二进制�
 ```sh
 cargo build --release --locked
 mkdir -p app/src-tauri/binaries
-cp target/release/kestrel "app/src-tauri/binaries/kestrel-$(rustc -vV | sed -n 's/host: //p')"
+cp target/release/magpie-rust "app/src-tauri/binaries/kestrel-$(rustc -vV | sed -n 's/host: //p')"
 cd app && npm ci && npx tauri build
 ```
 
@@ -189,13 +201,13 @@ cd app && npm ci && npx tauri build
 
 ### 状态接口
 
-`GET /kestrel/status` 只响应来自回环地址且 `Host` 为本机的请求（其他请求返回 `403`，也能挡住 DNS rebinding 网页）。返回字段：`version`、`uptime_s`、`config`（监听地址、上游和全部预算参数）、`upstream`（每 10 秒 TCP 探测一次的 `reachable`、`target`、`connect_ms`、`error`）、`latency`（已转发请求的 `samples`、`p50_ms`、`p99_ms`）、`tasks`（按任务标识列出 `requests` 和 `input_bytes` 的 `used` / `limit` / `remaining`，以及 `output_bytes` 和 `model_tokens`）、`recent_requests`（最近 200 条：`method`、不含查询串的 `path`、`status`、`duration_ms`、`blocked`、`reason`、`task`）。不包含任何 API key、请求体、查询串或模型文本。
+`GET /api/status` 只响应来自回环地址且 `Host` 为本机的请求（其他请求返回 `403`，也能挡住 DNS rebinding 网页）。返回字段：`version`、`uptime_s`、`config`（监听地址、上游和全部预算参数）、`upstream`（每 10 秒 TCP 探测一次的 `reachable`、`target`、`connect_ms`、`error`）、`latency`（已转发请求的 `samples`、`p50_ms`、`p99_ms`）、`tasks`（按任务标识列出 `requests` 和 `input_bytes` 的 `used` / `limit` / `remaining`，以及 `output_bytes` 和 `model_tokens`）、`recent_requests`（最近 200 条：`method`、不含查询串的 `path`、`status`、`duration_ms`、`blocked`、`reason`、`task`）。不包含任何 API key、请求体、查询串或模型文本。
 
 ## 最小命令
 
 ```sh
-kestrel init --upstream http://127.0.0.1:8080   # 写入 ~/.config/kestrel/kestrel.env 和 Codex、OpenCode 配置
-kestrel serve                                   # 监听 http://127.0.0.1:8787
+magpie-rust init --upstream http://127.0.0.1:8080   # 写入 ~/.config/kestrel/kestrel.env 和 Codex、OpenCode 配置
+magpie-rust serve                                   # 监听 http://127.0.0.1:8787
 ```
 
 把客户端的 base URL 指向 `http://127.0.0.1:8787`（Codex 和 OpenCode 用 `http://127.0.0.1:8787/v1`）。三种客户端的具体配置见 [接入客户端](#clients)。上游地址不要带 `/v1`，客户端路径和查询串会接在上游基地址之后。
@@ -216,7 +228,7 @@ claude
 
 **Codex** (OpenAI Responses API, `Authorization: Bearer`)
 
-将 `kestrel init` 生成的配置复制到 Codex 目录。
+将 `magpie-rust init` 生成的配置复制到 Codex 目录。
 
 ```sh
 cp ~/.config/kestrel/codex.config.toml "${CODEX_HOME:-$HOME/.codex}/kestrel.config.toml"
@@ -261,7 +273,7 @@ OPENCODE_CONFIG=~/.config/kestrel/opencode.json opencode
 }
 ```
 
-通过 `kestrel init --model <name>` 为 Codex 和 OpenCode 选择上游支持的模型。2026-12-22 已用 Claude Code 2.1.332、codex-cli 0.179.0、opencode 1.19.6 分别通过本地 mock 完成含工具调用的流式对话，见 [请求回放](tests/clients.rs)。
+通过 `magpie-rust init --model <name>` 为 Codex 和 OpenCode 选择上游支持的模型。2026-12-22 已用 Claude Code 2.1.332、codex-cli 0.179.0、opencode 1.19.6 分别通过本地 mock 完成含工具调用的流式对话，见 [请求回放](tests/clients.rs)。
 
 | 客户端 | 设置任务请求头 |
 | --- | --- |
@@ -278,7 +290,7 @@ export KESTREL_UPSTREAM=http://127.0.0.1:8080
 export KESTREL_LISTEN=127.0.0.1:8787
 export KESTREL_MAX_TASK_REQUESTS=16
 export KESTREL_DUPLICATE_WINDOW_MS=2000
-kestrel serve
+magpie-rust serve
 ```
 
 | CLI 参数 | 环境变量 | 默认值 |
@@ -340,7 +352,7 @@ curl -s http://127.0.0.1:8787/v1/chat/completions \
 
 | stderr / HTTP | 原因和处理方法 |
 | --- | --- |
-| `kestrel: no upstream configured. Run kestrel init --upstream <URL> ...` | 未指定上游。运行 `kestrel init --upstream <URL>` 或设置 `KESTREL_UPSTREAM`。 |
+| `kestrel: no upstream configured. Run magpie-rust init --upstream <URL> ...` | 未指定上游。运行 `magpie-rust init --upstream <URL>` 或设置 `KESTREL_UPSTREAM`。 |
 | `kestrel: 127.0.0.1:8787 is already in use, probably by another kestrel ...` | 端口被占用。停止其他进程，或使用 `--listen 127.0.0.1:<port>` 并更新客户端地址。 |
 | `drop the trailing /v1: clients already send /v1/... paths` | 删除上游地址末尾的 `/v1`。 |
 | stderr `upstream_unreachable` at start; client shows `502 Magpie-Rust: could not connect to the upstream ...` | 启动上游或修正 `--upstream`，需要重试时使用 `--retries 2 --max-attempts 3`。 |
@@ -368,7 +380,7 @@ curl -s http://127.0.0.1:8787/v1/chat/completions \
 
 ```sh
 cargo build --release --locked
-cargo run --release --locked --example overhead -- target/release/kestrel
+cargo run --release --locked --example overhead -- target/release/magpie-rust
 ```
 
 ## 测试
@@ -383,14 +395,14 @@ cargo test --offline --locked
 
 静态官网在 [`site/`](site/index.html)，使用内嵌 CSS 和[本地语言包](site/languages.js)，不加载外部字体或第三方脚本。[Pages workflow](.github/workflows/pages.yml) 会连同 logo、favicon、hero、终端演示、桌面端截图和 [`assets/social-preview.png`](assets/social-preview.png) 一起发布。
 
-[Image 2.5](assets) · `icon.png` · `hero-light.webp` · `hero-dark.webp` · `social-preview.png` · `desktop-demo.gif`
+[Image 2.5](assets) · `icon.png` · `hero-light.webp` · `hero-dark.webp` · `social-preview.png` · `demo-light.gif` · `demo-dark.gif`
 
 ## 常见问题（FAQ）
 
 <details>
 <summary><strong>接入后会改坏我的 Claude Code / Codex / OpenCode 原配置吗？如何一键无损恢复？</strong></summary>
 
-不会。`kestrel connect` 在修改任何配置文件前都会先保存无损的 `.kestrel.bak` 备份，并写入 `.kestrel.json` 标记（接入前请先关闭对应客户端）。执行 `kestrel disconnect all` 即可逐字节还原原始配置，或直接清理本次新建的文件。如果接入后你又手动改过该文件，Magpie-Rust 会主动提示而不是覆盖你的修改。
+不会。`magpie-rust connect` 在修改任何配置文件前都会先保存无损的 `.kestrel.bak` 备份，并写入 `.kestrel.json` 标记（接入前请先关闭对应客户端）。执行 `magpie-rust disconnect all` 即可逐字节还原原始配置，或直接清理本次新建的文件。如果接入后你又手动改过该文件，Magpie-Rust 会主动提示而不是覆盖你的修改。
 
 </details>
 
