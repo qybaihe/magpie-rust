@@ -791,7 +791,7 @@ struct PreparedCandidate {
     group_name: Option<String>,
     model: String,
     target: Url,
-    path: &'static str,
+    path: String,
     mode: Option<bridge::Mode>,
     body: Bytes,
     headers: HeaderMap,
@@ -812,8 +812,18 @@ fn rewrite_model(body: &Bytes, new_model: &str) -> Option<Bytes> {
     Some(v.to_string().into())
 }
 
+fn with_query(path: &str, query: Option<&str>) -> String {
+    match query {
+        Some(query) => format!("{path}?{query}"),
+        None => path.to_owned(),
+    }
+}
+
+/// Same-protocol candidates preserve the client's query string (such as Claude
+/// Code's `?beta=true`); cross-protocol bridges drop client-protocol query flags.
 fn prepare_candidate(
     route: &str,
+    query: Option<&str>,
     original_body: &Bytes,
     client_headers: &HeaderMap,
     idem: Option<&HeaderValue>,
@@ -839,7 +849,7 @@ fn prepare_candidate(
                 group_name: cand.group.clone(),
                 model: cand.model.clone(),
                 target,
-                path: "/v1/messages",
+                path: with_query("/v1/messages", query),
                 mode: None,
                 body: rewritten,
                 headers: h,
@@ -864,7 +874,7 @@ fn prepare_candidate(
                 group_name: cand.group.clone(),
                 model: cand.model.clone(),
                 target,
-                path: "/v1/chat/completions",
+                path: with_query("/v1/chat/completions", query),
                 mode: None,
                 body: rewritten,
                 headers: h,
@@ -886,7 +896,7 @@ fn prepare_candidate(
                 group_name: cand.group.clone(),
                 model: cand.model.clone(),
                 target,
-                path: "/v1/responses",
+                path: with_query("/v1/responses", query),
                 mode: None,
                 body: rewritten,
                 headers: h,
@@ -910,7 +920,7 @@ fn prepare_candidate(
                 group_name: cand.group.clone(),
                 model: cand.model.clone(),
                 target,
-                path: "/v1/chat/completions",
+                path: "/v1/chat/completions".to_owned(),
                 mode: Some(bridge::Mode::MessagesToChat),
                 body: translated,
                 headers: h,
@@ -929,7 +939,7 @@ fn prepare_candidate(
                 group_name: cand.group.clone(),
                 model: cand.model.clone(),
                 target,
-                path: "/v1/messages",
+                path: "/v1/messages".to_owned(),
                 mode: Some(bridge::Mode::ChatToMessages),
                 body: translated,
                 headers: h,
@@ -948,7 +958,7 @@ fn prepare_candidate(
                 group_name: cand.group.clone(),
                 model: cand.model.clone(),
                 target,
-                path: "/v1/messages",
+                path: "/v1/messages".to_owned(),
                 mode: Some(bridge::Mode::ResponsesToMessages),
                 body: translated,
                 headers: h,
@@ -1096,7 +1106,6 @@ async fn proxy(State(state): State<Arc<Gateway>>, request: Request) -> Response 
     let mut pool_dispatch: Option<(Vec<PreparedCandidate>, bool)> = None;
     if explicit_mode.is_none()
         && parts.method == Method::POST
-        && parts.uri.query().is_none()
         && matches!(
             route,
             "/v1/messages" | "/v1/chat/completions" | "/v1/responses"
@@ -1144,7 +1153,14 @@ async fn proxy(State(state): State<Arc<Gateway>>, request: Request) -> Response 
                     let mut prepared = Vec::new();
                     let mut first_err: Option<PrepError> = None;
                     for cand in &candidates {
-                        match prepare_candidate(route, &body, &headers, idem.as_ref(), cand) {
+                        match prepare_candidate(
+                            route,
+                            parts.uri.query(),
+                            &body,
+                            &headers,
+                            idem.as_ref(),
+                            cand,
+                        ) {
                             Ok(p) => prepared.push(p),
                             Err(e) => {
                                 if first_err.is_none() {

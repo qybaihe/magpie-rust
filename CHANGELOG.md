@@ -11,6 +11,10 @@ All notable changes to Kestrel are recorded here. The format follows
 - Website rebuilt as a white / cool-black page with a manual theme toggle and an interactive stage: a macOS window (agent → `provider/model`, group 429 failover, profile switch, quota bars) next to an iPhone with the PAUSE button and four scene buttons.
 - New light/dark showcase SVGs, demo GIFs, desktop and site screenshots; all 8 READMEs now use `magpie-rust` commands (`provider add`, `group add`, `claude <target>`, `save`/`use`, `quota`).
 
+### Fixed
+
+- Dispatch `POST /v1/messages`, `/v1/chat/completions` and `/v1/responses` with query strings (such as Claude Code's `?beta=true`) through provider pools, failover groups and agent routes instead of falling through to the default upstream. Same-protocol pool candidates preserve the original query string; cross-protocol bridge candidates drop client-protocol query flags.
+
 ## [0.6.0] - 2026-12-22
 
 ### Added

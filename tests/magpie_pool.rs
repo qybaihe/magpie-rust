@@ -8,7 +8,7 @@ use std::{
     path::Path,
     process::{Command as StdCommand, Output, Stdio},
     sync::{
-        Arc,
+        Arc, Mutex,
         atomic::{AtomicUsize, Ordering},
     },
     time::Duration,
@@ -1167,5 +1167,564 @@ async fn direct_provider_model_sse_bridge_and_cli_list_commands() {
     assert_eq!(quota["by_provider"]["openai"]["input_tokens"], 12);
     assert_eq!(quota["by_provider"]["openai"]["output_tokens"], 6);
 
+    oa_task.abort();
+}
+
+fn client_fixture(name: &str, extension: &str) -> Vec<u8> {
+    let path = format!(
+        "{}/tests/fixtures/clients/{name}.{extension}",
+        env!("CARGO_MANIFEST_DIR")
+    );
+    fs::read(&path).unwrap_or_else(|err| panic!("{path}: {err}"))
+}
+
+#[tokio::test]
+async fn claude_code_fixtures_with_beta_query_route_through_group_and_fail_over() {
+    let home = tempfile::tempdir().unwrap();
+
+    let default_hits = Arc::new(AtomicUsize::new(0));
+    let default_hits_c = Arc::clone(&default_hits);
+    let default_listener = TcpListener::bind("127.0.0.1:0").await.unwrap();
+    let default_url = format!("http://{}", default_listener.local_addr().unwrap());
+    let default_task = tokio::spawn(async move {
+        let app = Router::new().fallback(move || {
+            let hits = Arc::clone(&default_hits_c);
+            async move {
+                hits.fetch_add(1, Ordering::SeqCst);
+                StatusCode::INTERNAL_SERVER_ERROR
+            }
+        });
+        axum::serve(default_listener, app).await.unwrap();
+    });
+
+    let primary_hits = Arc::new(AtomicUsize::new(0));
+    let primary_hits_c = Arc::clone(&primary_hits);
+    let primary_listener = TcpListener::bind("127.0.0.1:0").await.unwrap();
+    let primary_url = format!("http://{}", primary_listener.local_addr().unwrap());
+    let primary_task = tokio::spawn(async move {
+        let app = Router::new().fallback(move |req: Request| {
+            let hits = Arc::clone(&primary_hits_c);
+            async move {
+                assert_eq!(
+                    req.uri().path_and_query().unwrap().as_str(),
+                    "/v1/messages?beta=true"
+                );
+                assert_eq!(req.headers()["x-api-key"], "sk-ant-primary");
+                assert!(
+                    req.headers()["anthropic-beta"]
+                        .to_str()
+                        .unwrap()
+                        .contains("claude-code-20250219")
+                );
+                let body: Value =
+                    serde_json::from_slice(&to_bytes(req.into_body(), 1 << 20).await.unwrap())
+                        .unwrap();
+                assert_eq!(body["model"], "claude-opus-4-6-primary");
+                hits.fetch_add(1, Ordering::SeqCst);
+                (
+                    StatusCode::SERVICE_UNAVAILABLE,
+                    Json(json!({"type":"error","error":{"type":"overloaded_error","message":"overloaded"}})),
+                )
+                    .into_response()
+            }
+        });
+        axum::serve(primary_listener, app).await.unwrap();
+    });
+
+    let secondary_hits = Arc::new(AtomicUsize::new(0));
+    let secondary_hits_c = Arc::clone(&secondary_hits);
+    let secondary_listener = TcpListener::bind("127.0.0.1:0").await.unwrap();
+    let secondary_url = format!("http://{}", secondary_listener.local_addr().unwrap());
+    let secondary_task = tokio::spawn(async move {
+        let app = Router::new().fallback(move |req: Request| {
+            let hits = Arc::clone(&secondary_hits_c);
+            async move {
+                assert_eq!(
+                    req.uri().path_and_query().unwrap().as_str(),
+                    "/v1/messages?beta=true"
+                );
+                assert_eq!(req.headers()["x-api-key"], "sk-ant-secondary");
+                assert!(
+                    req.headers()["anthropic-beta"]
+                        .to_str()
+                        .unwrap()
+                        .contains("claude-code-20250219")
+                );
+                let body: Value =
+                    serde_json::from_slice(&to_bytes(req.into_body(), 1 << 20).await.unwrap())
+                        .unwrap();
+                assert_eq!(body["model"], "claude-opus-4-6-secondary");
+                let turn = if body["messages"]
+                    .as_array()
+                    .unwrap()
+                    .iter()
+                    .any(|m| m["content"].to_string().contains("tool_result"))
+                {
+                    "tool_result"
+                } else {
+                    "first"
+                };
+                hits.fetch_add(1, Ordering::SeqCst);
+                axum::response::Response::builder()
+                    .status(StatusCode::OK)
+                    .header(axum::http::header::CONTENT_TYPE, "text/event-stream")
+                    .body(axum::body::Body::from(client_fixture(
+                        &format!("claude_code_{turn}"),
+                        "sse",
+                    )))
+                    .unwrap()
+            }
+        });
+        axum::serve(secondary_listener, app).await.unwrap();
+    });
+
+    run_ok(
+        home.path(),
+        &[
+            "provider",
+            "add",
+            "ant-primary",
+            "--protocol",
+            "anthropic",
+            "--base-url",
+            &primary_url,
+            "--api-key",
+            "sk-ant-primary",
+            "--priority",
+            "10",
+        ],
+        &[],
+    );
+    run_ok(
+        home.path(),
+        &[
+            "provider",
+            "add",
+            "ant-secondary",
+            "--protocol",
+            "anthropic",
+            "--base-url",
+            &secondary_url,
+            "--api-key",
+            "sk-ant-secondary",
+            "--priority",
+            "20",
+        ],
+        &[],
+    );
+    run_ok(
+        home.path(),
+        &[
+            "group",
+            "add",
+            "claude-pool",
+            "--models",
+            "ant-primary/claude-opus-4-6-primary,ant-secondary/claude-opus-4-6-secondary",
+            "--strategy",
+            "failover",
+        ],
+        &[],
+    );
+
+    let gw = RunningGateway::start(
+        home.path(),
+        &["--upstream", &default_url, "--duplicate-window-ms", "0"],
+        &[],
+    )
+    .await;
+    let client = http_client();
+
+    for turn in ["first", "tool_result"] {
+        let name = format!("claude_code_{turn}");
+        let captured: Value = serde_json::from_slice(&client_fixture(&name, "json")).unwrap();
+        let mut body = captured["body"].clone();
+        body["model"] = json!("group/claude-pool");
+        let path = captured["path"].as_str().unwrap();
+        assert_eq!(path, "/v1/messages?beta=true");
+        let mut req = client
+            .post(gw.url(path))
+            .header("x-api-key", "sk-client-fixture")
+            .json(&body);
+        for (key, value) in captured["headers"].as_object().unwrap() {
+            req = req.header(key, value.as_str().unwrap());
+        }
+        let resp = req.send().await.unwrap();
+        assert_eq!(resp.status(), 200, "{name}");
+        assert_eq!(
+            resp.headers()["x-magpie-provider"],
+            "ant-secondary",
+            "{name}"
+        );
+        assert_eq!(resp.headers()["x-magpie-group"], "claude-pool", "{name}");
+        let streamed = resp.bytes().await.unwrap();
+        assert_eq!(streamed.as_ref(), client_fixture(&name, "sse"), "{name}");
+    }
+
+    assert_eq!(primary_hits.load(Ordering::SeqCst), 2);
+    assert_eq!(secondary_hits.load(Ordering::SeqCst), 2);
+    assert_eq!(default_hits.load(Ordering::SeqCst), 0);
+
+    default_task.abort();
+    primary_task.abort();
+    secondary_task.abort();
+}
+
+#[tokio::test]
+async fn beta_query_routes_direct_provider_and_agent_bindings() {
+    let home = tempfile::tempdir().unwrap();
+
+    let default_hits = Arc::new(AtomicUsize::new(0));
+    let default_hits_c = Arc::clone(&default_hits);
+    let default_listener = TcpListener::bind("127.0.0.1:0").await.unwrap();
+    let default_url = format!("http://{}", default_listener.local_addr().unwrap());
+    let default_task = tokio::spawn(async move {
+        let app = Router::new().fallback(move || {
+            let hits = Arc::clone(&default_hits_c);
+            async move {
+                hits.fetch_add(1, Ordering::SeqCst);
+                StatusCode::INTERNAL_SERVER_ERROR
+            }
+        });
+        axum::serve(default_listener, app).await.unwrap();
+    });
+
+    let ant_seen = Arc::new(Mutex::new(Vec::new()));
+    let ant_seen_c = Arc::clone(&ant_seen);
+    let ant_listener = TcpListener::bind("127.0.0.1:0").await.unwrap();
+    let ant_url = format!("http://{}", ant_listener.local_addr().unwrap());
+    let ant_task = tokio::spawn(async move {
+        let app = Router::new().fallback(move |req: Request| {
+            let seen = Arc::clone(&ant_seen_c);
+            async move {
+                assert_eq!(req.headers()["x-api-key"], "sk-ant-direct");
+                let path = req.uri().path_and_query().unwrap().as_str().to_owned();
+                let body: Value =
+                    serde_json::from_slice(&to_bytes(req.into_body(), 1 << 20).await.unwrap())
+                        .unwrap();
+                seen.lock()
+                    .unwrap()
+                    .push((path, body["model"].as_str().unwrap().to_owned()));
+                Json(json!({
+                    "id": "msg_direct",
+                    "type": "message",
+                    "role": "assistant",
+                    "model": body["model"],
+                    "content": [{"type": "text", "text": "ant-direct-ok"}],
+                    "stop_reason": "end_turn",
+                    "stop_sequence": null,
+                    "usage": {"input_tokens": 5, "output_tokens": 2}
+                }))
+            }
+        });
+        axum::serve(ant_listener, app).await.unwrap();
+    });
+
+    let oa_seen = Arc::new(Mutex::new(Vec::new()));
+    let oa_seen_c = Arc::clone(&oa_seen);
+    let oa_listener = TcpListener::bind("127.0.0.1:0").await.unwrap();
+    let oa_url = format!("http://{}", oa_listener.local_addr().unwrap());
+    let oa_task = tokio::spawn(async move {
+        let app = Router::new().fallback(move |req: Request| {
+            let seen = Arc::clone(&oa_seen_c);
+            async move {
+                assert_eq!(req.headers()["authorization"], "Bearer sk-oa-bridge");
+                assert!(!req.headers().contains_key("x-api-key"));
+                let path = req.uri().path_and_query().unwrap().as_str().to_owned();
+                let body: Value =
+                    serde_json::from_slice(&to_bytes(req.into_body(), 1 << 20).await.unwrap())
+                        .unwrap();
+                seen.lock().unwrap().push(path);
+                Json(json!({
+                    "id": "chatcmpl_query",
+                    "object": "chat.completion",
+                    "model": body["model"],
+                    "choices": [{"index": 0, "message": {"role": "assistant", "content": "oa-bridge-ok"}, "finish_reason": "stop"}],
+                    "usage": {"prompt_tokens": 6, "completion_tokens": 3, "total_tokens": 9}
+                }))
+            }
+        });
+        axum::serve(oa_listener, app).await.unwrap();
+    });
+
+    run_ok(
+        home.path(),
+        &[
+            "provider",
+            "add",
+            "ant-direct",
+            "--protocol",
+            "anthropic",
+            "--base-url",
+            &ant_url,
+            "--api-key",
+            "sk-ant-direct",
+        ],
+        &[],
+    );
+    run_ok(
+        home.path(),
+        &[
+            "provider",
+            "add",
+            "oa-bridge",
+            "--protocol",
+            "openai",
+            "--base-url",
+            &oa_url,
+            "--api-key",
+            "sk-oa-bridge",
+        ],
+        &[],
+    );
+    run_ok(
+        home.path(),
+        &["claude", "ant-direct/claude-sonnet-4-5", "--no-wire"],
+        &[],
+    );
+
+    let gw = RunningGateway::start(
+        home.path(),
+        &["--upstream", &default_url, "--duplicate-window-ms", "0"],
+        &[],
+    )
+    .await;
+    let client = http_client();
+
+    // Direct `<provider>/<model>` with `?beta=true` keeps the query upstream.
+    let r_direct = client
+        .post(gw.url("/v1/messages?beta=true"))
+        .header("x-api-key", "sk-client")
+        .json(&json!({
+            "model": "ant-direct/claude-opus-4-6",
+            "max_tokens": 32,
+            "messages": [{"role": "user", "content": "direct"}]
+        }))
+        .send()
+        .await
+        .unwrap();
+    assert_eq!(r_direct.status(), 200);
+    assert_eq!(r_direct.headers()["x-magpie-provider"], "ant-direct");
+
+    // Inferred `claude` agent route with `?beta=true` dispatches to its bound provider.
+    let r_inferred = client
+        .post(gw.url("/v1/messages?beta=true"))
+        .header("x-api-key", "sk-client")
+        .json(&json!({
+            "model": "claude-sonnet-4-5",
+            "max_tokens": 32,
+            "messages": [{"role": "user", "content": "agent"}]
+        }))
+        .send()
+        .await
+        .unwrap();
+    assert_eq!(r_inferred.status(), 200);
+    assert_eq!(r_inferred.headers()["x-magpie-provider"], "ant-direct");
+
+    // Explicit `/agent/<name>` prefix with `?beta=true` strips the prefix and keeps the query.
+    let r_prefixed = client
+        .post(gw.url("/agent/claude/v1/messages?beta=true"))
+        .header("x-api-key", "sk-client")
+        .json(&json!({
+            "model": "claude-sonnet-4-5",
+            "max_tokens": 32,
+            "messages": [{"role": "user", "content": "prefixed"}]
+        }))
+        .send()
+        .await
+        .unwrap();
+    assert_eq!(r_prefixed.status(), 200);
+    assert_eq!(r_prefixed.headers()["x-magpie-provider"], "ant-direct");
+
+    assert_eq!(
+        *ant_seen.lock().unwrap(),
+        vec![
+            (
+                "/v1/messages?beta=true".to_owned(),
+                "claude-opus-4-6".to_owned()
+            ),
+            (
+                "/v1/messages?beta=true".to_owned(),
+                "claude-sonnet-4-5".to_owned()
+            ),
+            (
+                "/v1/messages?beta=true".to_owned(),
+                "claude-sonnet-4-5".to_owned()
+            ),
+        ]
+    );
+
+    // Cross-protocol pool candidates drop client-protocol query flags like `?beta=true`.
+    let r_cross = client
+        .post(gw.url("/v1/messages?beta=true"))
+        .header("x-api-key", "sk-client")
+        .json(&json!({
+            "model": "oa-bridge/gpt-5.2",
+            "max_tokens": 32,
+            "messages": [{"role": "user", "content": "bridge"}]
+        }))
+        .send()
+        .await
+        .unwrap();
+    assert_eq!(r_cross.status(), 200);
+    assert_eq!(r_cross.headers()["x-magpie-provider"], "oa-bridge");
+    let cross_body: Value = r_cross.json().await.unwrap();
+    assert_eq!(cross_body["content"][0]["text"], "oa-bridge-ok");
+    assert_eq!(*oa_seen.lock().unwrap(), vec!["/v1/chat/completions"]);
+
+    assert_eq!(default_hits.load(Ordering::SeqCst), 0);
+
+    default_task.abort();
+    ant_task.abort();
+    oa_task.abort();
+}
+
+#[tokio::test]
+async fn query_strings_dispatch_chat_completions_and_responses_to_pools() {
+    let home = tempfile::tempdir().unwrap();
+
+    let default_hits = Arc::new(AtomicUsize::new(0));
+    let default_hits_c = Arc::clone(&default_hits);
+    let default_listener = TcpListener::bind("127.0.0.1:0").await.unwrap();
+    let default_url = format!("http://{}", default_listener.local_addr().unwrap());
+    let default_task = tokio::spawn(async move {
+        let app = Router::new().fallback(move || {
+            let hits = Arc::clone(&default_hits_c);
+            async move {
+                hits.fetch_add(1, Ordering::SeqCst);
+                StatusCode::INTERNAL_SERVER_ERROR
+            }
+        });
+        axum::serve(default_listener, app).await.unwrap();
+    });
+
+    let oa_seen = Arc::new(Mutex::new(Vec::new()));
+    let oa_seen_c = Arc::clone(&oa_seen);
+    let oa_listener = TcpListener::bind("127.0.0.1:0").await.unwrap();
+    let oa_url = format!("http://{}", oa_listener.local_addr().unwrap());
+    let oa_task = tokio::spawn(async move {
+        let app = Router::new().fallback(move |req: Request| {
+            let seen = Arc::clone(&oa_seen_c);
+            async move {
+                assert_eq!(req.headers()["authorization"], "Bearer sk-oa-pool");
+                let path = req.uri().path_and_query().unwrap().as_str().to_owned();
+                let body: Value =
+                    serde_json::from_slice(&to_bytes(req.into_body(), 1 << 20).await.unwrap())
+                        .unwrap();
+                assert_eq!(body["model"], "gpt-5.2");
+                seen.lock().unwrap().push(path.clone());
+                if path.starts_with("/v1/chat/completions") {
+                    Json(json!({
+                        "id": "chatcmpl_pool",
+                        "object": "chat.completion",
+                        "model": "gpt-5.2",
+                        "choices": [{"index": 0, "message": {"role": "assistant", "content": "chat-pool-ok"}, "finish_reason": "stop"}],
+                        "usage": {"prompt_tokens": 4, "completion_tokens": 2, "total_tokens": 6}
+                    }))
+                    .into_response()
+                } else {
+                    assert!(path.starts_with("/v1/responses"), "{path}");
+                    Json(json!({
+                        "id": "resp_pool",
+                        "object": "response",
+                        "status": "completed",
+                        "model": "gpt-5.2",
+                        "output": [{"type": "message", "id": "msg_1", "role": "assistant", "status": "completed", "content": [{"type": "output_text", "text": "responses-pool-ok", "annotations": []}]}],
+                        "usage": {"input_tokens": 4, "output_tokens": 2, "total_tokens": 6}
+                    }))
+                    .into_response()
+                }
+            }
+        });
+        axum::serve(oa_listener, app).await.unwrap();
+    });
+
+    run_ok(
+        home.path(),
+        &[
+            "provider",
+            "add",
+            "oa-pool",
+            "--protocol",
+            "openai",
+            "--base-url",
+            &oa_url,
+            "--api-key",
+            "sk-oa-pool",
+        ],
+        &[],
+    );
+    run_ok(
+        home.path(),
+        &["group", "add", "oa-group", "--models", "oa-pool/gpt-5.2"],
+        &[],
+    );
+
+    let gw = RunningGateway::start(
+        home.path(),
+        &["--upstream", &default_url, "--duplicate-window-ms", "0"],
+        &[],
+    )
+    .await;
+    let client = http_client();
+
+    let r_chat = client
+        .post(gw.url("/v1/chat/completions?trace=1"))
+        .header("authorization", "Bearer sk-client")
+        .json(&json!({
+            "model": "group/oa-group",
+            "messages": [{"role": "user", "content": "hi"}]
+        }))
+        .send()
+        .await
+        .unwrap();
+    assert_eq!(r_chat.status(), 200);
+    assert_eq!(r_chat.headers()["x-magpie-provider"], "oa-pool");
+    assert_eq!(r_chat.headers()["x-magpie-group"], "oa-group");
+
+    let r_resp = client
+        .post(gw.url("/v1/responses?trace=1"))
+        .header("authorization", "Bearer sk-client")
+        .json(&json!({
+            "model": "group/oa-group",
+            "input": "hi"
+        }))
+        .send()
+        .await
+        .unwrap();
+    assert_eq!(r_resp.status(), 200);
+    assert_eq!(r_resp.headers()["x-magpie-provider"], "oa-pool");
+    assert_eq!(r_resp.headers()["x-magpie-group"], "oa-group");
+    let resp_body: Value = r_resp.json().await.unwrap();
+    assert_eq!(
+        resp_body["output"][0]["content"][0]["text"],
+        "responses-pool-ok"
+    );
+
+    assert_eq!(
+        *oa_seen.lock().unwrap(),
+        vec!["/v1/chat/completions?trace=1", "/v1/responses?trace=1"]
+    );
+    assert_eq!(default_hits.load(Ordering::SeqCst), 0);
+
+    // Explicit `/bridge/v1/*` endpoints still reject query parameters.
+    for path in [
+        "/bridge/v1/messages?beta=true",
+        "/bridge/v1/chat/completions?trace=1",
+        "/bridge/v1/responses?trace=1",
+    ] {
+        let r = client
+            .post(gw.url(path))
+            .header("authorization", "Bearer sk-client")
+            .header("x-api-key", "sk-client")
+            .json(&json!({"model": "group/oa-group", "messages": [{"role": "user", "content": "hi"}], "max_tokens": 16}))
+            .send()
+            .await
+            .unwrap();
+        assert_eq!(r.status(), StatusCode::BAD_REQUEST, "{path}");
+    }
+    assert_eq!(oa_seen.lock().unwrap().len(), 2);
+    assert_eq!(default_hits.load(Ordering::SeqCst), 0);
+
+    default_task.abort();
     oa_task.abort();
 }
